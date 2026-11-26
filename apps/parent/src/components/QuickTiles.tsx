@@ -1,0 +1,21 @@
+import { CalendarDaysIcon, GiftIcon, IdentificationIcon, StarIcon } from "@heroicons/react/24/outline";
+
+const TILES = [
+  { label: "Jäsenkortit", Icon: IdentificationIcon },
+  { label: "Ilmoittautumiset", Icon: CalendarDaysIcon },
+  { label: "Saavutukset", Icon: StarIcon },
+  { label: "Edut", Icon: GiftIcon },
+];
+
+export function QuickTiles() {
+  return (
+    <nav className="tiles" aria-label="Pikavalinnat">
+      {TILES.map(({ label, Icon }) => (
+        <a key={label} href="#" className="card tile" onClick={(e) => e.preventDefault()}>
+          <Icon className="icon" aria-hidden="true" />
+          <span>{label}</span>
+        </a>
+      ))}
+    </nav>
+  );
+}

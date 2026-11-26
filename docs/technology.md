@@ -1,6 +1,6 @@
 # Club Coach: technology approach
 
-Status: proposal. Purpose: a portfolio case where the design is also a working, installable PWA. Backend and security are out of the designer's scope and would be done by hired experts.
+Status: started (first screen: parent home, see `docs/project-log.md` entry 22). Purpose: a portfolio case where the design is also a working, installable PWA. Backend and security are out of the designer's scope and would be done by hired experts.
 
 ## 1. Scope for the portfolio
 1. **Figma prototype** of the approved hi-fi screens (shared link, embedded in the portfolio).
@@ -22,6 +22,14 @@ Figma variables map 1:1 to CSS variables (colour roles per mode, club modes, spa
 - **Roles and permissions** (a product decision, written by the designer): a guardian sees only their own children and their teams; a coach sees the players and guardians of their teams; announcements are sent by coaches and admins and cannot be replied to; invoices are visible only to the guardian they are addressed to.
 - **Data protection checklist**: minors' data, guardian relationships, photos, health and allergy information, retention and deletion, consent, data export.
 - **Hire**: backend developer, security specialist (authentication, access control, testing), data protection advisor. Push notifications and store publishing need their own work.
+
+## 4b. As built so far
+- Monorepo with npm workspaces: `apps/parent`, `packages/shared`. The coach app is not started.
+- **Tokens:** `design/tokens.json` -> `scripts/build-tokens.mjs` -> `packages/shared/src/tokens.css` (one block per theme x mode, switched with `data-theme` and `data-mode` on `<html>`). Spacing and radius are also CSS variables. Components use only these variables.
+- **Plain CSS instead of Tailwind for now:** one screen does not need a utility layer and the tokens are already CSS variables. Tailwind can read the same variables later.
+- **Tests:** vitest checks WCAG contrast of the token pairs used on the home screen for all 6 theme x mode combinations (70 tests with the date formatting).
+- **Placeholders:** the player sticker is a neutral silhouette, the crest and club name are fictional, no real photos or crests (rights, see section 1).
+- Not built yet: service worker and manifest (installable PWA), safe-area top inset, other screens, Vercel deploy.
 
 ## 5. Open choices (decided later, with the experts)
 - Native wrapper (React Native/Expo or a Capacitor wrapper) versus staying a PWA, depending on notification and store-presence needs.

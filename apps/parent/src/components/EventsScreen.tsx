@@ -1,8 +1,8 @@
 import { useId, useMemo, useState } from "react";
 import { useSlider } from "../useSlider";
-import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
+import { ChevronDownIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import type { Child, EventItem, EventType, Rsvp } from "@club-coach/shared";
-import { Avatar, Selector } from "./Selector";
+import { Avatar } from "./Selector";
 import { EventCard } from "./EventCard";
 
 type Tab = "upcoming" | "mine" | "other";
@@ -42,10 +42,16 @@ export function EventsScreen({ child, events, onRsvp }: Props) {
   return (
     <div className="events">
       <header className="ev-header">
-        <h1>Tapahtumat</h1>
-        <p>Ilmoittaudu harjoituksiin ja otteluihin</p>
+        <div className="ev-titles">
+          <h1>Tapahtumat</h1>
+          <p>Ilmoittaudu harjoituksiin ja otteluihin</p>
+        </div>
+        <button type="button" className="person-pick" aria-label={`Valittu henkilö: ${child.firstName} ${child.lastName}. Vaihda henkilöä`} aria-haspopup="listbox">
+          <Avatar />
+          <span className="person-pick-name">{child.firstName}</span>
+          <ChevronDownIcon className="icon" aria-hidden="true" />
+        </button>
       </header>
-      <Selector ariaLabel={`Valittu henkilö: ${child.firstName} ${child.lastName}. Vaihda henkilöä`} leading={<Avatar />} label={`${child.firstName} ${child.lastName}`} />
       <div className="ev-pad">
         <label className="search" htmlFor={searchId}>
           <MagnifyingGlassIcon className="icon" aria-hidden="true" />

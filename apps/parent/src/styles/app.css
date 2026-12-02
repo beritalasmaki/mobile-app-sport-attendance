@@ -48,7 +48,8 @@ a { color: inherit; text-decoration: none; }
 .stage { min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-lg); }
 .devices { display: contents; }
 .phone { --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px); width: 100%; max-width: 430px; height: 100dvh; display: flex; flex-direction: column; background: var(--bg-base); position: relative; overflow: hidden; }
-.screen { overflow-y: auto; overscroll-behavior: contain; }
+.screen { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.screen::-webkit-scrollbar { display: none; }
 .screen { flex: 1; display: flex; flex-direction: column; min-height: 0; }
 .phone--android, .switcher { display: none; }
 .status-bar, .home-zone span { display: none; }
@@ -149,9 +150,13 @@ a { color: inherit; text-decoration: none; }
 
 /* ---- Tapahtumat (Figma mid-fi "Events · list" with high-fi tokens) ---- */
 .icon--sm { width: 20px; height: 20px; }
-.events { display: flex; flex-direction: column; gap: var(--space-md); padding: calc(var(--safe-top) + var(--space-sm)) 0 var(--space-lg); }
+.events { display: flex; flex-direction: column; gap: var(--space-md); padding: calc(var(--safe-top) + var(--space-lg)) 0 var(--space-lg); }
 .ev-pad { padding: 0 var(--space-lg); }
-.ev-header { padding: 0 var(--space-lg); display: flex; flex-direction: column; gap: var(--space-xs); }
+.ev-header { padding: 0 var(--space-lg); display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-md); }
+.ev-titles { display: flex; flex-direction: column; gap: var(--space-xs); min-width: 0; padding-top: var(--space-sm); }
+.person-pick { flex: none; display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-xs) var(--space-md) var(--space-xs) var(--space-xs); background: var(--bg-raised); border: 1px solid var(--border-default); border-radius: var(--radius-full); cursor: pointer; font-weight: 600; color: var(--text-primary); }
+.person-pick .icon { width: 20px; height: 20px; }
+.person-pick:active { transform: scale(.96); }
 .ev-header h1 { margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; text-box: trim-both cap alphabetic; }
 .ev-header p { margin: 0; color: var(--text-secondary); }
 .events .row { padding: 0 var(--space-lg); }
@@ -207,7 +212,7 @@ a { color: inherit; text-decoration: none; }
 .toast button { min-height: 44px; margin: calc(var(--space-md) * -1) calc(var(--space-sm) * -1) calc(var(--space-md) * -1) 0; padding: 0 var(--space-md); border: 0; background: transparent; color: inherit; font-weight: 800; text-decoration: underline; cursor: pointer; }
 
 /* ---- Motion: press feedback, hover lift, entrances. All off with prefers-reduced-motion. ---- */
-.card, .selector, .btn, .chip, .tab, .rsvp-opt, .bar-item, .search { transition: transform .18s cubic-bezier(.2, .8, .2, 1), box-shadow .2s, border-color .2s, background-color .2s, color .2s; }
+.card, .selector, .person-pick, .btn, .chip, .tab, .rsvp-opt, .bar-item, .search { transition: transform .18s cubic-bezier(.2, .8, .2, 1), box-shadow .2s, border-color .2s, background-color .2s, color .2s; }
 .btn:active, .tile:active, .selector:active, .chip:active, .tab:active, .rsvp-opt:active, .bar-item:active { transform: scale(.96); }
 .btn:active { filter: none; }
 @media (hover: hover) {

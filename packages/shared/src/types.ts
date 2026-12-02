@@ -11,3 +11,15 @@ export interface ClubEvent {
   place: string;
 }
 export interface HomeData { child: Child; club: Club; nextEvent: ClubEvent; unreadMessages: number }
+
+export type EventType = "training" | "match";
+export type Rsvp = "going" | "maybe" | "no";
+export interface EventItem extends ClubEvent {
+  type: EventType;
+  team: string;
+  going: number; // confirmed by others (the user's own answer is added on top)
+  capacity: number;
+  rsvp: Rsvp | null;
+  /** true when the event belongs to the selected child's team (tabs Tulevat / Omat), false for other teams (Muut). */
+  ownTeam: boolean;
+}

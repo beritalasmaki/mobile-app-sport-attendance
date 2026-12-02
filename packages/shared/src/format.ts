@@ -16,3 +16,9 @@ export function relativeDay(startIso: string, now: Date): string {
   if (days === 1) return "Huomenna";
   return WEEKDAYS[s.getDay()];
 }
+
+/** Date tile: weekday abbreviation and day of month, e.g. { weekday: "To", day: 12 }. */
+export function dateTile(startIso: string): { weekday: string; day: number } {
+  const s = new Date(startIso);
+  return { weekday: WEEKDAYS[s.getDay()], day: s.getDate() };
+}

@@ -1,4 +1,4 @@
-import type { HomeData } from "./types";
+import type { EventItem, HomeData } from "./types";
 
 /** Fictional data only (no real people, clubs or crests). The next event is always today at 17:30. */
 export function createHomeData(now: Date = new Date()): HomeData {
@@ -16,4 +16,25 @@ export function createHomeData(now: Date = new Date()): HomeData {
     },
     unreadMessages: 3,
   };
+}
+
+const day = (now: Date, offset: number, h: number, m: number, minutes: number) => {
+  const s = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset, h, m);
+  return { start: s.toISOString(), end: new Date(s.getTime() + minutes * 60_000).toISOString() };
+};
+
+/** Fictional events relative to "now", sorted by start. Long titles on purpose, to expose truncation. */
+export function createEvents(now: Date = new Date()): EventItem[] {
+  const own = "Töölö 2017 Siniset";
+  const place = "Saharan tekonurmikenttä, kenttä 2";
+  const list: EventItem[] = [
+    { id: "e1", type: "training", title: "Miniklubi-18 harjoitukset ja pelianalyysi tekonurmella", team: own, ...day(now, 0, 17, 30, 90), place: "Saharan tekonurmikenttä, pohjoissisäänkäynti", going: 8, capacity: 12, rsvp: "going", ownTeam: true },
+    { id: "e2", type: "match", title: "Turnausottelu: Esimerkki United vs Sinitähti FC", team: own, ...day(now, 2, 10, 0, 90), place, going: 8, capacity: 12, rsvp: null, ownTeam: true },
+    { id: "e3", type: "training", title: "Kuntopiiri ja palauttava venyttely", team: own, ...day(now, 3, 11, 0, 60), place, going: 6, capacity: 12, rsvp: null, ownTeam: true },
+    { id: "e4", type: "training", title: "Torjuntaharjoitus maalivahdeille ja puolustajille", team: own, ...day(now, 6, 17, 30, 75), place, going: 5, capacity: 12, rsvp: "maybe", ownTeam: true },
+    { id: "e5", type: "match", title: "Harjoitusottelu: Töölö 2017 Siniset vs Töölö 2017 Valkoiset", team: own, ...day(now, 9, 12, 0, 90), place, going: 10, capacity: 12, rsvp: null, ownTeam: true },
+    { id: "e6", type: "training", title: "Syysleirin infotilaisuus vanhemmille", team: "Töölö 2016 Valkoiset", ...day(now, 4, 18, 0, 60), place: "Seurataloni, kerhohuone", going: 14, capacity: 40, rsvp: null, ownTeam: false },
+    { id: "e7", type: "match", title: "Sarjaottelu: Töölö 2016 Valkoiset vs Esimerkki Rangers", team: "Töölö 2016 Valkoiset", ...day(now, 7, 9, 30, 90), place, going: 11, capacity: 14, rsvp: null, ownTeam: false },
+  ];
+  return list.sort((a, b) => a.start.localeCompare(b.start));
 }

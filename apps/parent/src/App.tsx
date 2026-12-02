@@ -1,50 +1,35 @@
-import { useMemo } from "react";
+import { useEffect, useState } from "react";
 import { createHomeData } from "@club-coach/shared";
 import { useTheme } from "./useTheme";
-import { HeroBackground, StatusBar } from "./components/HeroBackground";
-import { Sticker } from "./components/Sticker";
-import { SheetTexture } from "./components/SheetTexture";
-import { Avatar, Crest, Selector } from "./components/Selector";
-import { NextEventCard } from "./components/NextEventCard";
-import { QuickTiles } from "./components/QuickTiles";
-import { BottomBar } from "./components/BottomBar";
+import { Phone } from "./components/Phone";
 import { ThemeSwitcher } from "./components/ThemeSwitcher";
 
-export function App() {
-  const now = useMemo(() => new Date(), []);
-  const data = useMemo(() => createHomeData(now), [now]);
-  const { theme, setTheme, mode, setMode, themes } = useTheme(data.club.theme);
+const BOTH_W = 402 + 48 + 412; // iOS + gap + Android (Android only from 940 px)
+const TWO = 940;
 
+/** Scale for the device showcase so both phones and the switcher fit the window. */
+function useFit() {
+  const calc = () => {
+    const two = window.innerWidth >= TWO;
+    return Math.min(1, (window.innerHeight - 140) / (two ? 880 : 848), (window.innerWidth - 48) / (two ? BOTH_W : 402));
+  };
+  const [scale, setScale] = useState(calc);
+  useEffect(() => {
+    const on = () => setScale(calc());
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, []);
+  return scale;
+}
+
+export function App() {
+  const { theme, setTheme, mode, setMode, themes } = useTheme(createHomeData().club.theme);
+  const scale = useFit();
   return (
     <div className="stage">
-      <div className="phone">
-        <main className="screen">
-          <header className="hero">
-            <HeroBackground />
-            <StatusBar />
-          </header>
-          <div className="sheet">
-            <SheetTexture />
-            <Sticker />
-            <div className="sheet-body">
-              <Selector
-                ariaLabel={`Valittu henkilö: ${data.child.firstName} ${data.child.lastName}. Vaihda henkilöä`}
-                leading={<Avatar />}
-                label={`${data.child.firstName} ${data.child.lastName}`}
-              />
-              <Selector
-                ariaLabel={`Valittu seura: ${data.club.name}, ${data.club.team}. Vaihda seuraa`}
-                leading={<Crest />}
-                label={data.club.name}
-                sublabel={data.club.team}
-              />
-              <NextEventCard event={data.nextEvent} now={now} />
-              <QuickTiles />
-            </div>
-          </div>
-        </main>
-        <BottomBar unread={data.unreadMessages} />
-        <div className="home-zone" aria-hidden="true"><span /></div>
+      <div className="devices" style={{ ["--fit" as string]: scale }}>
+        <Phone platform="ios" initial="home" />
+        <Phone platform="android" initial="events" />
       </div>
       <ThemeSwitcher theme={theme} mode={mode} themes={themes} setTheme={setTheme} setMode={setMode} />
     </div>

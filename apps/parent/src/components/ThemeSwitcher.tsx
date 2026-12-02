@@ -7,7 +7,7 @@ interface Props { theme: ThemeId; mode: Mode; themes: ThemeId[]; setTheme: (t: T
 /** Prototype control, only shown next to the phone frame on wide screens. */
 export function ThemeSwitcher({ theme, mode, themes, setTheme, setMode }: Props) {
   return (
-    <aside className="switcher" aria-label="Prototyypin asetukset">
+    <aside className="switcher" data-theme={theme} data-mode="dark" aria-label="Prototyypin asetukset">
       <div role="group" aria-label="Tila">
         {(["light", "dark"] as const).map((m) => (
           <button key={m} type="button" aria-pressed={mode === m} onClick={() => setMode(m)}>{m === "light" ? "Vaalea" : "Tumma"}</button>

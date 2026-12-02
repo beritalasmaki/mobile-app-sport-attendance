@@ -30,7 +30,8 @@ Figma variables map 1:1 to CSS variables (colour roles per mode, club modes, spa
 - **Tests:** vitest checks WCAG contrast of the token pairs used on the home screen for all 6 theme x mode combinations (70 tests with the date formatting).
 - **Placeholders:** the player sticker is a neutral silhouette, the crest and club name are fictional, no real photos or crests (rights, see section 1).
 - **Installable PWA:** `apps/parent/public/manifest.webmanifest` (standalone, Finnish, theme colour = blue hero base), icons in `public/icons` (192, 512, maskable 512, apple-touch 180, SVG; placeholder rings, no crest), hand-written `public/sw.js` (no Workbox: the shell is one page). Navigations are network first with the cached shell as fallback, same-origin assets stale-while-revalidate; registered in production builds only. Checked in a production preview: the worker takes control and the screen renders offline. Top safe-area inset added to the hero for the iOS translucent status bar.
-- Not built yet: other screens, Vercel deploy, update prompt for new versions, icon from the real crest.
+- **Screens:** Koti and Tapahtumat (list with tabs, filters, search and sign-up). Wide screens show a dark stage with an iOS and an Android phone (decorative system bars only; a real device draws its own).
+- Not built yet: other screens,  update prompt for new versions, icon from the real crest.
 
 ## 5. Open choices (decided later, with the experts)
 - Native wrapper (React Native/Expo or a Capacitor wrapper) versus staying a PWA, depending on notification and store-presence needs.

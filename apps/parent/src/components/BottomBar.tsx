@@ -4,9 +4,9 @@ interface Props { unread: number }
 
 export function BottomBar({ unread }: Props) {
   const items = [
-    { label: "Aloitussivu", Icon: HomeIcon, active: true },
+    { label: "Koti", Icon: HomeIcon, active: true },
     { label: "Tapahtumat", Icon: CalendarIcon },
-    { label: "Viestit ja laskut", Icon: EnvelopeIcon, count: unread },
+    { label: "Viestit", Icon: EnvelopeIcon, count: unread },
     { label: "Omat tiedot", Icon: UserIcon },
   ];
   return (

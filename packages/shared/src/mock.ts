@@ -12,7 +12,7 @@ export function createHomeData(now: Date = new Date()): HomeData {
       title: "Miniklubi-18 harjoitukset ja pelianalyysi tekonurmella",
       start: start.toISOString(),
       end: end.toISOString(),
-      place: "Saharan tekonurmikenttä",
+      place: "Saharan tekonurmikenttä, pohjoissisäänkäynti",
     },
     unreadMessages: 3,
   };

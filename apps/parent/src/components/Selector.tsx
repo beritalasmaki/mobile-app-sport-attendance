@@ -6,14 +6,14 @@ interface Props { leading: ReactNode; label: string; sublabel?: string; ariaLabe
 /** 44 px high dropdown row for the child and the club. */
 export function Selector({ leading, label, sublabel, ariaLabel, onClick }: Props) {
   return (
-    <button type="button" className="selector" aria-label={ariaLabel} aria-haspopup="listbox" onClick={onClick}>
+    <div className="row"><button type="button" className="selector" aria-label={ariaLabel} aria-haspopup="listbox" onClick={onClick}>
       {leading}
       <span className="selector-text">
         <span className={sublabel ? "selector-title selector-title--sm" : "selector-title"}>{label}</span>
         {sublabel && <span className="selector-sub">{sublabel}</span>}
       </span>
       <ChevronDownIcon className="icon" aria-hidden="true" />
-    </button>
+    </button></div>
   );
 }
 

@@ -9,13 +9,15 @@ const TILES = [
 
 export function QuickTiles() {
   return (
-    <nav className="tiles" aria-label="Pikavalinnat">
-      {TILES.map(({ label, Icon }) => (
-        <a key={label} href="#" className="card tile" onClick={(e) => e.preventDefault()}>
-          <Icon className="icon" aria-hidden="true" />
-          <span>{label}</span>
-        </a>
-      ))}
+    <nav className="row row--tiles" aria-label="Pikavalinnat">
+      <div className="tiles">
+        {TILES.map(({ label, Icon }) => (
+          <a key={label} href="#" className="card tile" onClick={(e) => e.preventDefault()}>
+            <Icon className="icon" aria-hidden="true" />
+            <span className="tile-label">{label}</span>
+          </a>
+        ))}
+      </div>
     </nav>
   );
 }

@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { createHomeData } from "@club-coach/shared";
 import { useTheme } from "./useTheme";
-import { HeroBackground } from "./components/HeroBackground";
+import { HeroBackground, StatusBar } from "./components/HeroBackground";
 import { Sticker } from "./components/Sticker";
 import { SheetTexture } from "./components/SheetTexture";
 import { Avatar, Crest, Selector } from "./components/Selector";
@@ -21,6 +21,7 @@ export function App() {
         <main className="screen">
           <header className="hero">
             <HeroBackground />
+            <StatusBar />
           </header>
           <div className="sheet">
             <SheetTexture />
@@ -43,6 +44,7 @@ export function App() {
           </div>
         </main>
         <BottomBar unread={data.unreadMessages} />
+        <div className="home-zone" aria-hidden="true"><span /></div>
       </div>
       <ThemeSwitcher theme={theme} mode={mode} themes={themes} setTheme={setTheme} setMode={setMode} />
     </div>

@@ -11,3 +11,6 @@ npm run build    # type check and production build
 ```
 Layout: `apps/parent` (React + Vite + TypeScript), `packages/shared` (generated tokens, types, mock data), `design/tokens.json` (token source, mirrors the Figma variables), `scripts/build-tokens.mjs`.
 
+
+## Deploy (Vercel)
+Import the repo in Vercel with the repository root as Root Directory; `vercel.json` sets install, build and output (`apps/parent/dist`) and cache headers for the service worker. Open the URL on a phone and use "Add to Home Screen". PWA install needs HTTPS, which Vercel provides.

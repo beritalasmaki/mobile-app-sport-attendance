@@ -22,7 +22,8 @@ Change a token here and in Figma together. Do not add colours, sizes or spacing 
 - Dark palette: neutral grey base `#24272b`, raised `#333840`, border `#555d69`; per club two tones: mid tone = `action/primary` (buttons, selected chips, sign-up thumb; white label, Keltainen dark label) and light tint = `fill/club` = `text/accent` (accent text, icons, dots, rings). Dark action fills are 2:1 against cards (the label carries the meaning); light mode stays 3:1.
 - Club themes: Pitch = KTP (green, gold metal), Sininen = HJK (blue, silver metal), Keltainen = KuPS (yellow, gold metal).
 - Metal: paint styles `metal-club` (edges, hero frame) and `metal-nav` (active nav line: green metal / silver / gold) bound to Teema variables.
-- Depth: `shadow/color` (UI, subtle), `shadow/depth` (hero only), `glass/*`, `glow/color`, `icon/detail` (decorative only), `chrome/home-indicator`.
+- Depth: `shadow/color` (UI, subtle), `shadow/depth` (hero only), `glass/*`, `glow/color` (club tinted via Theme `glow/light|dark`, 28-35 % alpha, blur 10; primary buttons only), `icon/detail` (decorative only), `chrome/home-indicator`.
+- Sininen text accent was brightened for visibility: light `#1a56d6` (6.3:1 on white), dark `#a9c9ff` (7.0:1 on raised). `action/primary` stays `#0b3f9e`.
 - Contrast: text 4.5:1, icons and graphics 3:1; colour never carries meaning alone. All six club x mode combinations checked.
 
 ## 3. Type, space, shape, depth

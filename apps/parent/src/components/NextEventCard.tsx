@@ -1,7 +1,7 @@
 import { CalendarDaysIcon, ClockIcon, MapPinIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
 import { formatEventTime, relativeDay, type ClubEvent } from "@club-coach/shared";
 
-export function NextEventCard({ event, now }: { event: ClubEvent; now: Date }) {
+export function NextEventCard({ event, now, onOpen }: { event: ClubEvent; now: Date; onOpen: () => void }) {
   return (
     <div className="row row--event">
       <article className="card event-card" aria-labelledby="next-event-title">
@@ -16,7 +16,7 @@ export function NextEventCard({ event, now }: { event: ClubEvent; now: Date }) {
             <p className="event-line"><ClockIcon className="icon" aria-hidden="true" /><span className="ellipsis">{formatEventTime(event.start, event.end)}</span></p>
             <p className="event-line"><MapPinIcon className="icon" aria-hidden="true" /><span className="ellipsis">{event.place}</span></p>
           </div>
-          <button type="button" className="btn">
+          <button type="button" className="btn" onClick={onOpen}>
             Avaa <ArrowRightIcon className="icon" aria-hidden="true" />
           </button>
         </div>

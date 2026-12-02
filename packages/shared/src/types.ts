@@ -13,7 +13,7 @@ export interface ClubEvent {
 export interface HomeData { child: Child; club: Club; nextEvent: ClubEvent; unreadMessages: number }
 
 export type EventType = "training" | "match";
-export type Rsvp = "going" | "maybe" | "no";
+export type Rsvp = "going" | "no";
 export interface EventItem extends ClubEvent {
   type: EventType;
   team: string;

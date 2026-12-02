@@ -29,15 +29,30 @@ export function Phone({ platform, initial }: { platform: Platform; initial: Rout
     ro.observe(el);
     return () => ro.disconnect();
   }, [route]);
-  const onRsvp = (id: string, value: Rsvp) =>
-    setEvents((list) => list.map((e) => (e.id === id ? { ...e, rsvp: e.rsvp === value ? null : value } : e)));
+  const [toast, setToast] = useState<{ id: string; text: string; undo: () => void } | null>(null);
+  useEffect(() => {
+    if (!toast) return;
+    const t = window.setTimeout(() => setToast(null), 3500);
+    return () => window.clearTimeout(t);
+  }, [toast]);
+  const onRsvp = (id: string, value: Rsvp) => {
+    const before = events.find((e) => e.id === id)?.rsvp ?? null;
+    const after = before === value ? null : value;
+    const apply = (r: Rsvp | null) => setEvents((list) => list.map((e) => (e.id === id ? { ...e, rsvp: r } : e)));
+    apply(after);
+    setToast({
+      id: `${id}-${Date.now()}`,
+      text: after === "going" ? "Ilmoittauduit tapahtumaan" : after === "no" ? "Merkitty: et osallistu" : "Vastaus poistettu",
+      undo: () => { apply(before); setToast(null); },
+    });
+  };
 
   return (
     <div className={`phone phone--${platform}`} data-route={route}>
       <SystemBar platform={platform} />
       <main className="screen">
         {route === "home" ? (
-          <>
+          <div className="route" key="home">
             <header className="hero" ref={heroRef}>
               <HeroBackground />
             </header>
@@ -47,15 +62,21 @@ export function Phone({ platform, initial }: { platform: Platform; initial: Rout
               <div className="sheet-body">
                 <Selector ariaLabel={`Valittu henkilö: ${data.child.firstName} ${data.child.lastName}. Vaihda henkilöä`} leading={<Avatar />} label={`${data.child.firstName} ${data.child.lastName}`} />
                 <Selector ariaLabel={`Valittu seura: ${data.club.name}, ${data.club.team}. Vaihda seuraa`} leading={<Crest />} label={data.club.name} sublabel={data.club.team} />
-                <NextEventCard event={data.nextEvent} now={now} />
-                <QuickTiles />
+                <NextEventCard event={data.nextEvent} now={now} onOpen={() => setRoute("events")} />
+                <QuickTiles onOpen={() => setRoute("events")} />
               </div>
             </div>
-          </>
+          </div>
         ) : (
-          <EventsScreen child={data.child} events={events} onRsvp={onRsvp} />
+          <div className="route" key="events"><EventsScreen child={data.child} events={events} onRsvp={onRsvp} /></div>
         )}
       </main>
+      {toast && (
+        <div className="toast" role="status" key={toast.id}>
+          <span>{toast.text}</span>
+          <button type="button" onClick={toast.undo}>Kumoa</button>
+        </div>
+      )}
       <BottomBar unread={data.unreadMessages} route={route} onNavigate={setRoute} />
       <div className="home-zone" aria-hidden="true"><span /></div>
     </div>

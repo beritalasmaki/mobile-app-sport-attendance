@@ -1,5 +1,3 @@
-import metalLines from "../assets/metal-lines.png";
-
 /** Hero rings and the brushed lines sunk into the sheet (Figma "Sivu · tausta"). Cards stay solid, so no text sits on the texture. */
 export function SheetTexture() {
   return (
@@ -9,7 +7,7 @@ export function SheetTexture() {
           <circle key={r} cx="201" cy="14" r={r} style={{ fill: "var(--fill-club)" }} opacity="var(--texture-ring-opacity)" />
         ))}
       </svg>
-      <div className="sheet-lines" style={{ backgroundImage: `url(${metalLines})` }} />
+      <div className="sheet-lines" />
     </div>
   );
 }

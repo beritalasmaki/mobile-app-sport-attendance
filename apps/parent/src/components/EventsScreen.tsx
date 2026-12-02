@@ -1,4 +1,5 @@
 import { useId, useMemo, useState } from "react";
+import { useSlider } from "../useSlider";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import type { Child, EventItem, EventType, Rsvp } from "@club-coach/shared";
 import { Avatar, Selector } from "./Selector";
@@ -7,7 +8,7 @@ import { EventCard } from "./EventCard";
 type Tab = "upcoming" | "mine" | "other";
 const TABS: { id: Tab; label: string; hint: string }[] = [
   { id: "upcoming", label: "Tulevat", hint: "Tulevat harjoitukset ja ottelut, joihin voit ilmoittautua." },
-  { id: "mine", label: "Omat", hint: "Tapahtumat, joihin olet vastannut Osallistun tai Ehkä." },
+  { id: "mine", label: "Omat", hint: "Tapahtumat, joihin olet ilmoittautunut." },
   { id: "other", label: "Muut", hint: "Seuran muiden joukkueiden tapahtumat." },
 ];
 const CHIPS: { id: "all" | EventType; label: string }[] = [
@@ -24,12 +25,13 @@ export function EventsScreen({ child, events, onRsvp }: Props) {
   const [chip, setChip] = useState<"all" | EventType>("all");
   const [query, setQuery] = useState("");
   const searchId = useId();
+  const tabsRef = useSlider<HTMLDivElement>('[aria-selected="true"]', tab);
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase();
     return events.filter((e) => {
       if (tab === "upcoming" && !e.ownTeam) return false;
-      if (tab === "mine" && !(e.ownTeam && (e.rsvp === "going" || e.rsvp === "maybe"))) return false;
+      if (tab === "mine" && !(e.ownTeam && e.rsvp === "going")) return false;
       if (tab === "other" && e.ownTeam) return false;
       if (chip !== "all" && e.type !== chip) return false;
       return !q || `${e.title} ${e.place} ${e.team}`.toLowerCase().includes(q);
@@ -51,10 +53,10 @@ export function EventsScreen({ child, events, onRsvp }: Props) {
         </label>
       </div>
       <div className="ev-pad">
-        <div className="tabs" role="tablist" aria-label="Tapahtumien näkymä">
+        <div className="tabs" role="tablist" aria-label="Tapahtumien näkymä" ref={tabsRef}>
           {TABS.map((t) => (
             <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className="tab" onClick={() => setTab(t.id)}>
-              <span>{t.label}</span><i aria-hidden="true" />
+              <span>{t.label}</span>
             </button>
           ))}
         </div>
@@ -65,11 +67,11 @@ export function EventsScreen({ child, events, onRsvp }: Props) {
           <button key={c.id} type="button" className="chip" aria-pressed={chip === c.id} onClick={() => setChip(c.id)}>{c.label}</button>
         ))}
       </div>
-      <div className="ev-pad ev-list" aria-live="polite">
+      <div className="ev-pad ev-list" aria-live="polite" key={`${tab}-${chip}`}>
         {visible.length === 0 ? (
           <p className="ev-empty">Ei tapahtumia. Kokeile toista välilehteä tai tyhjennä haku.</p>
         ) : (
-          visible.map((e) => <EventCard key={e.id} event={e} onRsvp={onRsvp} />)
+          visible.map((e, i) => <EventCard key={e.id} event={e} index={i} onRsvp={onRsvp} />)
         )}
       </div>
     </div>

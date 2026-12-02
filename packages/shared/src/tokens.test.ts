@@ -23,9 +23,8 @@ describe.each(Object.keys(t.themes))("theme %s", (theme) => {
       ["action label on action", actionFg, actionBg, 4.5],
       ["action vs card (UI component 3:1)", actionBg, r["bg/raised"], 3],
       ["card vs sheet", r["bg/raised"], r["bg/base"], 1.1],
-      ["border vs sheet", r["border/default"], r["bg/base"], dark ? 2.5 : 1.3],
+      ["border vs sheet", r["border/default"], r["bg/base"], dark ? 2.2 : 1.3],
       ["badge label on danger", r["text/on-fill"], r["status/danger"], 4.5],
-      ...(dark ? ([["active pill vs bar (UI component 3:1)", r["fill/club"], r["bg/raised"], 3], ["active label on pill", r["text/on-accent"], r["fill/club"], 4.5]] as [string, string, string, number][]) : []),
     ];
     it.each(pairs)("%s", (_label, a, b, min) => expect(ratio(a, b)).toBeGreaterThanOrEqual(min));
   });

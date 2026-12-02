@@ -18,7 +18,7 @@ describe("createEvents", () => {
   it("has events for every tab", () => {
     expect(events.some((e) => e.ownTeam)).toBe(true);
     expect(events.some((e) => !e.ownTeam)).toBe(true);
-    expect(events.some((e) => e.rsvp === "going" || e.rsvp === "maybe")).toBe(true);
+    expect(events.some((e) => e.rsvp === "going")).toBe(true);
   });
 });
 

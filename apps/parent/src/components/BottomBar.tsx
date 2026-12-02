@@ -1,5 +1,6 @@
 import { CalendarIcon, EnvelopeIcon, HomeIcon, UserIcon } from "@heroicons/react/24/outline";
 import type { Route } from "../routes";
+import { useSlider } from "../useSlider";
 
 interface Props { unread: number; route: Route; onNavigate: (r: Route) => void }
 
@@ -10,8 +11,9 @@ export function BottomBar({ unread, route, onNavigate }: Props) {
     { label: "Viestit", Icon: EnvelopeIcon, count: unread },
     { label: "Omat tiedot", Icon: UserIcon },
   ];
+  const ref = useSlider<HTMLElement>('[aria-current="page"]', route);
   return (
-    <nav className="bar" aria-label="Päävalikko">
+    <nav className="bar" aria-label="Päävalikko" ref={ref}>
       {items.map(({ label, Icon, target, count }) => (
         <a
           key={label}

@@ -11,7 +11,7 @@ const TWO = 940;
 function useFit() {
   const calc = () => {
     const two = window.innerWidth >= TWO;
-    return Math.min(1, (window.innerHeight - 140) / (two ? 880 : 848), (window.innerWidth - 48) / (two ? BOTH_W : 402));
+    return Math.min(1, (window.innerHeight - 200) / (two ? 880 : 848), (window.innerWidth - 48) / (two ? BOTH_W : 402));
   };
   const [scale, setScale] = useState(calc);
   useEffect(() => {
@@ -28,8 +28,14 @@ export function App() {
   return (
     <div className="stage">
       <div className="devices" style={{ ["--fit" as string]: scale }}>
-        <Phone platform="ios" initial="home" />
-        <Phone platform="android" initial="events" />
+        <figure className="device">
+          <figcaption className="device-label"><b>iPhone</b><span>iOS</span></figcaption>
+          <Phone platform="ios" initial="home" />
+        </figure>
+        <figure className="device">
+          <figcaption className="device-label"><b>Android-puhelin</b><span>Android</span></figcaption>
+          <Phone platform="android" initial="events" />
+        </figure>
       </div>
       <ThemeSwitcher theme={theme} mode={mode} themes={themes} setTheme={setTheme} setMode={setMode} />
     </div>

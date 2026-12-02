@@ -1,4 +1,3 @@
-import metalLines from "../assets/metal-lines.png";
 import signal from "../assets/ios-signal.svg";
 import wifi from "../assets/ios-wifi.svg";
 import battery from "../assets/ios-battery.svg";
@@ -32,9 +31,8 @@ export function HeroBackground() {
             key={r}
             cx="201" cy="250" r={r}
             fill="none" strokeWidth="26"
-            opacity={i % 2 === 0 ? 0.4 : 0.22}
+            className={i % 2 === 0 ? "ring-a" : "ring-b"}
             filter="url(#ring-shadow)"
-            style={{ stroke: i % 2 === 0 ? "var(--fill-club)" : "var(--accent)" }}
           />
         ))}
         <circle cx="201" cy="250" r="165" fill="none" stroke="url(#metal)" strokeWidth="3" />
@@ -42,7 +40,7 @@ export function HeroBackground() {
         <rect x="11.25" y="53.25" width="379.5" height="241.5" rx="15" fill="none" strokeWidth="2.5" style={{ stroke: "var(--metal-1)" }} />
         <rect x="16.5" y="58.5" width="369" height="231" rx="15.5" fill="none" strokeWidth="1" style={{ stroke: "var(--metal-1)" }} />
       </svg>
-      <div className="hero-lines" style={{ backgroundImage: `url(${metalLines})` }} />
+      <div className="hero-lines" />
     </div>
   );
 }

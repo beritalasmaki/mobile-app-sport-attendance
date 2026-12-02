@@ -13,9 +13,9 @@ css += `:root {\n${shape.join("\n")}\n}\n`;
 for (const [theme, def] of Object.entries(t.themes)) {
   for (const mode of ["light", "dark"]) {
     const roles = { ...t.shared[mode], ...def[mode] };
-    // semantic action colours: dark mode uses the bright club fill (contrast fix, see docs/project-log.md)
-    roles["action/bg"] = mode === "dark" ? roles["fill/club"] : roles["action/primary"];
-    roles["action/fg"] = mode === "dark" ? roles["text/on-accent"] : roles["action/on-primary"];
+    // action = club mid tone with its own label colour in both modes
+    roles["action/bg"] = roles["action/primary"];
+    roles["action/fg"] = roles["action/on-primary"];
     def.metal.forEach((m, i) => (roles[`metal/${i + 1}`] = m));
     const sel = `[data-theme="${theme}"][data-mode="${mode}"]`;
     css += block(theme === "blue" && mode === "light" ? `:root, ${sel}` : sel, roles);

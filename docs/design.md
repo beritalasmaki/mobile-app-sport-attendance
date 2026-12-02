@@ -17,8 +17,9 @@ Change a token here and in Figma together. Do not add colours, sizes or spacing 
 - Surfaces: `bg/base` page, `bg/raised` cards, `bg/sunken` panels, `bg/overlay` selectors on photos (92 %), `border/default`.
 - Text: `text/primary`, `text/secondary`, `text/muted` (only on raised), `text/on-fill`, `text/on-accent`, `text/accent` (club colour, see below).
 - Action: `action/primary` + `action/on-primary`; `fill/club` (club colour fill), `accent`, `brand/deep`, `status/success|danger`.
-- `action/primary` is never used as text on dark surfaces (3.1-3.2:1). Links and active nav use `text/accent`:
-  light = strong club colour (Keltainen: dark gold `#7A5A12`, yellow on white is 1.6:1), dark = `fill/club` (7.9:1 or more).
+- `action/primary` is never used as text on dark surfaces. Links and active nav use `text/accent`:
+  light = strong club colour (Keltainen: dark gold `#7A5A12`, yellow on white is 1.6:1), dark = `fill/club`, the club's light tint (7.4:1 or more).
+- Dark palette: neutral grey base `#24272b`, raised `#333840`, border `#555d69`; per club two tones: mid tone = `action/primary` (buttons, selected chips, sign-up thumb; white label, Keltainen dark label) and light tint = `fill/club` = `text/accent` (accent text, icons, dots, rings). Dark action fills are 2:1 against cards (the label carries the meaning); light mode stays 3:1.
 - Club themes: Pitch = KTP (green, gold metal), Sininen = HJK (blue, silver metal), Keltainen = KuPS (yellow, gold metal).
 - Metal: paint styles `metal-club` (edges, hero frame) and `metal-nav` (active nav line: green metal / silver / gold) bound to Teema variables.
 - Depth: `shadow/color` (UI, subtle), `shadow/depth` (hero only), `glass/*`, `glow/color`, `icon/detail` (decorative only), `chrome/home-indicator`.

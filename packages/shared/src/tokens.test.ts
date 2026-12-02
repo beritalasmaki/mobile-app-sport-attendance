@@ -11,9 +11,8 @@ describe.each(Object.keys(t.themes))("theme %s", (theme) => {
   describe.each(["light", "dark"] as const)("%s", (mode) => {
     const r = { ...t.shared[mode], ...t.themes[theme][mode] } as Record<string, string>;
     const dark = mode === "dark";
-    // dark mode: action = bright club fill with dark label (contrast fix); light: action/primary
-    const actionBg = dark ? r["fill/club"] : r["action/primary"];
-    const actionFg = dark ? r["text/on-accent"] : r["action/on-primary"];
+    const actionBg = r["action/primary"];
+    const actionFg = r["action/on-primary"];
     const pairs: [string, string, string, number][] = [
       ["text/primary on raised", r["text/primary"], r["bg/raised"], 4.5],
       ["text/secondary on raised", r["text/secondary"], r["bg/raised"], 4.5],
@@ -21,7 +20,7 @@ describe.each(Object.keys(t.themes))("theme %s", (theme) => {
       ["text/accent on raised", r["text/accent"], r["bg/raised"], 4.5],
       ["text/accent on base", r["text/accent"], r["bg/base"], 4.5],
       ["action label on action", actionFg, actionBg, 4.5],
-      ["action vs card (UI component 3:1)", actionBg, r["bg/raised"], 3],
+      ["action vs card (label carries meaning; dark mid tones 2:1)", actionBg, r["bg/raised"], dark ? 2 : 3],
       ["card vs sheet", r["bg/raised"], r["bg/base"], 1.1],
       ["border vs sheet", r["border/default"], r["bg/base"], dark ? 2.2 : 1.3],
       ["badge label on danger", r["text/on-fill"], r["status/danger"], 4.5],

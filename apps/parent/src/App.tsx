@@ -29,7 +29,7 @@ export function App() {
             <div className="sheet-body">
               <Selector
                 ariaLabel={`Valittu henkilö: ${data.child.firstName} ${data.child.lastName}. Vaihda henkilöä`}
-                leading={<Avatar initial={data.child.firstName[0]} />}
+                leading={<Avatar />}
                 label={`${data.child.firstName} ${data.child.lastName}`}
               />
               <Selector

@@ -1,5 +1,6 @@
 import { ChevronDownIcon } from "@heroicons/react/24/outline";
 import type { ReactNode } from "react";
+import { PersonShape } from "./Person";
 
 interface Props { leading: ReactNode; label: string; sublabel?: string; ariaLabel: string; onClick?: () => void }
 
@@ -17,8 +18,13 @@ export function Selector({ leading, label, sublabel, ariaLabel, onClick }: Props
   );
 }
 
-export function Avatar({ initial }: { initial: string }) {
-  return <span className="avatar" aria-hidden="true">{initial}</span>;
+/** Placeholder avatar: the Figma person, scaled to 13 %, on a sunken circle. */
+export function Avatar() {
+  return (
+    <span className="avatar" aria-hidden="true">
+      <svg width="32" height="27" viewBox="0 0 243 208"><PersonShape /></svg>
+    </span>
+  );
 }
 
 /** Placeholder crest (a real club crest is not used until rights are confirmed). */

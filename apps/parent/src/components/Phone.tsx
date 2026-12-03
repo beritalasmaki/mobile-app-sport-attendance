@@ -31,6 +31,7 @@ export function Phone({ platform, initial, onTheme }: { platform: Platform; init
   const club = member.clubs.find((c) => c.id === clubId) ?? member.clubs[0];
   // Picking a club changes the colour theme; picking another child switches to their first club.
   const pickClub = (id: string) => { const c = member.clubs.find((x) => x.id === id); if (c) { setClubId(c.id); onTheme(c.theme); } };
+  const pickContext = (childId: string, cid: string) => { const m = data.children.find((x) => x.id === childId); const c = m?.clubs.find((x) => x.id === cid); if (m && c) { setChildId(m.id); setClubId(c.id); onTheme(c.theme); } };
   const pickChild = (id: string) => { const m = data.children.find((x) => x.id === id); if (m) { setChildId(m.id); setClubId(m.clubs[0].id); onTheme(m.clubs[0].theme); } };
   // Events belong to the selected club/team; each team keeps its own sign-ups.
   const [eventsByClub, setEventsByClub] = useState<Record<string, ReturnType<typeof createEvents>>>({});
@@ -100,7 +101,7 @@ export function Phone({ platform, initial, onTheme }: { platform: Platform; init
             <EventDetailScreen event={events.find((e) => e.id === eventId) ?? events[0]} childName={child.firstName} initialTab={detailTabFromHash()} onBack={() => setRoute("events")} onRsvp={onRsvp} onFullScreen={setFullScreen} />
           </div>
         ) : (
-          <div className="route" key="events"><EventsScreen child={child} children={data.children} onChild={pickChild} events={events} onRsvp={onRsvp} onOpen={openEvent} /></div>
+          <div className="route" key="events"><EventsScreen child={member} club={club} members={data.children} onPick={pickContext} events={events} onRsvp={onRsvp} onOpen={openEvent} /></div>
         )}
       </main>
       {toast && (

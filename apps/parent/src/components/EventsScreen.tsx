@@ -1,8 +1,8 @@
 import { useId, useMemo, useState } from "react";
 import { useSlider } from "../useSlider";
 import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
-import type { Child, EventItem, EventType, Rsvp } from "@club-coach/shared";
-import { Avatar, PersonPick, type Option } from "./Selector";
+import type { Club, EventItem, EventType, Member, Rsvp } from "@club-coach/shared";
+import { ContextPick } from "./Selector";
 import { EventCard } from "./EventCard";
 
 type Tab = "upcoming" | "mine" | "other";
@@ -17,10 +17,10 @@ const CHIPS: { id: "all" | EventType; label: string }[] = [
   { id: "match", label: "Ottelut" },
 ];
 
-interface Props { child: Child; children: Child[]; onChild: (id: string) => void; events: EventItem[]; onRsvp: (id: string, value: Rsvp) => void; onOpen: (id: string) => void }
+interface Props { child: Member; club: Club; members: Member[]; onPick: (childId: string, clubId: string) => void; events: EventItem[]; onRsvp: (id: string, value: Rsvp) => void; onOpen: (id: string) => void }
 
 /** Tapahtumat (Figma mid-fi "Events · list"): header, child selector, search, tabs, filter chips, event cards with sign-up. */
-export function EventsScreen({ child, children, onChild, events, onRsvp, onOpen }: Props) {
+export function EventsScreen({ child, club, members, onPick, events, onRsvp, onOpen }: Props) {
   const [tab, setTab] = useState<Tab>("upcoming");
   const [chip, setChip] = useState<"all" | EventType>("all");
   const [query, setQuery] = useState("");
@@ -38,7 +38,6 @@ export function EventsScreen({ child, children, onChild, events, onRsvp, onOpen 
     });
   }, [events, tab, chip, query]);
 
-  const people: Option[] = children.map((c) => ({ id: c.id, label: `${c.firstName} ${c.lastName}`, leading: <Avatar /> }));
   const hint = TABS.find((t) => t.id === tab)!.hint;
   return (
     <div className="events">
@@ -46,7 +45,7 @@ export function EventsScreen({ child, children, onChild, events, onRsvp, onOpen 
         <div className="ev-titles">
           <h1>Tapahtumat</h1>
         </div>
-        <PersonPick options={people} value={child.id} onChange={onChild} />
+        <ContextPick members={members} childId={child.id} clubId={club.id} onPick={onPick} />
       </header>
       <div className="ev-pad">
         <label className="search" htmlFor={searchId}>

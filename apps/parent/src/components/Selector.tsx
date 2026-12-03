@@ -12,7 +12,7 @@ function useDocMode() {
   }, []);
   return mode;
 }
-import type { Club } from "@club-coach/shared";
+import type { Club, Member } from "@club-coach/shared";
 import { PersonShape } from "./Person";
 
 export interface Option { id: string; label: string; sublabel?: string; leading: ReactNode }
@@ -75,19 +75,44 @@ export function Selector({ options, value, onChange, ariaLabel, menuLabel }: Pro
   );
 }
 
-/** Compact person dropdown in the Tapahtumat header. */
-export function PersonPick({ options, value, onChange }: { options: Option[]; value: string; onChange: (id: string) => void }) {
+/** Compact context dropdown in the Tapahtumat header: one choice of child + team, grouped by child. */
+export function ContextPick({ members, childId, clubId, onPick }: { members: Member[]; childId: string; clubId: string; onPick: (childId: string, clubId: string) => void }) {
   const [open, setOpen] = useState(false);
   const ref = useDismiss(open, () => setOpen(false));
-  const cur = options.find((o) => o.id === value) ?? options[0];
+  const child = members.find((m) => m.id === childId) ?? members[0];
+  const club = child.clubs.find((c) => c.id === clubId) ?? child.clubs[0];
   return (
     <div className="pick-wrap" ref={ref}>
-      <button type="button" className="person-pick" aria-label={`Valittu henkilö: ${cur.label}. Vaihda henkilöä`} aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        <Avatar />
-        <span className="person-pick-name">{cur.label.split(" ")[0]}</span>
+      <button type="button" className="person-pick context-pick" aria-label={`Valittu: ${child.firstName}, ${club.name}, ${club.team}. Vaihda lasta tai joukkuetta`} aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <Crest club={club} />
+        <span className="selector-text">
+          <span className="selector-title selector-title--sm">{child.firstName}</span>
+          <span className="selector-sub">{club.team}</span>
+        </span>
         <ChevronDownIcon className="icon chev" aria-hidden="true" />
       </button>
-      {open && <Menu align="end" options={options} value={cur.id} label="Valitse henkilö" onPick={(id) => { onChange(id); setOpen(false); }} />}
+      {open && (
+        <div className="menu menu--end" role="listbox" aria-label="Valitse lapsi ja joukkue">
+          {members.map((m) => (
+            <div key={m.id} role="group" aria-label={`${m.firstName} ${m.lastName}`} className="menu-group">
+              <span className="menu-group-title">{m.firstName} {m.lastName}</span>
+              {m.clubs.map((c) => {
+                const on = m.id === child.id && c.id === club.id;
+                return (
+                  <button key={c.id} type="button" role="option" aria-selected={on} className="menu-item" onClick={() => { onPick(m.id, c.id); setOpen(false); }}>
+                    <Crest club={c} />
+                    <span className="selector-text">
+                      <span className="selector-title selector-title--sm">{c.name}</span>
+                      <span className="selector-sub">{c.team}</span>
+                    </span>
+                    {on && <CheckIcon className="icon icon--accent" aria-hidden="true" />}
+                  </button>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

@@ -348,7 +348,7 @@ a { color: inherit; text-decoration: none; }
 .mcard-face { position: absolute; inset: 0; display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-lg); overflow: hidden; border-radius: var(--radius-xl); backface-visibility: hidden; -webkit-backface-visibility: hidden; border: 1px solid var(--glass-stroke-mid); box-shadow: inset 0 1px 0 var(--glass-stroke-hi), var(--shadow-md) var(--shadow-color); }
 .mcard-face::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(115deg, var(--glass-fill) 0%, transparent 38%, transparent 62%, var(--glass-fill) 100%); opacity: .5; }
 .mcard-front { background: linear-gradient(180deg, color-mix(in srgb, var(--fill-club) 14%, var(--bg-raised)), var(--bg-raised) 60%); color: var(--text-primary); }
-.mcard-back { transform: rotateY(180deg); background: radial-gradient(120% 60% at 80% 0%, color-mix(in srgb, var(--fill-club) 40%, transparent), transparent 70%), linear-gradient(170deg, var(--hero-base), var(--brand-deep)); color: var(--action-on-primary); align-items: center; }
+.mcard-back { --on-back: var(--action-on-primary); transform: rotateY(180deg); background: radial-gradient(120% 60% at 80% 0%, color-mix(in srgb, var(--fill-club) 40%, transparent), transparent 70%), linear-gradient(170deg, var(--hero-base), var(--brand-deep)); color: var(--on-back); align-items: center; }
 .mcard-slot { align-self: center; width: var(--space-3xl); height: var(--space-sm); border-radius: var(--radius-full); background: var(--bg-sunken); box-shadow: inset 0 1px 2px var(--shadow-color); flex: none; }
 .mcard-back .mcard-slot { background: var(--brand-deep); }
 .mcard-brand { display: flex; align-items: center; gap: var(--space-sm); width: 100%; }
@@ -356,7 +356,7 @@ a { color: inherit; text-decoration: none; }
 .mcard-brand b, .mcard-brand i { display: block; font-style: normal; }
 .mcard-brand b { font-size: 14px; line-height: 18px; font-weight: 700; }
 .mcard-brand i { font-size: 12px; line-height: 16px; color: var(--text-secondary); }
-.mcard-brand--on-dark i { color: color-mix(in srgb, var(--action-on-primary) 78%, transparent); }
+.mcard-brand--on-dark i { color: color-mix(in srgb, var(--on-back) 78%, transparent); }
 .mcard-band { align-self: stretch; margin-inline: calc(var(--space-lg) * -1); padding: var(--space-xs) var(--space-lg); background: var(--action-primary); color: var(--action-on-primary); font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 .qr-wrap { align-self: center; padding: var(--space-sm); border-radius: var(--radius-lg); background: #fff; box-shadow: var(--shadow-sm) var(--shadow-color), inset 0 0 0 1px var(--border-default); color: #0f2420; }
 .qr { display: block; width: 100%; }
@@ -368,9 +368,9 @@ a { color: inherit; text-decoration: none; }
 .mcard-photo svg { width: 80%; height: auto; }
 .mcard-photo path { fill: var(--person-fill); stroke: none; }
 .mcard-name { font-size: 18px; line-height: 24px; font-weight: 700; text-align: center; }
-.mcard-team { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--action-on-primary) 78%, transparent); }
+.mcard-team { font-size: 12px; line-height: 16px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--on-back) 78%, transparent); }
 .mcard-valid { margin-top: auto; text-align: center; }
-.mcard-valid i { color: color-mix(in srgb, var(--action-on-primary) 70%, transparent); }
+.mcard-valid i { color: color-mix(in srgb, var(--on-back) 70%, transparent); }
 .mcard-valid b { font-size: 14px; line-height: 18px; }
 .mcard-shadow { position: absolute; left: 12%; right: 12%; bottom: calc(var(--space-2xl) * -1); height: var(--space-lg); border-radius: 50%; background: radial-gradient(closest-side, var(--shadow-depth), transparent); opacity: .35; filter: blur(6px); animation: float-shadow 6s ease-in-out infinite; }
 .mcard-hint { display: flex; align-items: center; gap: var(--space-sm); margin: var(--space-lg) 0 0; color: var(--text-muted); font-size: 13px; line-height: 18px; }
@@ -447,3 +447,6 @@ a { color: inherit; text-decoration: none; }
 .menu-group { display: flex; flex-direction: column; gap: var(--space-2xs); }
 .menu-group + .menu-group { margin-top: var(--space-xs); padding-top: var(--space-xs); border-top: 1px solid var(--border-default); }
 .menu-group-title { padding: var(--space-xs) var(--space-md) 0; font-size: 12px; line-height: 16px; font-weight: 700; color: var(--text-secondary); }
+
+/* The back of the card is dark in both modes, so its text must stay light: action/on-primary turns dark in dark mode. */
+[data-mode="dark"] .mcard-back { --on-back: var(--text-primary); }[data-mode="light"] .mcard-photo { background: color-mix(in srgb, var(--fill-club) 28%, var(--bg-sunken)); } /* the person is white in light mode and needs a tinted tile */

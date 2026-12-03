@@ -24,7 +24,6 @@ const startsWithOnboarding = () => fromHash() === null;
 export function Phone({ platform, initial, onTheme }: { platform: Platform; initial: Route; onTheme: (t: ThemeId) => void }) {
   const now = useMemo(() => new Date(), []);
   const data = useMemo(() => createHomeData(now), [now]);
-  const [events, setEvents] = useState(() => createEvents(now));
   const [childId, setChildId] = useState(data.child.id);
   const member = data.children.find((c) => c.id === childId) ?? data.children[0];
   const child = member;
@@ -33,7 +32,11 @@ export function Phone({ platform, initial, onTheme }: { platform: Platform; init
   // Picking a club changes the colour theme; picking another child switches to their first club.
   const pickClub = (id: string) => { const c = member.clubs.find((x) => x.id === id); if (c) { setClubId(c.id); onTheme(c.theme); } };
   const pickChild = (id: string) => { const m = data.children.find((x) => x.id === id); if (m) { setChildId(m.id); setClubId(m.clubs[0].id); onTheme(m.clubs[0].theme); } };
-  const [eventId, setEventId] = useState(data.nextEvent.id);
+  // Events belong to the selected club/team; each team keeps its own sign-ups.
+  const [eventsByClub, setEventsByClub] = useState<Record<string, ReturnType<typeof createEvents>>>({});
+  const events = eventsByClub[club.id] ?? createEvents(now, club.team);
+  const setEvents = (fn: (l: typeof events) => typeof events) => setEventsByClub((m) => ({ ...m, [club.id]: fn(m[club.id] ?? createEvents(now, club.team)) }));
+  const [eventId, setEventId] = useState("");
   const [fullScreen, setFullScreen] = useState(false);
   const openEvent = (id: string) => { setEventId(id); setRoute("event"); };
   const [onboarding, setOnboarding] = useState(startsWithOnboarding);
@@ -85,7 +88,7 @@ export function Phone({ platform, initial, onTheme }: { platform: Platform; init
                   options={data.children.map((c) => ({ id: c.id, label: `${c.firstName} ${c.lastName}`, leading: <Avatar /> }))} />
                 <Selector ariaLabel={`Valittu seura: ${club.name}, ${club.team}. Vaihda seuraa`} menuLabel="Valitse seura" value={club.id} onChange={pickClub}
                   options={member.clubs.map((c) => ({ id: c.id, label: c.name, sublabel: c.team, leading: <Crest club={c} /> }))} />
-                <NextEventCard event={data.nextEvent} now={now} onOpen={() => openEvent(data.nextEvent.id)} />
+                <NextEventCard event={events[0]} now={now} onOpen={() => openEvent(events[0].id)} />
                 <QuickTiles onOpen={() => setRoute("events")} onCards={() => setRoute("cards")} />
               </div>
             </div>

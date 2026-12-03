@@ -138,3 +138,7 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 - Omistaja siirsi tähteä mono-light-versiossa (ylös ja oikealle, hännän kärkeen). Sama siirto (+8,9 / -5,4 logon yksikköä) toistettiin kaikissa muissa logoissa (6 kpl, eri skaaloilla). Tähden maski-rako jätettiin omistajan versioiden mukaisesti paikalleen.
 - Hopeinen metallitähti poistettiin vanhanaikaisena. Värillisen version tähti käyttää nyt aksenttiväriä (`accent`: Sininen-teemassa oranssi, tummassa vaaleampi), pehmeää kiillettä, sisävaloa ja `shadow/depth`-varjoa. Perustelu: lämmin komplementtiväri erottuu sinisestä, ja "voittaja" luetaan heti.
 - Selitysdian tähtiteksti päivitetty vastaamaan uutta väriä.
+
+## 47. Nelisakarainen tähti
+
+- Omistajan referenssin mukaan tähti vaihdettiin nelisakaraiseksi, koveraksi kipinätähdeksi, jossa on sisempi tähtileikkaus (kaksoisviivan vaikutelma). Vektori (even-odd) korvasi vanhan viisisakaraisen kaikissa 7 logossa; asettelu pysyi omistajan siirtämänä. Värillisessä versiossa aksenttiväri, kiilto ja varjo säilyivät.

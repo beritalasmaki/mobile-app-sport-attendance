@@ -1,0 +1,12 @@
+{
+  "name": "club-coach",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["packages/*", "apps/*"],
+  "scripts": {
+    "dev": "npm run dev -w @club-coach/parent",
+    "build": "npm run build -w @club-coach/parent",
+    "test": "npm run test -w @club-coach/shared",
+    "typecheck": "npm run typecheck -w @club-coach/parent"
+  }
+}

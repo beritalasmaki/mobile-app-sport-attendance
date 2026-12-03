@@ -1,6 +1,6 @@
 # Club Coach: technology approach
 
-Status: proposal. Purpose: a portfolio case where the design is also a working, installable PWA. Backend and security are out of the designer's scope and would be done by hired experts.
+Status: started (first screen: parent home, see `docs/project-log.md` entry 22). Purpose: a portfolio case where the design is also a working, installable PWA. Backend and security are out of the designer's scope and would be done by hired experts.
 
 ## 1. Scope for the portfolio
 1. **Figma prototype** of the approved hi-fi screens (shared link, embedded in the portfolio).
@@ -22,6 +22,16 @@ Figma variables map 1:1 to CSS variables (colour roles per mode, club modes, spa
 - **Roles and permissions** (a product decision, written by the designer): a guardian sees only their own children and their teams; a coach sees the players and guardians of their teams; announcements are sent by coaches and admins and cannot be replied to; invoices are visible only to the guardian they are addressed to.
 - **Data protection checklist**: minors' data, guardian relationships, photos, health and allergy information, retention and deletion, consent, data export.
 - **Hire**: backend developer, security specialist (authentication, access control, testing), data protection advisor. Push notifications and store publishing need their own work.
+
+## 4b. As built so far
+- Monorepo with npm workspaces: `apps/parent`, `packages/shared`. The coach app is not started.
+- **Tokens:** `design/tokens.json` -> `scripts/build-tokens.mjs` -> `packages/shared/src/tokens.css` (one block per theme x mode, switched with `data-theme` and `data-mode` on `<html>`). Spacing and radius are also CSS variables. Components use only these variables.
+- **Plain CSS instead of Tailwind for now:** one screen does not need a utility layer and the tokens are already CSS variables. Tailwind can read the same variables later.
+- **Tests:** vitest checks WCAG contrast of the token pairs used on the home screen for all 6 theme x mode combinations (70 tests with the date formatting).
+- **Placeholders:** the player sticker is a neutral silhouette, the crest and club name are fictional, no real photos or crests (rights, see section 1).
+- **Installable PWA:** `apps/parent/public/manifest.webmanifest` (standalone, Finnish, theme colour = blue hero base), icons in `public/icons` (192, 512, maskable 512, apple-touch 180, SVG; placeholder rings, no crest), hand-written `public/sw.js` (no Workbox: the shell is one page). Navigations are network first with the cached shell as fallback, same-origin assets stale-while-revalidate; registered in production builds only. Checked in a production preview: the worker takes control and the screen renders offline. Top safe-area inset added to the hero for the iOS translucent status bar.
+- **Screens:** Koti and Tapahtumat (list with tabs, filters, search and sign-up). Wide screens show a dark stage with an iOS and an Android phone (decorative system bars only; a real device draws its own).
+- Not built yet: other screens,  update prompt for new versions, icon from the real crest.
 
 ## 5. Open choices (decided later, with the experts)
 - Native wrapper (React Native/Expo or a Capacitor wrapper) versus staying a PWA, depending on notification and store-presence needs.

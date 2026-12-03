@@ -12,7 +12,7 @@ export function Logo({ size = "lg", markOnly = false }: { size?: "lg" | "md"; ma
   const full = size === "lg" && !markOnly;
   return (
     <div className={`logo logo--${size}`} role="img" aria-label="Club Coach">
-      <span className="logo-mark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: full ? logoSvg : markSvg }} />
+      <span className="logo-mark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: full ? LOGO_FULL : LOGO_MARK }} />
       {size === "md" && !markOnly && <span className="logo-word" aria-hidden="true">Club Coach</span>}
     </div>
   );
@@ -175,18 +175,22 @@ const GoogleG = () => (
   </svg>
 );
 
-/** Gives an illustration depth: tinted gradient fill plus a glass sheen laid over the same shapes (tokens only, themed by CSS). */
-function glassArt(svg: string, id: string): string {
-  const a = svg.indexOf('<g fill="currentColor">');
-  const b = svg.lastIndexOf("</g>") + 4;
-  if (a < 0) return svg;
-  const shapes = svg.slice(a, b);
-  const body = shapes.replace('fill="currentColor"', `fill="url(#${id}-g)"`);
-  const sheen = shapes.replace('fill="currentColor"', `fill="url(#${id}-s)" class="art-sheen"`);
-  const defs = `<defs><linearGradient id="${id}-g" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" style="stop-color:var(--art-hi)"/><stop offset="1" style="stop-color:var(--art-lo)"/></linearGradient><linearGradient id="${id}-s" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" style="stop-color:var(--glass-stroke-hi);stop-opacity:.55"/><stop offset=".5" style="stop-color:var(--glass-stroke-hi);stop-opacity:0"/></linearGradient></defs>`;
+/** Gives a one-colour SVG depth: tinted gradient fill plus a glass sheen laid over the same shapes (tokens only, themed by CSS). */
+function glassSvg(svg: string, id: string): string {
+  const lastMask = svg.lastIndexOf("</mask>");
+  const start = lastMask < 0 ? svg.indexOf(">") + 1 : lastMask + "</mask>".length;
+  const end = svg.lastIndexOf("</svg>");
+  const shapes = svg.slice(start, end);
+  if (!shapes.includes("currentColor")) return svg;
+  const defs = `<defs><linearGradient id="${id}-g" gradientUnits="objectBoundingBox" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" style="stop-color:var(--art-hi)"/><stop offset="1" style="stop-color:var(--art-lo)"/></linearGradient><linearGradient id="${id}-s" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" style="stop-color:var(--glass-stroke-hi);stop-opacity:.55"/><stop offset=".5" style="stop-color:var(--glass-stroke-hi);stop-opacity:0"/></linearGradient></defs>`;
+  const body = shapes.split("currentColor").join(`url(#${id}-g)`);
+  const sheen = `<g class="art-sheen">${shapes.split("currentColor").join(`url(#${id}-s)`)}</g>`;
   const open = svg.indexOf(">") + 1;
-  return svg.slice(0, open) + defs + svg.slice(open, a) + body + sheen + svg.slice(b);
+  return svg.slice(0, open) + defs + svg.slice(open, start) + body + sheen + svg.slice(end);
 }
+const glassArt = glassSvg;
+const LOGO_MARK = glassSvg(markSvg, "logo-mark");
+const LOGO_FULL = glassSvg(logoSvg, "logo-full");
 
 const STEPS = [
   { key: "welcome", title: "Tervetuloa Club Coach", text: "Seuran arki, yhdessä paikassa.", Art: null },

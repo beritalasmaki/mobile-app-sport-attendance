@@ -268,10 +268,15 @@ a { color: inherit; text-decoration: none; }
 .onb-slide { display: flex; flex-direction: column; align-items: center; gap: var(--space-2xl); animation: step-in .5s cubic-bezier(.2, .8, .2, 1) both; min-height: 400px; justify-content: center; }
 .onb-art { display: block; flex: none; width: 176px; height: 176px; color: var(--action-bg); margin-bottom: var(--space-3xl); }
 [data-mode="dark"] .onb-art { color: var(--text-accent); }
-.onb-art { --art-hi: var(--text-accent); --art-lo: var(--action-primary); position: relative; }
+.onb-art, .logo { --art-hi: var(--text-accent); --art-lo: var(--action-primary); }
+.onb-art { position: relative; }
+.logo-mark svg { overflow: visible; filter: drop-shadow(0 var(--space-md) var(--space-lg) color-mix(in srgb, var(--shadow-depth) 28%, transparent)); }
+.onb-slide .logo-mark svg { animation: float 6s ease-in-out infinite; }
+.logo--md .logo-mark svg { filter: drop-shadow(0 var(--space-xs) var(--space-sm) color-mix(in srgb, var(--shadow-depth) 24%, transparent)); }
+[data-mode="dark"] .bar { border-color: var(--glass-stroke-mid); }
 .onb-art svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 var(--space-md) var(--space-lg) color-mix(in srgb, var(--shadow-depth) 28%, transparent)); animation: float 6s ease-in-out infinite; }
 .onb-art::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: calc(var(--space-2xl) * -1); height: var(--space-md); border-radius: 50%; background: radial-gradient(closest-side, var(--shadow-depth), transparent); opacity: .3; filter: blur(6px); animation: float-shadow 6s ease-in-out infinite; }
-.onb-art .art-sheen { mix-blend-mode: soft-light; }
+.art-sheen { mix-blend-mode: soft-light; }
 .onb-slide .logo { margin-bottom: var(--space-3xl); }
 .onb-dots { position: relative; display: flex; gap: var(--space-md); align-items: center; height: 32px; }
 .onb-dot { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; background: transparent; cursor: pointer; color: var(--border-default); }

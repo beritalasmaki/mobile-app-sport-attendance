@@ -132,3 +132,9 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
   3. Mitä logossa on: pokaali (yhteinen tavoite), C (nimi ja vauhti), tähti (voittaja). Korostettu osa täysvärillä, muut 14 % peittävyydellä.
 - Värillinen versio: gradientit sidottu Club Coach -muuttujiin (`fill/club` -> `action/primary` -> `brand/deep`, wordmark `text/accent` -> `action/primary`, tähti `metal/silver-1..5`), varjot `shadow/color` ja `shadow/depth`, sisävalo C:ssä ja tähdessä. Slide-kehyksen tila (Light/Dark, teema Sininen) vaihtaa värit automaattisesti.
 - Poikkeama tokeneista: yksivärisissä versioissa käytetään puhdasta mustaa ja valkoista, koska yksiväri-logon pitää toimia missä tahansa pohjassa.
+
+## 46. Tähden asettelu ja uusi tähti
+
+- Omistaja siirsi tähteä mono-light-versiossa (ylös ja oikealle, hännän kärkeen). Sama siirto (+8,9 / -5,4 logon yksikköä) toistettiin kaikissa muissa logoissa (6 kpl, eri skaaloilla). Tähden maski-rako jätettiin omistajan versioiden mukaisesti paikalleen.
+- Hopeinen metallitähti poistettiin vanhanaikaisena. Värillisen version tähti käyttää nyt aksenttiväriä (`accent`: Sininen-teemassa oranssi, tummassa vaaleampi), pehmeää kiillettä, sisävaloa ja `shadow/depth`-varjoa. Perustelu: lämmin komplementtiväri erottuu sinisestä, ja "voittaja" luetaan heti.
+- Selitysdian tähtiteksti päivitetty vastaamaan uutta väriä.

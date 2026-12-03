@@ -13,7 +13,7 @@ function useDocMode() {
   return mode;
 }
 import type { Club, Member } from "@club-coach/shared";
-import { PersonShape, type PersonVariant } from "./Person";
+import { playerPhoto, type PersonVariant } from "./Person";
 
 export interface Option { id: string; label: string; sublabel?: string; leading: ReactNode }
 
@@ -121,7 +121,7 @@ export function ContextPick({ members, childId, clubId, onPick }: { members: Mem
 export function Avatar({ variant }: { variant?: PersonVariant }) {
   return (
     <span className="avatar" aria-hidden="true">
-      <svg width="32" height="27" viewBox="0 0 243 208" overflow="visible"><PersonShape variant={variant} /></svg>
+      <img src={playerPhoto(variant).circle} alt="" width="40" height="40" />
     </span>
   );
 }

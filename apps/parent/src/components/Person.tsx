@@ -3,6 +3,12 @@ export type PersonVariant = "jaakko" | "aino";
 /** Which placeholder variant belongs to a person (prototype: by first name). */
 export const personVariant = (firstName: string): PersonVariant => (firstName === "Aino" ? "aino" : "jaakko");
 
+/** AI-generated portraits of the two fictional children (made by the owner). Circle cut-out and square crop. */
+export const playerPhoto = (v: PersonVariant = "jaakko") => ({
+  circle: `${import.meta.env.BASE_URL}players/${v}.png`,
+  square: `${import.meta.env.BASE_URL}players/${v}-square.jpg`,
+});
+
 /**
  * Placeholder person from the Figma vector (node 402:4234): white head and shoulders, 1 px light-grey edge. 243 x 208 viewBox.
  * Two variants so the prototype can tell the two children apart: Jaakko has short hair, Aino long hair with a fringe.

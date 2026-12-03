@@ -150,3 +150,7 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 ## 49. Tähti paksummaksi
 
 - Omistajan tähden ohuet viivat eivät sopineet pokaalin ja C:n painavaan muotokieleen. Tähdelle lisättiin samanvärinen keskitetty reunaviiva (2,8 logon yksikköä, miter-raja 3), jolloin viivat paksuuntuivat ja sisäleikkaus jäi pieneksi raoksi. Sama kaikissa 7 logossa.
+
+## 50. Tähti pienemmäksi
+
+- Tähti oli logossa liian vallitseva: koko pienennettiin 70 %:iin ja reunaviiva ohennettiin 1,6 logon yksikköön (kaikki 7 logoa). Keskiosan sisärako jäi vielä omituiseksi, joten sen muotoa tarjotaan muutettavaksi.

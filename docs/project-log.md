@@ -191,3 +191,8 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 - "Aloitetaan" = lyöntiliike: pieni vastaisku taakse, sisältö ammutaan oikealle vinoutuen ja sumentuen (porrastettu 0,04 s), kirjautuminen liukuu oikealta. Reduced motion -> suora vaihto.
 - Taustat: pohjagradientti, yläkulman hehku (`fill/club`), alakulman syvyys (`action/primary` 10-12 %) ja kuusi hidasta liikeviivaa (46-58 s kierto, 12-16 % peittävyys). Figmassa sama staattisena ryhmänä `Tausta` kaikissa 24 onboarding-kehyksessä.
 - Avoin: potkun ja lyönnin tuntu pitää katsoa oikealla laitteella; liikeviivojen näkyvyys on tarkoituksella hillitty.
+
+## 57. Taustaviivat tähdenlennoiksi
+
+- Aiemmat tasapaksut viivat näyttivät madoilta. Omistajan referenssin (yksi pitkä loiva kaari, ohut alku, paksu keskiosa, terävä pää) mukaan viivat piirrettiin uudelleen suljettuina kapenevina muotoina (kaksi Q-käyrää), joissa alkupää häviää taustaan gradientilla ja kärki on `fill/club`.
+- Koodissa neljä tähdenlentoa (eri pituus, paksuus 3-6), jotka liukuvat hitaasti omaa suuntaansa pitkin (`glide`, 30-42 s, fade sisään ja ulos). Figmassa sama staattisena, gradientti `bg/base` -> `fill/club`, kaikissa 24 onboarding-kehyksessä.

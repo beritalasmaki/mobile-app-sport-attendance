@@ -24,9 +24,8 @@ function OnbBg() {
   return (
     <div className="onb-bg" aria-hidden="true">
       <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
-        <g className="flow flow-a"><path d="M-60 140 C 80 60, 220 230, 460 110" /><path d="M-60 170 C 90 100, 230 250, 460 150" className="thin" /></g>
-        <g className="flow flow-b"><path d="M-60 430 C 100 360, 240 520, 460 400" /><path d="M-60 462 C 110 400, 250 540, 460 436" className="thin" /></g>
-        <g className="flow flow-c"><path d="M-60 700 C 60 620, 250 760, 460 650" /><path d="M-60 730 C 70 660, 260 780, 460 690" className="thin" /></g>
+        <defs><linearGradient id="sg-a" gradientUnits="userSpaceOnUse" x1="-90" y1="90" x2="330" y2="230"><stop offset="0" stopOpacity="0"/><stop offset=".55" stopOpacity=".5"/><stop offset="1" stopOpacity=".95"/></linearGradient><linearGradient id="sg-b" gradientUnits="userSpaceOnUse" x1="40" y1="390" x2="470" y2="520"><stop offset="0" stopOpacity="0"/><stop offset=".55" stopOpacity=".5"/><stop offset="1" stopOpacity=".95"/></linearGradient><linearGradient id="sg-c" gradientUnits="userSpaceOnUse" x1="-70" y1="640" x2="310" y2="770"><stop offset="0" stopOpacity="0"/><stop offset=".55" stopOpacity=".5"/><stop offset="1" stopOpacity=".95"/></linearGradient><linearGradient id="sg-d" gradientUnits="userSpaceOnUse" x1="210" y1="30" x2="430" y2="100"><stop offset="0" stopOpacity="0"/><stop offset=".55" stopOpacity=".5"/><stop offset="1" stopOpacity=".95"/></linearGradient></defs>
+        <path className="streak" style={{ fill: "url(#sg-a)", animationDuration: "34s", animationDelay: "0s" }} d="M-90 90 Q148 230 330 230 Q152 220 -90 90Z" /><path className="streak" style={{ fill: "url(#sg-b)", animationDuration: "42s", animationDelay: "-11s" }} d="M40 390 Q189 509 470 520 Q191 501 40 390Z" /><path className="streak" style={{ fill: "url(#sg-c)", animationDuration: "38s", animationDelay: "-19s" }} d="M-70 640 Q128 761 310 770 Q132 749 -70 640Z" /><path className="streak" style={{ fill: "url(#sg-d)", animationDuration: "30s", animationDelay: "-6s" }} d="M210 30 Q329 98 430 100 Q331 92 210 30Z" />
       </svg>
     </div>
   );

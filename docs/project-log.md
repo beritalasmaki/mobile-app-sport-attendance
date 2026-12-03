@@ -210,3 +210,10 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 
 - Introssa viivat eivät ole valmiiksi ruudulla: ne luistelevat ruudun ulkopuolelta sisään yksi kerrallaan (viive 0,28 s, tulosuunnat vasen/oikea/ylhäältä), piirtyvät samalla ja asettuvat paikoilleen kuin pelaajat jäälle. Ne häipyvät logon mukana kun intro päättyy.
 - Intro pidennettiin 2,5 s -> 3,1 s, jotta saapuminen ehtii näkyä (push 1,5 s, fade 2,5 s). Viivat siirrettiin dataksi (`STREAKS`), jolloin sama komponentti toimii introssa ja muissa vaiheissa.
+
+## 61. Viivat kiertämään reunoja ja oikea jalkapallo
+
+- Palaute: keskelle ilmestyvä viiva oli ärsyttävä; viivojen toivottiin tulevan swirl-tyylisesti puhelimen reunoista (referenssi: lentävä jalkapallo ja rinnakkaiset nopeuslinjat). Stepperin pallo ei näyttänyt jalkapallolta.
+- Ratkaisu, viivat: neljä S-käyrää korvattiin kahdella kolmen rinnakkaisen kapenevan viivan nipulla (vasen alakulma pitkin alareunaa, oikea yläkulma alas oikeaa reunaa). Ruudun keskusta jää tyhjäksi. Intro: nippu tulee reunan ulkopuolelta ja piirtyy liikkuessaan. Kierto 22 s, hidas ajelehtiminen.
+- Ratkaisu, pallo: umpinainen yksivärinen pallo (`currentColor`), jonka saumat (viisikulmio, 5 sädettä, reunan Y-saumat) leikataan luminanssimaskilla. Liikkuvalla pallolla kolme pientä liikeviivaa, jotka peilautuvat takaisin mentäessä. Luettavuus tarkistettu 14 px ja 32 px kokoina, vaalea ja tumma tila.
+- Kompromissi: 14 px pallossa sauma-yksityiskohdat ovat hennot, mutta siluetti luetaan jalkapalloksi. Pitch/Keltainen-teemoja ei vielä tarkistettu visuaalisesti; Figmaan staattiset versiot (Tausta-ryhmät, stepper-pallot) ovat vielä vanhat.

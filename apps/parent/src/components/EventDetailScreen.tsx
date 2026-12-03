@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDownTrayIcon, ArrowLeftIcon, ArrowTopRightOnSquareIcon, CheckCircleIcon, ClipboardDocumentIcon, ClockIcon, MapPinIcon, PaperAirplaneIcon, PaperClipIcon, XCircleIcon, MinusCircleIcon, QuestionMarkCircleIcon, DocumentTextIcon, UserGroupIcon, ChatBubbleLeftRightIcon } from "@heroicons/react/24/outline";
+import { CheckCircleIcon as CheckSolid, XCircleIcon as XSolid, QuestionMarkCircleIcon as QuestionSolid } from "@heroicons/react/24/solid";
 import { dateTile, formatEventTime, type EventItem, type Rsvp } from "@club-coach/shared";
 import { Avatar } from "./Selector";
 import { RsvpToggle } from "./RsvpToggle";
@@ -16,6 +17,11 @@ const PLAYERS: { name: string; state: "going" | "no" | "none" }[] = [
   { name: "Kivinen Leo", state: "going" }, { name: "Aaltonen Eino", state: "going" }, { name: "Hirvonen Vilma", state: "going" }, { name: "Korhonen Oskari", state: "going" },
   { name: "Laine Sofia", state: "going" }, { name: "Mäkelä Onni", state: "going" }, { name: "Nieminen Aada", state: "going" }, { name: "Salmi Elias", state: "going" },
   { name: "Virtanen Antero-Santeri", state: "no" }, { name: "Heikkilä Aino", state: "no" }, { name: "Lehto Veeti", state: "none" },
+];
+const GROUPS = [
+  { state: "going" as const, label: "Osallistuu", Icon: CheckSolid },
+  { state: "no" as const, label: "Ei osallistu", Icon: XSolid },
+  { state: "none" as const, label: "Ei vastattu", Icon: QuestionSolid },
 ];
 const COACHES = [{ name: "Korhonen Mika", role: "Valmentaja" }];
 const MESSAGES: { id: number; mine?: boolean; who: string; time: string; text: string }[] = [
@@ -36,6 +42,7 @@ export function EventDetailScreen({ event, childName, onBack, onRsvp, initialTab
   const { weekday, day } = dateTile(event.start);
   const started = new Date(new Date(event.start).getTime() - 86400000);
   const startedLabel = `${dateTile(started.toISOString()).weekday} ${started.getDate()}.${started.getMonth() + 1}.`;
+  const players: { name: string; state: "going" | "no" | "none"; you?: boolean }[] = [{ name: `Jokiperä ${childName}`, state: event.rsvp ?? "none", you: true }, ...PLAYERS];
   const going = event.going + (event.rsvp === "going" ? 1 : 0);
 
   useEffect(() => { onFullScreen(tab === "messages"); return () => onFullScreen(false); }, [tab, onFullScreen]);
@@ -99,11 +106,18 @@ export function EventDetailScreen({ event, childName, onBack, onRsvp, initialTab
       {tab === "people" && (
         <div className="ed-panel" key="people">
           <p className="ed-note">Tapahtumaan kutsutut pelaajat ja valmennus.</p>
-          <h2 className="ed-group">Pelaajat ({event.capacity})</h2>
-          <ul className="people">
-            <li className="person-row"><Avatar /><span className="person-text"><b>Jokiperä {childName}</b><i>Pelaaja</i></span><Status2 state={event.rsvp ?? "none"} /></li>
-            {PLAYERS.map((p) => <li key={p.name} className="person-row"><Avatar /><span className="person-text"><b>{p.name}</b><i>Pelaaja</i></span><Status2 state={p.state} /></li>)}
-          </ul>
+          <h2 className="ed-group">Pelaajat ({players.length})</h2>
+          {GROUPS.map(({ state, label, Icon }) => {
+            const rows = players.filter((p) => p.state === state);
+            return rows.length === 0 ? null : (
+              <section key={state} aria-label={label}>
+                <p className={`ed-sub ed-sub--${state === "going" ? "yes" : state === "no" ? "no" : "none"}`}><Icon className="icon" aria-hidden="true" />{label} ({rows.length})</p>
+                <ul className="people">
+                  {rows.map((p) => <li key={p.name} className="person-row"><Avatar /><span className="person-text"><b>{p.name}</b><i>Pelaaja</i></span><Status2 state={p.state} /></li>)}
+                </ul>
+              </section>
+            );
+          })}
           <h2 className="ed-group">Valmentajat</h2>
           <ul className="people">
             {COACHES.map((c) => <li key={c.name} className="person-row"><Avatar /><span className="person-text"><b>{c.name}</b><i>{c.role}</i></span><Status2 state="going" /></li>)}
@@ -139,7 +153,7 @@ export function EventDetailScreen({ event, childName, onBack, onRsvp, initialTab
 }
 
 function Status2({ state }: { state: "going" | "no" | "none" }) {
-  const Icon = state === "going" ? CheckCircleIcon : state === "no" ? XCircleIcon : QuestionMarkCircleIcon;
+  const Icon = state === "going" ? CheckSolid : state === "no" ? XSolid : QuestionSolid;
   const label = state === "going" ? "Osallistuu" : state === "no" ? "Ei osallistu" : "Ei vastattu";
-  return <Icon className={state === "going" ? "icon icon--accent" : "icon"} role="img" aria-label={label} />;
+  return <Icon className={`icon icon--${state === "going" ? "yes" : state === "no" ? "no" : "none"}`} role="img" aria-label={label} />;
 }

@@ -57,7 +57,7 @@ export function MemberCardScreen({ child, club, onBack }: Props) {
               <span className="mcard-face mcard-back">
                 <span className="mcard-slot" aria-hidden="true" />
                 <span className="mcard-brand mcard-brand--on-dark"><Crest club={club} /><span><b>{club.name}</b><i>{club.team}</i></span></span>
-                <span className="mcard-photo"><img src={playerPhoto(personVariant(child.firstName)).square} alt="" /></span>
+                <span className="mcard-photo"><img src={playerPhoto(personVariant(child.firstName)).cutout} alt="" /></span>
                 <span className="mcard-name">{name}</span>
                 <span className="mcard-team">Pelaaja</span>
                 <span className="mcard-valid"><i>Voimassa</i><b>31.12.2026</b></span>

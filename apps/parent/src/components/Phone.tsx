@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { createEvents, createHomeData, type Rsvp, type ThemeId } from "@club-coach/shared";
+import { createEvents, createRegistrations, createHomeData, type Rsvp, type ThemeId } from "@club-coach/shared";
 import type { Platform, Route } from "../routes";
 import { HeroBackground } from "./HeroBackground";
 import { Sticker } from "./Sticker";
+import { RegistrationsScreen } from "./RegistrationsScreen";
 import { personVariant } from "./Person";
 import { SheetTexture } from "./SheetTexture";
 import { Avatar, Crest, Selector } from "./Selector";
@@ -15,7 +16,7 @@ import { MemberCardScreen } from "./MemberCardScreen";
 import { SystemBar } from "./SystemBar";
 import { Onboarding } from "./Onboarding";
 
-const HASH_ROUTES: Record<string, Route> = { "#/events": "events", "#/home": "home", "#/cards": "cards", "#/event": "event", "#/event/messages": "event" };
+const HASH_ROUTES: Record<string, Route> = { "#/events": "events", "#/home": "home", "#/cards": "cards", "#/registrations": "registrations", "#/event": "event", "#/event/messages": "event" };
 const fromHash = (): Route | null => HASH_ROUTES[window.location.hash] ?? null;
 const detailTabFromHash = (): DetailTab => (window.location.hash === "#/event/messages" ? "messages" : "info");
 /** A deep link (#/home, #/events) skips the onboarding; otherwise every phone starts with it. */
@@ -40,6 +41,7 @@ export function Phone({ platform, initial, onTheme }: { platform: Platform; init
   const setEvents = (fn: (l: typeof events) => typeof events) => setEventsByClub((m) => ({ ...m, [club.id]: fn(m[club.id] ?? createEvents(now, club.team)) }));
   const [eventId, setEventId] = useState("");
   const [fullScreen, setFullScreen] = useState(false);
+  const [registrations, setRegistrations] = useState(() => createRegistrations());
   const openEvent = (id: string) => { setEventId(id); setRoute("event"); };
   const [onboarding, setOnboarding] = useState(startsWithOnboarding);
   const [route, setRoute] = useState<Route>(() => (platform === "ios" ? fromHash() : null) ?? initial);
@@ -95,10 +97,12 @@ export function Phone({ platform, initial, onTheme }: { platform: Platform; init
                 <Selector ariaLabel={`Valittu seura: ${club.name}, ${club.team}. Vaihda seuraa`} menuLabel="Valitse seura" value={club.id} onChange={pickClub}
                   options={member.clubs.map((c) => ({ id: c.id, label: c.name, sublabel: c.team, leading: <Crest club={c} /> }))} />
                 <NextEventCard event={events[0]} now={now} onOpen={() => openEvent(events[0].id)} />
-                <QuickTiles onOpen={() => setRoute("events")} onCards={() => setRoute("cards")} />
+                <QuickTiles onOpen={() => setRoute("registrations")} onCards={() => setRoute("cards")} />
               </div>
             </div>
           </div>
+        ) : route === "registrations" ? (
+          <div className="route" key="registrations"><RegistrationsScreen items={registrations} onToggle={(id) => setRegistrations((rs) => rs.map((r) => (r.id === id ? { ...r, registered: !r.registered } : r)))} onBack={() => setRoute("home")} /></div>
         ) : route === "cards" ? (
           <div className="route" key="cards"><MemberCardScreen child={child} club={club} onBack={() => setRoute("home")} /></div>
         ) : route === "event" ? (
@@ -115,7 +119,7 @@ export function Phone({ platform, initial, onTheme }: { platform: Platform; init
           <button type="button" onClick={toast.undo}>Kumoa</button>
         </div>
       )}
-      {!onboarding && !(route === "event" && fullScreen) && <BottomBar unread={data.unreadMessages} route={route === "cards" ? "home" : route === "event" ? "events" : route} onNavigate={setRoute} />}
+      {!onboarding && !(route === "event" && fullScreen) && <BottomBar unread={data.unreadMessages} route={route === "cards" || route === "registrations" ? "home" : route === "event" ? "events" : route} onNavigate={setRoute} />}
       <div className="home-zone" aria-hidden="true"><span /></div>
     </div>
   );

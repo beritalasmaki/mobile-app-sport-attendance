@@ -26,3 +26,16 @@ export interface EventItem extends ClubEvent {
   /** true when the event belongs to the selected child's team (tabs Tulevat / Omat), false for other teams (Muut). */
   ownTeam: boolean;
 }
+
+/** Sign-up to a team, camp, tournament or season (not an event: events are single sessions you RSVP to). */
+export type RegistrationKind = "camp" | "tournament" | "season";
+export interface Registration {
+  id: string;
+  kind: RegistrationKind;
+  title: string;
+  /** ISO 8601, last moment to sign up. */
+  deadline: string;
+  /** Offered by the member's own club (otherwise another club's). */
+  ownClub: boolean;
+  registered: boolean;
+}

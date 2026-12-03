@@ -121,7 +121,7 @@ export function ContextPick({ members, childId, clubId, onPick }: { members: Mem
 export function Avatar({ variant }: { variant?: PersonVariant }) {
   return (
     <span className="avatar" aria-hidden="true">
-      <img src={playerPhoto(variant).circle} alt="" width="40" height="40" />
+      <img src={playerPhoto(variant).cutout} alt="" width="40" height="40" />
     </span>
   );
 }

@@ -3,10 +3,10 @@ export type PersonVariant = "jaakko" | "aino";
 /** Which placeholder variant belongs to a person (prototype: by first name). */
 export const personVariant = (firstName: string): PersonVariant => (firstName === "Aino" ? "aino" : "jaakko");
 
-/** AI-generated portraits of the two fictional children (made by the owner). Circle cut-out and square crop. */
+/** AI-generated portraits of the two fictional children (made by the owner), background removed. `sticker` has a white outline. */
 export const playerPhoto = (v: PersonVariant = "jaakko") => ({
-  circle: `${import.meta.env.BASE_URL}players/${v}.png`,
-  square: `${import.meta.env.BASE_URL}players/${v}-square.jpg`,
+  cutout: `${import.meta.env.BASE_URL}players/${v}.png`,
+  sticker: `${import.meta.env.BASE_URL}players/${v}-sticker.png`,
 });
 
 /**

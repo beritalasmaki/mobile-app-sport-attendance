@@ -1,4 +1,4 @@
-import type { Club, EventItem, HomeData } from "./types";
+import type { Registration, Club, EventItem, HomeData } from "./types";
 
 const SININEN: Club = { id: "k1", name: "Sinitähti FC", team: "Töölö 2017 Siniset", theme: "blue", crest: "shield" };
 const VIHREA: Club = { id: "k2", name: "Kotka United", team: "Kotka 2017 Vihreät", theme: "pitch", crest: "round" };
@@ -45,4 +45,15 @@ export function createEvents(now: Date = new Date(), team: string = "Töölö 20
     { id: "e7", type: "match", title: "Sarjaottelu: Töölö 2016 Valkoiset vs Esimerkki Rangers", team: "Töölö 2016 Valkoiset", ...day(now, 7, 9, 30, 90), place, going: 11, capacity: 14, rsvp: null, ownTeam: false },
   ];
   return list.sort((a, b) => a.start.localeCompare(b.start));
+}
+
+/** Open and joined sign-ups (teams, camps, tournaments); deadlines are fixed so the prototype reads the same every day. */
+export function createRegistrations(): Registration[] {
+  return [
+    { id: "r1", kind: "camp", title: "Talvileiri 2027 · P2016", deadline: "2026-12-14T23:59:00", ownClub: true, registered: false },
+    { id: "r2", kind: "tournament", title: "Halliturnaus · Töölö 2017 Siniset", deadline: "2026-12-18T23:59:00", ownClub: true, registered: false },
+    { id: "r3", kind: "season", title: "Kevätkausi · T2016", deadline: "2027-01-11T23:59:00", ownClub: true, registered: false },
+    { id: "r4", kind: "camp", title: "Syysleiri 2026 · Töölö 2017 Siniset", deadline: "2026-11-20T23:59:00", ownClub: true, registered: true },
+    { id: "r5", kind: "season", title: "Futsal-kerho · Kotka 2017", deadline: "2026-12-20T23:59:00", ownClub: false, registered: false },
+  ];
 }

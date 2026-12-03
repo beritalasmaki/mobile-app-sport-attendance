@@ -181,3 +181,13 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 - Logon mittasuhde tarkistettu: Figmassa tervetuloa- ja kirjautumiskehysten merkit oli venytetty (kupin suhde 0,95, oikea 0,78) koska kehyksen `resize` skaalasi sisällön. Rakennettu uudelleen ilman venytystä (kääre + `rescale`), suhde mitattu 0,781 kaikissa 8 kehyksessä. Koodissa SVG säilyttää suhteen (1,091) kaikissa mitatuissa ikkunakooissa; `flex: none` lisätty.
 - Uudet onboarding-kuvitukset (tapahtumat = kalenteri, viestit ja laskut = viestikupla + lasku, jäsenkortti = kortti QR:llä) logon muotokielellä: paksut yksiväriset muodot, rako C-kaaren ja neliterätähden ympärillä. Ei ympyrälaattaa, kuvitus kelluu. SVG:t `design/logo/illustrations/`, koodissa `Onboarding.tsx` (`?raw`), Figmassa 12 kehystä.
 - Ilmavammat välit onboardingissa (koodi ja Figma): kuvitus -> otsikko 44 px, otsikko -> teksti 20 px, osioiden väli 32 px (oli 24), kirjautumisessa kenttien väli 16 px, kenttä -> otsikko 8 px, logo -> otsikko 32 px. Vain onboarding; muut näytöt jätetty koska niitä on ilmavoitettu käsin.
+
+## 56. Onboarding: ikonit, jalkapallostepper, mailaisku, tausta
+
+- Painikkeisiin ikonit: Seuraava = nuoli, Aloitetaan = kipinä (logon tähti), Kirjaudu sisälle = kirjautumisikoni, Rekisteröidy = käyttäjä+. Figmaan luotu kolme uutta ikonikomponenttia (`Icon / sparkles`, `arrow-right-end-on-rectangle`, `user-plus`) ja painikkeiden Icon-variantit; ikonin väri `action/on-primary`.
+- Askelpainike kapeammaksi (koodissa min 208 px, Figmassa 232 px, keskitetty). Kirjautumislomakkeen painikkeet pysyvät täysleveinä kenttien kanssa.
+- Tilaa lisää: kuvitus -> otsikko 56 px, otsikko -> teksti 24 px, osioiden väli 32 px (koodi ja Figma).
+- Stepper: neljä jalkapalloa; kirkas pallo potkaistaan paikalta toiselle kaarella ja pyörien (0,62 s, suunta seuraa liikettä). Figmassa staattinen versio (aktiivinen pallo isompana).
+- "Aloitetaan" = lyöntiliike: pieni vastaisku taakse, sisältö ammutaan oikealle vinoutuen ja sumentuen (porrastettu 0,04 s), kirjautuminen liukuu oikealta. Reduced motion -> suora vaihto.
+- Taustat: pohjagradientti, yläkulman hehku (`fill/club`), alakulman syvyys (`action/primary` 10-12 %) ja kuusi hidasta liikeviivaa (46-58 s kierto, 12-16 % peittävyys). Figmassa sama staattisena ryhmänä `Tausta` kaikissa 24 onboarding-kehyksessä.
+- Avoin: potkun ja lyönnin tuntu pitää katsoa oikealla laitteella; liikeviivojen näkyvyys on tarkoituksella hillitty.

@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { ArrowRightEndOnRectangleIcon, ArrowRightIcon, SparklesIcon, UserPlusIcon } from "@heroicons/react/24/outline";
 
 import eventsArt from "../assets/illustrations/events.svg?raw";
 import messagesArt from "../assets/illustrations/messages.svg?raw";
@@ -13,6 +14,44 @@ export function Logo({ size = "lg", markOnly = false }: { size?: "lg" | "md"; ma
     <div className={`logo logo--${size}`} role="img" aria-label="Club Coach">
       <span className="logo-mark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: full ? logoSvg : markSvg }} />
       {size === "md" && !markOnly && <span className="logo-word" aria-hidden="true">Club Coach</span>}
+    </div>
+  );
+}
+
+
+/** Calm background: soft gradient lives in CSS, these are slow drifting streaks in the club hue. */
+function OnbBg() {
+  return (
+    <div className="onb-bg" aria-hidden="true">
+      <svg viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+        <g className="flow flow-a"><path d="M-60 140 C 80 60, 220 230, 460 110" /><path d="M-60 170 C 90 100, 230 250, 460 150" className="thin" /></g>
+        <g className="flow flow-b"><path d="M-60 430 C 100 360, 240 520, 460 400" /><path d="M-60 462 C 110 400, 250 540, 460 436" className="thin" /></g>
+        <g className="flow flow-c"><path d="M-60 700 C 60 620, 250 760, 460 650" /><path d="M-60 730 C 70 660, 260 780, 460 690" className="thin" /></g>
+      </svg>
+    </div>
+  );
+}
+
+/** Football: outline + centre pentagon + spokes, drawn in currentColor. */
+const Ball = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" className="ball">
+    <circle cx="12" cy="12" r="10.6" fill="none" stroke="currentColor" strokeWidth="1.6" />
+    <path d="M12 7.4 16.4 10.6 14.7 15.8H9.3L7.6 10.6Z" fill="currentColor" />
+    <path d="M12 7.4V1.6M16.4 10.6l5.5-1.8M14.7 15.8l3.4 4.7M9.3 15.8l-3.4 4.7M7.6 10.6 2.1 8.8" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+  </svg>
+);
+
+/** Stepper: small muted balls, one bright ball is passed from slot to slot. */
+function BallStepper({ count, step, onPick }: { count: number; step: number; onPick: (i: number) => void }) {
+  const prev = useRef(step);
+  const dir = step >= prev.current ? 1 : -1;
+  useEffect(() => { prev.current = step; }, [step]);
+  return (
+    <div className="onb-dots" role="tablist" aria-label="Esittelyn vaihe" style={{ "--i": step, "--n": count } as React.CSSProperties}>
+      {Array.from({ length: count }, (_, i) => (
+        <button key={i} type="button" role="tab" aria-selected={i === step} aria-label={`Vaihe ${i + 1}/${count}`} className="onb-dot" onClick={() => onPick(i)}><Ball /></button>
+      ))}
+      <span className="onb-ball" aria-hidden="true"><span className="onb-ball-in" key={step} data-dir={dir}><Ball /></span></span>
     </div>
   );
 }
@@ -40,6 +79,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
   const [stage, setStage] = useState<Stage>("intro");
   const [phase, setPhase] = useState<0 | 1 | 2>(0); // 0 logo in, 1 push, 2 fade out
   const [step, setStep] = useState(0);
+  const [leaving, setLeaving] = useState(false); // slapshot out of the last step
   const [register, setRegister] = useState(false);
 
   useEffect(() => {
@@ -53,6 +93,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
   if (stage === "intro") {
     return (
       <div className="onb onb-intro" data-phase={phase}>
+        <OnbBg />
         <button type="button" className="onb-skip" onClick={() => setStage("auth")}>Ohita</button>
         <Logo />
       </div>
@@ -62,12 +103,13 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
   if (stage === "auth") {
     return (
       <form className="onb onb-auth" onSubmit={(e) => { e.preventDefault(); onDone(); }}>
+        <OnbBg />
         <Logo size="md" />
         <h1>{register ? "Luo tili" : "Kirjaudu sisälle"}</h1>
         <p className="onb-text">{register ? "Rekisteröidy ja liity seuran arkeen." : "Kirjaudu, niin näet lastesi tapahtumat."}</p>
         <label className="field"><span>Sähköposti</span><input type="email" autoComplete="email" placeholder="nimi@example.fi" /></label>
         <label className="field"><span>Salasana</span><input type="password" autoComplete={register ? "new-password" : "current-password"} placeholder="Salasana" /></label>
-        <button type="submit" className="btn onb-btn">{register ? "Rekisteröidy" : "Kirjaudu sisälle"}</button>
+        <button type="submit" className="btn onb-btn">{register ? <UserPlusIcon className="icon" aria-hidden="true" /> : <ArrowRightEndOnRectangleIcon className="icon" aria-hidden="true" />}{register ? "Rekisteröidy" : "Kirjaudu sisälle"}</button>
         <div className="onb-or" aria-hidden="true"><span>tai</span></div>
         <button type="button" className="btn btn--secondary onb-btn" onClick={onDone}><GoogleG />Jatka Googlella</button>
         <button type="button" className="onb-link" onClick={() => setRegister((r) => !r)}>
@@ -79,20 +121,27 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
 
   const s = STEPS[step];
   const last = step === STEPS.length - 1;
+  const next = () => {
+    if (!last) return setStep(step + 1);
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (calm) return setStage("auth");
+    setLeaving(true); // slapshot: wind-up, then the picture flies out; auth enters from the right
+    window.setTimeout(() => setStage("auth"), 720);
+  };
   return (
-    <div className="onb onb-steps">
+    <div className="onb onb-steps" data-leaving={leaving || undefined}>
+      <OnbBg />
       <button type="button" className="onb-skip" onClick={() => setStage("auth")}>Ohita</button>
       <div className="onb-slide" key={s.key}>
         {s.Art ? <span className="onb-art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: s.Art }} /> : <Logo markOnly />}
         <h1>{s.title}</h1>
         <p className="onb-text">{s.text}</p>
       </div>
-      <div className="onb-dots" role="tablist" aria-label="Esittelyn vaihe">
-        {STEPS.map((x, i) => (
-          <button key={x.key} type="button" role="tab" aria-selected={i === step} aria-label={`Vaihe ${i + 1}/${STEPS.length}`} className="onb-dot" onClick={() => setStep(i)} />
-        ))}
-      </div>
-      <button type="button" className="btn onb-btn" onClick={() => (last ? setStage("auth") : setStep(step + 1))}>{last ? "Aloitetaan" : "Seuraava"}</button>
+      <BallStepper count={STEPS.length} step={step} onPick={setStep} />
+      <button type="button" className="btn onb-btn" onClick={next}>
+        {last ? "Aloitetaan" : "Seuraava"}
+        {last ? <SparklesIcon className="icon" aria-hidden="true" /> : <ArrowRightIcon className="icon" aria-hidden="true" />}
+      </button>
     </div>
   );
 }

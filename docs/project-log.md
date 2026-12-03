@@ -158,3 +158,7 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 ## 51. Tähti: selvä sisäsakara
 
 - Omistajan valinta 2: tähti piirrettiin uudelleen umpinaiseksi, paksurunkoiseksi nelisakaraiseksi kipinätähdeksi, jonka keskellä on pieni tähtimäinen sisäleikkaus (leikkaus 30 % ulkotähden koosta, even-odd). Ei reunaviivaa. Koko ~46 logon yksikköä, entinen keskipiste, värivariantit ennallaan.
+
+## 52. Tähti lukittu
+
+- Omistaja hyväksyi tähden ensimmäisen sisäsakaraversion (leikkaus 42 % ulkotähdestä, kaarevuus 0,2, koko ~46 yksikköä). Painavampi 30 %:n leikkaus palautettiin takaisin tähän versioon kaikissa 7 logossa. Tämä on logon tähden lopullinen muoto.

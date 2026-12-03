@@ -83,7 +83,7 @@ export function Phone({ platform, initial, onTheme }: { platform: Platform; init
         ) : route === "home" ? (
           <div className="route" key="home">
             <header className="hero" ref={heroRef}>
-              <HeroBackground />
+              <HeroBackground theme={club.theme} />
             </header>
             <div className="sheet">
               <SheetTexture />

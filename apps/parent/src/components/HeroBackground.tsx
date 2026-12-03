@@ -10,7 +10,7 @@ import battery from "../assets/ios-battery.svg";
  */
 const RINGS = [60, 120, 180, 240, 300, 360];
 
-export function HeroBackground() {
+export function HeroBackground({ theme = "blue" }: { theme?: string }) {
   return (
     <div className="hero-bg" aria-hidden="true">
       <svg className="hero-art" width="402" height="250" viewBox="0 0 402 250" overflow="visible">
@@ -26,6 +26,8 @@ export function HeroBackground() {
             <stop offset="1" stopColor="#6B7480" />
           </linearGradient>
         </defs>
+        {theme === "blue" && (
+          <>
         {RINGS.map((r, i) => (
           <circle
             key={r}
@@ -37,6 +39,28 @@ export function HeroBackground() {
         ))}
         <circle cx="201" cy="250" r="165" fill="none" stroke="url(#metal)" strokeWidth="3" />
         <circle cx="201" cy="250" r="285" fill="none" stroke="url(#metal)" strokeWidth="2" />
+          </>
+        )}
+        {theme === "pitch" && (
+          <>
+            {[0, 134, 268].map((x) => <rect key={x} x={x} y="0" width="67" height="438" style={{ fill: "var(--fill-club)" }} opacity=".35" />)}
+            <circle cx="140" cy="410" r="260" style={{ fill: "var(--fill-club)" }} opacity=".55" filter="url(#ring-shadow)" />
+            <circle cx="370" cy="30" r="180" style={{ fill: "var(--ring-b-color)" }} opacity=".22" filter="url(#ring-shadow)" />
+            <circle cx="70" cy="330" r="210" fill="none" stroke="url(#metal)" strokeWidth="3" />
+            <circle cx="330" cy="40" r="150" fill="none" stroke="url(#metal)" strokeWidth="2" />
+          </>
+        )}
+        {theme === "yellow" && (
+          <>
+            <rect transform="translate(-160 22) rotate(24)" width="90" height="760" style={{ fill: "var(--fill-club)" }} opacity=".9" filter="url(#ring-shadow)" />
+            <rect transform="translate(-30 48) rotate(24)" width="90" height="760" style={{ fill: "var(--fill-club)" }} opacity=".5" filter="url(#ring-shadow)" />
+            <rect transform="translate(100 74) rotate(24)" width="90" height="760" style={{ fill: "var(--fill-club)" }} opacity=".25" filter="url(#ring-shadow)" />
+            <circle cx="300" cy="220" r="150" style={{ fill: "var(--ring-b-color)" }} opacity=".18" filter="url(#ring-shadow)" />
+            <circle cx="300" cy="220" r="150" fill="none" stroke="url(#metal)" strokeWidth="4" />
+            <circle cx="300" cy="220" r="170" fill="none" stroke="url(#metal)" strokeWidth="1.5" />
+            <circle cx="60" cy="380" r="100" fill="none" stroke="url(#metal)" strokeWidth="2" />
+          </>
+        )}
         <rect x="11.25" y="53.25" width="379.5" height="241.5" rx="15" fill="none" strokeWidth="2.5" style={{ stroke: "var(--metal-1)" }} />
         <rect x="16.5" y="58.5" width="369" height="231" rx="15.5" fill="none" strokeWidth="1" style={{ stroke: "var(--metal-1)" }} />
       </svg>

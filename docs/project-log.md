@@ -279,3 +279,4 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 - Kokeilu: Sticker voi näyttää valokuvan (Zlatan/Ronaldo/Neymar teeman mukaan) vain osoiteparametrilla `?photos=1`. Kuvatiedostot ovat paikallisesti `apps/parent/public/players/` eikä niitä ole viety gitiin, koska oikeuksia ei ole vahvistettu; ilman tiedostoja oletus (ukkeli) säilyy.
 - Omistaja hyväksyi testikuvien (Neymar, Ronaldo, Zlatan) viennin Verceliin kokeilua varten; poistetaan, kun testi on ohi (jäävät git-historiaan). Avaa osoitteella `?photos=1`.
 - Testikuvat (?photos=1) myös henkilövalitsimen avatariin ja jäsenkortin kuvaan; yhteinen apu `photos.ts`.
+- Hero-tausta teemakohtaiseksi: Sininen renkaat (HJK), Pitch pystyraidat + ympyrät (KTP), Keltainen vinoraidat + pallo (KuPS) -- Figman `Background / Club` -komponentin variantit portattu koodiin (`HeroBackground theme`). Figman Koti-kehykset käyttävät edelleen vain HJK-varianttia; Pitch/Keltainen-kehykset tekemättä.

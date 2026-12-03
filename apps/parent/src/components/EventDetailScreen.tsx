@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownTrayIcon, ArrowLeftIcon, ArrowTopRightOnSquareIcon, CheckCircleIcon, ClipboardDocumentIcon, ClockIcon, MapPinIcon, PaperAirplaneIcon, PaperClipIcon, XCircleIcon, MinusCircleIcon } from "@heroicons/react/24/outline";
+import { ArrowDownTrayIcon, ArrowLeftIcon, ArrowTopRightOnSquareIcon, CheckCircleIcon, ClipboardDocumentIcon, ClockIcon, MapPinIcon, PaperAirplaneIcon, PaperClipIcon, XCircleIcon, MinusCircleIcon, QuestionMarkCircleIcon } from "@heroicons/react/24/outline";
 import { dateTile, formatEventTime, type EventItem, type Rsvp } from "@club-coach/shared";
-import { useSlider } from "../useSlider";
 import { Avatar } from "./Selector";
 import { RsvpToggle } from "./RsvpToggle";
 
@@ -12,8 +11,13 @@ const TABS: { id: DetailTab; label: string }[] = [
   { id: "messages", label: "Viestit" },
 ];
 
-/** Fictional participants, "Sukunimi Etunimi". */
-const OTHERS = ["Aaltonen Eino", "Hirvonen Vilma", "Korhonen Oskari", "Laine Sofia", "Mäkelä Onni", "Nieminen Aada", "Salmi Elias", "Virtanen Lilja"];
+/** Fictional participants, "Sukunimi Etunimi"; the last ones have declined or not answered yet. */
+const PLAYERS: { name: string; state: "going" | "no" | "none" }[] = [
+  { name: "Kivinen Leo", state: "going" }, { name: "Aaltonen Eino", state: "going" }, { name: "Hirvonen Vilma", state: "going" }, { name: "Korhonen Oskari", state: "going" },
+  { name: "Laine Sofia", state: "going" }, { name: "Mäkelä Onni", state: "going" }, { name: "Nieminen Aada", state: "going" }, { name: "Salmi Elias", state: "going" },
+  { name: "Virtanen Antero-Santeri", state: "no" }, { name: "Heikkilä Aino", state: "no" }, { name: "Lehto Veeti", state: "none" },
+];
+const COACHES = [{ name: "Korhonen Mika", role: "Valmentaja" }];
 const MESSAGES: { id: number; mine?: boolean; who: string; time: string; text: string }[] = [
   { id: 1, who: "Valmentaja Mikko", time: "16.42", text: "Muistakaa ottaa mukaan säänmukaiset vaatteet ja juomapullo. Kentällä on tänään kosteaa." },
   { id: 2, who: "Hirvonen Vilma", time: "16.55", text: "Onko pukuhuone käytössä ennen harjoituksia?" },
@@ -28,8 +32,7 @@ export function EventDetailScreen({ event, childName, onBack, onRsvp, initialTab
   const [thread, setThread] = useState(MESSAGES);
   const [draft, setDraft] = useState("");
   const [copied, setCopied] = useState(false);
-  const tabsRef = useSlider<HTMLDivElement>('[aria-selected="true"]', tab);
-  const threadRef = useRef<HTMLDivElement>(null);
+    const threadRef = useRef<HTMLDivElement>(null);
   const { weekday, day } = dateTile(event.start);
   const going = event.going + (event.rsvp === "going" ? 1 : 0);
 
@@ -61,16 +64,14 @@ export function EventDetailScreen({ event, childName, onBack, onRsvp, initialTab
           <span className="status" data-rsvp={event.rsvp ?? "none"}><Status className="icon icon--sm" aria-hidden="true" />{statusText}</span>
         </div>
       </header>
-      <div className="ev-pad">
-        <div className="tabs" role="tablist" aria-label="Tapahtuman osiot" ref={tabsRef}>
+      <div className={`ed-card ed-card--${tab}`}>
+        <div className="ed-tabs" role="tablist" aria-label="Tapahtuman osiot">
           {TABS.map((t) => (
-            <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className="tab" onClick={() => setTab(t.id)}><span>{t.label}</span></button>
+            <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className="ed-tab" onClick={() => setTab(t.id)}>{t.label}</button>
           ))}
         </div>
-      </div>
-
       {tab === "info" && (
-        <div className="ed-body" key="info">
+        <div className="ed-panel" key="info">
           <RsvpToggle event={event} onRsvp={onRsvp} />
           <p className="ed-line"><ClockIcon className="icon" aria-hidden="true" /><b>{formatEventTime(event.start, event.end)}</b></p>
           <div className="ed-line">
@@ -94,17 +95,22 @@ export function EventDetailScreen({ event, childName, onBack, onRsvp, initialTab
       )}
 
       {tab === "people" && (
-        <div className="ed-body" key="people">
-          <p className="ed-count"><b>{going}</b>/{event.capacity} osallistuu</p>
+        <div className="ed-panel" key="people">
+          <p className="ed-note">Tapahtumaan kutsutut pelaajat ja valmennus.</p>
+          <h2 className="ed-group">Pelaajat ({event.capacity})</h2>
           <ul className="people">
-            {event.rsvp === "going" && <li className="person-row"><Avatar /><span>Jokiperä {childName}</span><span className="you">Sinun lapsesi</span></li>}
-            {OTHERS.slice(0, event.going).map((n) => <li key={n} className="person-row"><Avatar /><span>{n}</span></li>)}
+            <li className="person-row"><Avatar /><span className="person-text"><b>Jokiperä {childName}</b><i>Pelaaja</i></span><Status2 state={event.rsvp ?? "none"} /></li>
+            {PLAYERS.map((p) => <li key={p.name} className="person-row"><Avatar /><span className="person-text"><b>{p.name}</b><i>Pelaaja</i></span><Status2 state={p.state} /></li>)}
+          </ul>
+          <h2 className="ed-group">Valmentajat</h2>
+          <ul className="people">
+            {COACHES.map((c) => <li key={c.name} className="person-row"><Avatar /><span className="person-text"><b>{c.name}</b><i>{c.role}</i></span><Status2 state="going" /></li>)}
           </ul>
         </div>
       )}
 
       {tab === "messages" && (
-        <div className="ed-chat" key="messages">
+        <div className="ed-panel ed-panel--chat" key="messages">
           <div className="thread" ref={threadRef} role="log" aria-label="Tapahtuman viestit">
             {thread.map((m) => (
               <div key={m.id} className={m.mine ? "msg msg--me" : "msg"}>
@@ -113,15 +119,24 @@ export function EventDetailScreen({ event, childName, onBack, onRsvp, initialTab
               </div>
             ))}
           </div>
-          <form className="composer" onSubmit={send}>
-            <label className="search">
-              <span className="sr-only">Kirjoita viesti</span>
-              <input type="text" placeholder="Kirjoita viesti" value={draft} onChange={(e) => setDraft(e.target.value)} />
-            </label>
-            <button type="submit" className="icon-btn icon-btn--fill" aria-label="Lähetä viesti"><PaperAirplaneIcon className="icon" aria-hidden="true" /></button>
-          </form>
         </div>
+      )}
+      </div>
+      {tab === "messages" && (
+        <form className="composer" onSubmit={send}>
+          <label className="search">
+            <span className="sr-only">Kirjoita viesti</span>
+            <input type="text" placeholder="Kirjoita viesti" value={draft} onChange={(e) => setDraft(e.target.value)} />
+          </label>
+          <button type="submit" className="icon-btn icon-btn--fill" aria-label="Lähetä viesti"><PaperAirplaneIcon className="icon" aria-hidden="true" /></button>
+        </form>
       )}
     </div>
   );
+}
+
+function Status2({ state }: { state: "going" | "no" | "none" }) {
+  const Icon = state === "going" ? CheckCircleIcon : state === "no" ? XCircleIcon : QuestionMarkCircleIcon;
+  const label = state === "going" ? "Osallistuu" : state === "no" ? "Ei osallistu" : "Ei vastattu";
+  return <Icon className={state === "going" ? "icon icon--accent" : "icon"} role="img" aria-label={label} />;
 }

@@ -407,9 +407,17 @@ a { color: inherit; text-decoration: none; }
 .status { display: inline-flex; align-items: center; gap: var(--space-xs); padding: var(--space-2xs) var(--space-sm) var(--space-2xs) var(--space-xs); border-radius: var(--radius-full); font-size: 12px; line-height: 16px; font-weight: 700; background: var(--bg-sunken); color: var(--text-secondary); }
 .status .icon { width: 16px; height: 16px; }
 .status[data-rsvp="going"] { background: color-mix(in srgb, var(--fill-club) 14%, transparent); color: var(--text-accent); }
-.ed .tabs { margin-top: 0; }
-.ed-body { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: var(--space-lg); padding: var(--space-md) var(--space-lg) calc(var(--bar-space) + var(--space-lg)); animation: rise .4s cubic-bezier(.2, .8, .2, 1) both; }
-.ed-body::-webkit-scrollbar { display: none; }
+/* Block tabs (owner's design): grey blocks, the selected one is raised with a 4 px accent top bar, panel below */
+.ed-card { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.ed-tabs { flex: none; display: flex; background: var(--bg-sunken); border-top: 1px solid var(--border-default); }
+.ed-tab { padding: var(--space-lg) var(--space-2xl) var(--space-sm); border: 0; border-top: 4px solid transparent; background: transparent; cursor: pointer; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--text-secondary); }
+.ed-tab[aria-selected="true"] { background: var(--bg-raised); border-top-color: var(--text-accent); font-weight: 700; color: var(--text-accent); }
+.ed-tab:focus-visible { outline: 2px solid var(--text-accent); outline-offset: -2px; }
+.ed-panel { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-lg) var(--space-lg) calc(var(--bar-space) + var(--space-lg)); background: var(--bg-raised); border: 1px solid var(--border-default); border-top: 0; animation: rise .4s cubic-bezier(.2, .8, .2, 1) both; }
+.ed-panel::-webkit-scrollbar { display: none; }
+.ed-panel--chat { padding: 0; }
+.ed-note { margin: 0; font-size: 14px; line-height: 20px; color: var(--text-secondary); }
+.ed-group { margin: 0; font-size: 16px; line-height: 22px; font-weight: 700; }
 .ed-line { margin: 0; display: flex; align-items: center; gap: var(--space-md); }
 .ed-line > .icon { flex: none; color: var(--text-secondary); }
 .ed-line b { font-size: 16px; line-height: 22px; font-weight: 700; }
@@ -425,7 +433,12 @@ a { color: inherit; text-decoration: none; }
 .ed-count { margin: 0; color: var(--text-secondary); }
 .ed-count b { color: var(--text-primary); }
 .people { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: var(--space-sm); }
-.person-row { display: flex; align-items: center; gap: var(--space-md); min-height: 44px; font-weight: 600; }
+.person-row { display: flex; align-items: center; gap: var(--space-md); min-height: 44px; }
+.person-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.person-text b { font-size: 16px; line-height: 22px; font-weight: 700; }
+.person-text i { font-style: normal; font-size: 12px; line-height: 16px; color: var(--text-secondary); }
+.person-row > .icon { flex: none; color: var(--text-secondary); }
+.person-row > .icon--accent { color: var(--text-accent); }
 .person-row .you { margin-left: auto; font-size: 12px; line-height: 16px; font-weight: 700; color: var(--text-accent); }
 .ed-chat { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .thread { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-md) var(--space-lg); }
@@ -450,3 +463,4 @@ a { color: inherit; text-decoration: none; }
 
 /* The back of the card is dark in both modes, so its text must stay light: action/on-primary turns dark in dark mode. */
 [data-mode="dark"] .mcard-back { --on-back: var(--text-primary); }[data-mode="light"] .mcard-photo { background: color-mix(in srgb, var(--fill-club) 28%, var(--bg-sunken)); } /* the person is white in light mode and needs a tinted tile */
+.ed-panel--chat .msg:not(.msg--me) { background: var(--bg-sunken); }

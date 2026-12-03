@@ -230,3 +230,13 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 - Jäsenkortti: uusi näkymä, kääntyvä 3D-kortti (QR-puoli ensin, kuvapuoli takana), kelluva animaatio. Tulkinta: omistajan "edessä oleva kuva" = QR-puoli, "takana" = kuva + vaakuna. QR on mock.
 - Kuvitukset: gradientti, lasikiilto, varjo ja kellunta. Kompromissi: design.md:n "pinnat ovat tasaisia" -sääntö höllentyi; kellunta pois päältä reduced-motionilla.
 - Avoin: Figma-ruutujen kortit, tiilet, uusi jäsenkorttinäkymä ja onboarding-kuvat vielä päivittämättä; Pitch/Keltainen tarkistamatta.
+
+## 64. Lasipalkki uusiksi, valikot ja logo syvyyttä, Figma ajan tasalle
+
+- Palaute: alapalkki ei vastannut esimerkkikuvaa (iOS-tyylinen lasipalkki). Aiempi versio (76 % valkoinen täyttö, tiivis alaviiva) oli väärä tulkinta. Nyt: läpikuultava palkki (`glass/fill`, blur 24, `glass/stroke-hi` -reunus; tummassa `stroke-mid`), aktiivinen kohta vaalea "linssi" (`glass/fill-strong` + 14 % `fill/club`, reunus, pieni varjo), ei alaviivaa, ei-aktiiviset ikonit `text/secondary`. Sama koodissa ja Figmassa (Pill + Tint -tasot komponentissa, 101 palkkia).
+- Pudotusvalikot (Selector) ja kortit saivat saman syvyyden: sävykiilto, valoreuna, varjo (Figmassa 116 kehystä, gradienttitäyttö + inner/drop shadow).
+- Jäsenkortti Figmaan: pystykortti (etupuoli QR + takapuoli kuva/vaakuna kurkistaa taakse), 4 kehystä. Takapuolen kiilto vaimennettu tummassa.
+- Onboarding-kuvat ja logo: gradientti (`text/accent` -> `action/primary`), lasikiilto ja varjo koodissa; Figmassa gradienttitäyttö, valoreuna ja varjo. Logo kelluu welcome-vaiheessa. Tämä höllentää aiemman "logo pysyy täysin samana" -ohjeen omistajan uuden pyynnön mukaan; muoto on silti identtinen.
+- Figma-staattiset: uudet reuna-swirl-viivat (6 viivaa x 24 kehystä) ja jalkapallot liikeviivoineen (stepper, 16 kehystä).
+- Opit: maski-vektorien täytöt (valkoinen pohja, mustat leikkaukset) pitää jättää rauhaan gradienttipassissa; sisäkkäisten instanssien täyttöopasiteetti ei renderöinyt, siksi erillinen Pill-taso; `resetOverrides` nollaa tekstit.
+- Avoin: pikavalintojen ikoniympyrät ja Jäsenkortit-näkymän Figma-versiossa listan alla olevat kaksi korttia (Jalkapallopassi, Vakuutusturva) eivät ole koodissa; Pitch/Keltainen-teemat tarkistamatta.

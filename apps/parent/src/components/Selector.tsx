@@ -14,6 +14,7 @@ function useDocMode() {
 }
 import type { Club, Member } from "@club-coach/shared";
 import { PersonShape } from "./Person";
+import { photoFor } from "./photos";
 
 export interface Option { id: string; label: string; sublabel?: string; leading: ReactNode }
 
@@ -118,7 +119,9 @@ export function ContextPick({ members, childId, clubId, onPick }: { members: Mem
 }
 
 /** Placeholder avatar: the Figma person, scaled to 13 %, on a sunken circle. */
-export function Avatar() {
+export function Avatar({ theme }: { theme?: string }) {
+  const photo = photoFor(theme);
+  if (photo) return <span className="avatar avatar--photo" aria-hidden="true"><img src={photo.url} alt="" /></span>;
   return (
     <span className="avatar" aria-hidden="true">
       <svg width="32" height="27" viewBox="0 0 243 208"><PersonShape /></svg>

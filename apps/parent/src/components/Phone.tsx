@@ -90,7 +90,7 @@ export function Phone({ platform, initial, onTheme }: { platform: Platform; init
               <Sticker scale={stickerScale} theme={club.theme} />
               <div className="sheet-body">
                 <Selector ariaLabel={`Valittu henkilö: ${child.firstName} ${child.lastName}. Vaihda henkilöä`} menuLabel="Valitse henkilö" value={child.id} onChange={pickChild}
-                  options={data.children.map((c) => ({ id: c.id, label: `${c.firstName} ${c.lastName}`, leading: <Avatar /> }))} />
+                  options={data.children.map((c) => ({ id: c.id, label: `${c.firstName} ${c.lastName}`, leading: <Avatar theme={c.id === child.id ? club.theme : c.clubs[0]?.theme} /> }))} />
                 <Selector ariaLabel={`Valittu seura: ${club.name}, ${club.team}. Vaihda seuraa`} menuLabel="Valitse seura" value={club.id} onChange={pickClub}
                   options={member.clubs.map((c) => ({ id: c.id, label: c.name, sublabel: c.team, leading: <Crest club={c} /> }))} />
                 <NextEventCard event={events[0]} now={now} onOpen={() => openEvent(events[0].id)} />

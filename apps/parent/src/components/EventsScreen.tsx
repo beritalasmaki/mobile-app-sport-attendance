@@ -1,8 +1,8 @@
 import { useId, useMemo, useState } from "react";
 import { useSlider } from "../useSlider";
-import { ChevronDownIcon, MagnifyingGlassIcon } from "@heroicons/react/24/outline";
+import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
 import type { Child, EventItem, EventType, Rsvp } from "@club-coach/shared";
-import { Avatar } from "./Selector";
+import { Avatar, PersonPick, type Option } from "./Selector";
 import { EventCard } from "./EventCard";
 
 type Tab = "upcoming" | "mine" | "other";
@@ -17,10 +17,10 @@ const CHIPS: { id: "all" | EventType; label: string }[] = [
   { id: "match", label: "Ottelut" },
 ];
 
-interface Props { child: Child; events: EventItem[]; onRsvp: (id: string, value: Rsvp) => void }
+interface Props { child: Child; children: Child[]; onChild: (id: string) => void; events: EventItem[]; onRsvp: (id: string, value: Rsvp) => void; onOpen: (id: string) => void }
 
 /** Tapahtumat (Figma mid-fi "Events · list"): header, child selector, search, tabs, filter chips, event cards with sign-up. */
-export function EventsScreen({ child, events, onRsvp }: Props) {
+export function EventsScreen({ child, children, onChild, events, onRsvp, onOpen }: Props) {
   const [tab, setTab] = useState<Tab>("upcoming");
   const [chip, setChip] = useState<"all" | EventType>("all");
   const [query, setQuery] = useState("");
@@ -38,6 +38,7 @@ export function EventsScreen({ child, events, onRsvp }: Props) {
     });
   }, [events, tab, chip, query]);
 
+  const people: Option[] = children.map((c) => ({ id: c.id, label: `${c.firstName} ${c.lastName}`, leading: <Avatar /> }));
   const hint = TABS.find((t) => t.id === tab)!.hint;
   return (
     <div className="events">
@@ -45,11 +46,7 @@ export function EventsScreen({ child, events, onRsvp }: Props) {
         <div className="ev-titles">
           <h1>Tapahtumat</h1>
         </div>
-        <button type="button" className="person-pick" aria-label={`Valittu henkilö: ${child.firstName} ${child.lastName}. Vaihda henkilöä`} aria-haspopup="listbox">
-          <Avatar />
-          <span className="person-pick-name">{child.firstName}</span>
-          <ChevronDownIcon className="icon" aria-hidden="true" />
-        </button>
+        <PersonPick options={people} value={child.id} onChange={onChild} />
       </header>
       <div className="ev-pad">
         <label className="search" htmlFor={searchId}>
@@ -76,7 +73,7 @@ export function EventsScreen({ child, events, onRsvp }: Props) {
         {visible.length === 0 ? (
           <p className="ev-empty">Ei tapahtumia. Kokeile toista välilehteä tai tyhjennä haku.</p>
         ) : (
-          visible.map((e, i) => <EventCard key={e.id} event={e} index={i} onRsvp={onRsvp} />)
+          visible.map((e, i) => <EventCard key={e.id} event={e} index={i} onRsvp={onRsvp} onOpen={onOpen} />)
         )}
       </div>
     </div>

@@ -10,7 +10,7 @@ export interface ClubEvent {
   end: string;
   place: string;
 }
-export interface HomeData { child: Child; club: Club; nextEvent: ClubEvent; unreadMessages: number }
+export interface HomeData { child: Child; club: Club; children: Child[]; clubs: Club[]; nextEvent: ClubEvent; unreadMessages: number }
 
 export type EventType = "training" | "match";
 export type Rsvp = "going" | "no";

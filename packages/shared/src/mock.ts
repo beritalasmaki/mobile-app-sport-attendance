@@ -7,6 +7,14 @@ export function createHomeData(now: Date = new Date()): HomeData {
   return {
     child: { id: "c1", firstName: "Jaakko", lastName: "Jokiperä" },
     club: { id: "k1", name: "Sinitähti FC", team: "Töölö 2017 Siniset", theme: "blue" },
+    children: [
+      { id: "c1", firstName: "Jaakko", lastName: "Jokiperä" },
+      { id: "c2", firstName: "Aino", lastName: "Jokiperä" },
+    ],
+    clubs: [
+      { id: "k1", name: "Sinitähti FC", team: "Töölö 2017 Siniset", theme: "blue" },
+      { id: "k2", name: "Kotka United", team: "Kotka 2017 Vihreät", theme: "pitch" },
+    ],
     nextEvent: {
       id: "e1",
       title: "Miniklubi-18 harjoitukset ja pelianalyysi tekonurmella",

@@ -9,11 +9,14 @@ import { NextEventCard } from "./NextEventCard";
 import { QuickTiles } from "./QuickTiles";
 import { BottomBar } from "./BottomBar";
 import { EventsScreen } from "./EventsScreen";
+import { EventDetailScreen, type DetailTab } from "./EventDetailScreen";
 import { MemberCardScreen } from "./MemberCardScreen";
 import { SystemBar } from "./SystemBar";
 import { Onboarding } from "./Onboarding";
 
-const fromHash = (): Route | null => (window.location.hash === "#/events" ? "events" : window.location.hash === "#/home" ? "home" : window.location.hash === "#/cards" ? "cards" : null);
+const HASH_ROUTES: Record<string, Route> = { "#/events": "events", "#/home": "home", "#/cards": "cards", "#/event": "event", "#/event/messages": "event" };
+const fromHash = (): Route | null => HASH_ROUTES[window.location.hash] ?? null;
+const detailTabFromHash = (): DetailTab => (window.location.hash === "#/event/messages" ? "messages" : "info");
 /** A deep link (#/home, #/events) skips the onboarding; otherwise every phone starts with it. */
 const startsWithOnboarding = () => fromHash() === null;
 
@@ -22,6 +25,13 @@ export function Phone({ platform, initial }: { platform: Platform; initial: Rout
   const now = useMemo(() => new Date(), []);
   const data = useMemo(() => createHomeData(now), [now]);
   const [events, setEvents] = useState(() => createEvents(now));
+  const [childId, setChildId] = useState(data.child.id);
+  const [clubId, setClubId] = useState(data.club.id);
+  const child = data.children.find((c) => c.id === childId) ?? data.child;
+  const club = data.clubs.find((c) => c.id === clubId) ?? data.club;
+  const [eventId, setEventId] = useState(data.nextEvent.id);
+  const [fullScreen, setFullScreen] = useState(false);
+  const openEvent = (id: string) => { setEventId(id); setRoute("event"); };
   const [onboarding, setOnboarding] = useState(startsWithOnboarding);
   const [route, setRoute] = useState<Route>(() => (platform === "ios" ? fromHash() : null) ?? initial);
   // The hero grows and shrinks with the screen; the player sticker scales with it so the head never leaves the screen.
@@ -67,17 +77,23 @@ export function Phone({ platform, initial }: { platform: Platform; initial: Rout
               <SheetTexture />
               <Sticker scale={stickerScale} />
               <div className="sheet-body">
-                <Selector ariaLabel={`Valittu henkilö: ${data.child.firstName} ${data.child.lastName}. Vaihda henkilöä`} leading={<Avatar />} label={`${data.child.firstName} ${data.child.lastName}`} />
-                <Selector ariaLabel={`Valittu seura: ${data.club.name}, ${data.club.team}. Vaihda seuraa`} leading={<Crest />} label={data.club.name} sublabel={data.club.team} />
-                <NextEventCard event={data.nextEvent} now={now} onOpen={() => setRoute("events")} />
+                <Selector ariaLabel={`Valittu henkilö: ${child.firstName} ${child.lastName}. Vaihda henkilöä`} menuLabel="Valitse henkilö" value={child.id} onChange={setChildId}
+                  options={data.children.map((c) => ({ id: c.id, label: `${c.firstName} ${c.lastName}`, leading: <Avatar /> }))} />
+                <Selector ariaLabel={`Valittu seura: ${club.name}, ${club.team}. Vaihda seuraa`} menuLabel="Valitse seura" value={club.id} onChange={setClubId}
+                  options={data.clubs.map((c) => ({ id: c.id, label: c.name, sublabel: c.team, leading: <Crest /> }))} />
+                <NextEventCard event={data.nextEvent} now={now} onOpen={() => openEvent(data.nextEvent.id)} />
                 <QuickTiles onOpen={() => setRoute("events")} onCards={() => setRoute("cards")} />
               </div>
             </div>
           </div>
         ) : route === "cards" ? (
-          <div className="route" key="cards"><MemberCardScreen child={data.child} club={data.club} onBack={() => setRoute("home")} /></div>
+          <div className="route" key="cards"><MemberCardScreen child={child} club={club} onBack={() => setRoute("home")} /></div>
+        ) : route === "event" ? (
+          <div className="route route--fill" key={`event-${eventId}`}>
+            <EventDetailScreen event={events.find((e) => e.id === eventId) ?? events[0]} childName={child.firstName} initialTab={detailTabFromHash()} onBack={() => setRoute("events")} onRsvp={onRsvp} onFullScreen={setFullScreen} />
+          </div>
         ) : (
-          <div className="route" key="events"><EventsScreen child={data.child} events={events} onRsvp={onRsvp} /></div>
+          <div className="route" key="events"><EventsScreen child={child} children={data.children} onChild={setChildId} events={events} onRsvp={onRsvp} onOpen={openEvent} /></div>
         )}
       </main>
       {toast && (
@@ -86,7 +102,7 @@ export function Phone({ platform, initial }: { platform: Platform; initial: Rout
           <button type="button" onClick={toast.undo}>Kumoa</button>
         </div>
       )}
-      {!onboarding && <BottomBar unread={data.unreadMessages} route={route === "cards" ? "home" : route} onNavigate={setRoute} />}
+      {!onboarding && !(route === "event" && fullScreen) && <BottomBar unread={data.unreadMessages} route={route === "cards" ? "home" : route === "event" ? "events" : route} onNavigate={setRoute} />}
       <div className="home-zone" aria-hidden="true"><span /></div>
     </div>
   );

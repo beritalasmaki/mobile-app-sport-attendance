@@ -1,20 +1,81 @@
-import { ChevronDownIcon } from "@heroicons/react/24/outline";
-import type { ReactNode } from "react";
+import { CheckIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PersonShape } from "./Person";
 
-interface Props { leading: ReactNode; label: string; sublabel?: string; ariaLabel: string; onClick?: () => void }
+export interface Option { id: string; label: string; sublabel?: string; leading: ReactNode }
 
-/** 44 px high dropdown row for the child and the club. */
-export function Selector({ leading, label, sublabel, ariaLabel, onClick }: Props) {
+/** Closes a dropdown on outside press and Escape. */
+function useDismiss(open: boolean, close: () => void) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const down = (e: PointerEvent) => { if (ref.current && !ref.current.contains(e.target as Node)) close(); };
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    document.addEventListener("pointerdown", down);
+    document.addEventListener("keydown", key);
+    return () => { document.removeEventListener("pointerdown", down); document.removeEventListener("keydown", key); };
+  }, [open, close]);
+  return ref;
+}
+
+/** The open list of a dropdown (Figma kit "Valikko"): one row per option, the chosen one marked with a check. */
+export function Menu({ options, value, label, onPick, align }: { options: Option[]; value: string; label: string; onPick: (id: string) => void; align?: "end" }) {
   return (
-    <div className="row"><button type="button" className="selector" aria-label={ariaLabel} aria-haspopup="listbox" onClick={onClick}>
-      {leading}
-      <span className="selector-text">
-        <span className={sublabel ? "selector-title selector-title--sm" : "selector-title"}>{label}</span>
-        {sublabel && <span className="selector-sub">{sublabel}</span>}
-      </span>
-      <ChevronDownIcon className="icon" aria-hidden="true" />
-    </button></div>
+    <ul className={align === "end" ? "menu menu--end" : "menu"} role="listbox" aria-label={label}>
+      {options.map((o) => (
+        <li key={o.id} role="presentation">
+          <button type="button" role="option" aria-selected={o.id === value} className="menu-item" onClick={() => onPick(o.id)}>
+            {o.leading}
+            <span className="selector-text">
+              <span className={o.sublabel ? "selector-title selector-title--sm" : "selector-title selector-title--sm"}>{o.label}</span>
+              {o.sublabel && <span className="selector-sub">{o.sublabel}</span>}
+            </span>
+            {o.id === value && <CheckIcon className="icon icon--accent" aria-hidden="true" />}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+interface Props { options: Option[]; value: string; onChange: (id: string) => void; ariaLabel: string; menuLabel: string }
+
+/** 44 px high dropdown row for the child and the club. Opens a Menu below it. */
+export function Selector({ options, value, onChange, ariaLabel, menuLabel }: Props) {
+  const [open, setOpen] = useState(false);
+  const ref = useDismiss(open, () => setOpen(false));
+  const cur = options.find((o) => o.id === value) ?? options[0];
+  return (
+    <div className={open ? "row row--open" : "row"} ref={ref}>
+      <div className="selector-wrap">
+        <button type="button" className="selector" aria-label={ariaLabel} aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+          {cur.leading}
+          <span className="selector-text">
+            <span className={cur.sublabel ? "selector-title selector-title--sm" : "selector-title"}>{cur.label}</span>
+            {cur.sublabel && <span className="selector-sub">{cur.sublabel}</span>}
+          </span>
+          <ChevronDownIcon className="icon chev" aria-hidden="true" />
+        </button>
+        {open && <Menu options={options} value={cur.id} label={menuLabel} onPick={(id) => { onChange(id); setOpen(false); }} />}
+      </div>
+    </div>
+  );
+}
+
+/** Compact person dropdown in the Tapahtumat header. */
+export function PersonPick({ options, value, onChange }: { options: Option[]; value: string; onChange: (id: string) => void }) {
+  const [open, setOpen] = useState(false);
+  const ref = useDismiss(open, () => setOpen(false));
+  const cur = options.find((o) => o.id === value) ?? options[0];
+  return (
+    <div className="pick-wrap" ref={ref}>
+      <button type="button" className="person-pick" aria-label={`Valittu henkilö: ${cur.label}. Vaihda henkilöä`} aria-haspopup="listbox" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        <Avatar />
+        <span className="person-pick-name">{cur.label.split(" ")[0]}</span>
+        <ChevronDownIcon className="icon chev" aria-hidden="true" />
+      </button>
+      {open && <Menu align="end" options={options} value={cur.id} label="Valitse henkilö" onPick={(id) => { onChange(id); setOpen(false); }} />}
+    </div>
   );
 }
 

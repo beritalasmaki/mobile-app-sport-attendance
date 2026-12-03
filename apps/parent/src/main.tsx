@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import "@fontsource/raleway/latin-500.css";
 import "@fontsource/raleway/latin-600.css";
 import "@fontsource/raleway/latin-700.css";
-import "@fontsource/freeman/latin-400.css";
+import "@fontsource/overpass/latin-700.css";
 import "@club-coach/shared/tokens.css";
 import "./styles/app.css";
 import { App } from "./App";

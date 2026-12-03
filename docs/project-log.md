@@ -245,3 +245,12 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 
 - Tarkistettu onboarding, koti ja jäsenkortit, vaalea ja tumma, Pitch ja Keltainen (kuvakaappaukset). Kaikki luettavissa. Yksi korjaus: Keltainen vaalea -kuvitus ja logo olivat ruskeansinisiä; gradientti on nyt `fill/club` -> `text/accent`.
 - Koodi Figman mukaiseksi: pikavalinnoista ikoniympyrä pois ja korkeus 80 px, jäsenkorttinäkymän otsikko/teksti, takakortti kurkistaa etukortin takaa, passikortit (Jalkapallopassi, Vakuutusturva) listana, valikoihin (selector) sama syvyys kuin korteilla.
+
+## 66. Tokenit ja fontit ajan tasalle, jäsenkortti isommaksi
+
+- Fontit: koodi käytti vielä Freemania tapahtumien otsikoissa ja päivämääränumeroissa; Figmassa on Overpass Bold. Koodi vaihdettu Overpassiin (`@fontsource/overpass`), Freeman poistettu riippuvuuksista. Overpass tarvitsee tavallisen rivikorkeuden: `text-box: trim` leikkasi kaksirivisen otsikon jalat (j, y), joten trim poistettiin otsikosta.
+- Tokenit: `design/tokens.json` täydennetty Figman muuttujilla (glass/stroke-lo, glass/highlight, glass/divider, icon/detail, teemakohtainen glow/color, shape blur/glow/highlight) ja `tokens.css` generoitu uudelleen. Palkin blur käyttää nyt `--blur-glass`-tokenia kovakoodatun 24 px sijaan.
+- Päätös: tumman taustan overlay (rgba(36,39,43,.92)) ja home-indicator (rgba(244,246,248,.85)) pidetään koodin arvoina; Figman primitiivit päivitetään vastaamaan (avoin).
+- Tapahtumat-sivulta poistettu kuvausteksti (omistajan Figma-muutos).
+- Jäsenkortti: vain etupuoli näkyvissä, leveys 82 % ja suhde 3:4; takapuoli avautuu napautuksella. Kurkistava takakortti ja sen CSS poistettu.
+- Avoin: Figman jäsenkorttikehykset (4) päivitettävä samaan kokoon; tapahtuman tiedot -näkymän uudistus (välilehdet ylös, Osallistun tiedot-välilehdelle, Viestit koko ruudun) hyväksytty, toteutus Figmaan ja koodiin seuraavaksi; design.md rivi ~46 päivitettävä sen yhteydessä.

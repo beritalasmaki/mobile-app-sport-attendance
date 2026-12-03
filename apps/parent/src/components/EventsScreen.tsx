@@ -44,7 +44,6 @@ export function EventsScreen({ child, events, onRsvp }: Props) {
       <header className="ev-header">
         <div className="ev-titles">
           <h1>Tapahtumat</h1>
-          <p>Ilmoittaudu harjoituksiin ja otteluihin</p>
         </div>
         <button type="button" className="person-pick" aria-label={`Valittu henkilö: ${child.firstName} ${child.lastName}. Vaihda henkilöä`} aria-haspopup="listbox">
           <Avatar />

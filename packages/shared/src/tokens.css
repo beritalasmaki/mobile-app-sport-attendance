@@ -18,6 +18,9 @@
   --radius-full: 999px;
   --shadow-sm: 0 2px 8px;
   --shadow-md: 0 4px 16px;
+  --blur-glass: 24px;
+  --glow-blur: 10px;
+  --highlight-blur: 1px;
   --sticker-edge: #ffffff;
 }
 :root, [data-theme="blue"][data-mode="light"] {
@@ -42,6 +45,10 @@
   --avatar-from: #7fd6ae;
   --avatar-to: #2e9e64;
   --chrome-home-indicator: rgba(15,36,32,0.9);
+  --glass-stroke-lo: rgba(255,255,255,0.75);
+  --glass-highlight: rgba(255,255,255,0.9);
+  --glass-divider: rgba(255,255,255,0.55);
+  --icon-detail: #d9e5e7;
   --action-primary: #0b3f9e;
   --action-on-primary: #ffffff;
   --fill-club: #5b97f2;
@@ -49,6 +56,7 @@
   --brand-deep: #0a2a66;
   --text-accent: #1a56d6;
   --hero-base: #1b4fb3;
+  --glow-color: rgba(61,106,201,0.35);
   --action-bg: #0b3f9e;
   --action-fg: #ffffff;
   --metal-1: #6b7480;
@@ -79,6 +87,10 @@
   --avatar-from: #2bb673;
   --avatar-to: #0f6b43;
   --chrome-home-indicator: rgba(244,246,248,0.85);
+  --glass-stroke-lo: rgba(255,255,255,0.45);
+  --glass-highlight: rgba(255,255,255,0.3);
+  --glass-divider: rgba(255,255,255,0.14);
+  --icon-detail: #0a1613;
   --action-primary: #3d6ac9;
   --action-on-primary: #ffffff;
   --fill-club: #a9c9ff;
@@ -86,6 +98,7 @@
   --brand-deep: #3d6ac9;
   --text-accent: #a9c9ff;
   --hero-base: #0a2a66;
+  --glow-color: rgba(144,184,248,0.28);
   --action-bg: #3d6ac9;
   --action-fg: #ffffff;
   --metal-1: #6b7480;
@@ -116,6 +129,10 @@
   --avatar-from: #7fd6ae;
   --avatar-to: #2e9e64;
   --chrome-home-indicator: rgba(15,36,32,0.9);
+  --glass-stroke-lo: rgba(255,255,255,0.75);
+  --glass-highlight: rgba(255,255,255,0.9);
+  --glass-divider: rgba(255,255,255,0.55);
+  --icon-detail: #d9e5e7;
   --action-primary: #0e5a38;
   --action-on-primary: #ffffff;
   --fill-club: #2bb673;
@@ -123,6 +140,7 @@
   --brand-deep: #0b3d2a;
   --text-accent: #0e5a38;
   --hero-base: #0f6b43;
+  --glow-color: rgba(27,134,87,0.35);
   --action-bg: #0e5a38;
   --action-fg: #ffffff;
   --metal-1: #7a5a12;
@@ -153,6 +171,10 @@
   --avatar-from: #2bb673;
   --avatar-to: #0f6b43;
   --chrome-home-indicator: rgba(244,246,248,0.85);
+  --glass-stroke-lo: rgba(255,255,255,0.45);
+  --glass-highlight: rgba(255,255,255,0.3);
+  --glass-divider: rgba(255,255,255,0.14);
+  --icon-detail: #0a1613;
   --action-primary: #1b8657;
   --action-on-primary: #ffffff;
   --fill-club: #8fe0b6;
@@ -160,6 +182,7 @@
   --brand-deep: #1b8657;
   --text-accent: #8fe0b6;
   --hero-base: #0b3d2a;
+  --glow-color: rgba(143,224,182,0.28);
   --action-bg: #1b8657;
   --action-fg: #ffffff;
   --metal-1: #7a5a12;
@@ -190,6 +213,10 @@
   --avatar-from: #7fd6ae;
   --avatar-to: #2e9e64;
   --chrome-home-indicator: rgba(15,36,32,0.9);
+  --glass-stroke-lo: rgba(255,255,255,0.75);
+  --glass-highlight: rgba(255,255,255,0.9);
+  --glass-divider: rgba(255,255,255,0.55);
+  --icon-detail: #d9e5e7;
   --action-primary: #1f2933;
   --action-on-primary: #ffffff;
   --fill-club: #f5c400;
@@ -197,6 +224,7 @@
   --brand-deep: #1f2933;
   --text-accent: #7a5a12;
   --hero-base: #3a4756;
+  --glow-color: rgba(224,170,0,0.35);
   --action-bg: #1f2933;
   --action-fg: #ffffff;
   --metal-1: #7a5a12;
@@ -227,6 +255,10 @@
   --avatar-from: #2bb673;
   --avatar-to: #0f6b43;
   --chrome-home-indicator: rgba(244,246,248,0.85);
+  --glass-stroke-lo: rgba(255,255,255,0.45);
+  --glass-highlight: rgba(255,255,255,0.3);
+  --glass-divider: rgba(255,255,255,0.14);
+  --icon-detail: #0a1613;
   --action-primary: #e0aa00;
   --action-on-primary: #1b1d20;
   --fill-club: #ffd96a;
@@ -234,6 +266,7 @@
   --brand-deep: #3a4756;
   --text-accent: #ffd96a;
   --hero-base: #1f2933;
+  --glow-color: rgba(255,217,106,0.28);
   --action-bg: #e0aa00;
   --action-fg: #1b1d20;
   --metal-1: #7a5a12;

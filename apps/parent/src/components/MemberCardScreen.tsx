@@ -42,7 +42,6 @@ export function MemberCardScreen({ child, club, onBack }: Props) {
       </header>
       <div className="mcard-stage">
         <button type="button" className="mcard" aria-pressed={flipped} aria-label={flipped ? "Näytä QR-puoli" : "Näytä kuvapuoli"} onClick={() => setFlipped((f) => !f)}>
-          <span className="mcard-peek" aria-hidden="true" />
           <span className="mcard-float">
             <span className="mcard-flip" data-flipped={flipped || undefined}>
               <span className="mcard-face mcard-front">

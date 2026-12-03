@@ -87,7 +87,7 @@ export function Phone({ platform, initial, onTheme }: { platform: Platform; init
             </header>
             <div className="sheet">
               <SheetTexture />
-              <Sticker scale={stickerScale} />
+              <Sticker scale={stickerScale} theme={club.theme} />
               <div className="sheet-body">
                 <Selector ariaLabel={`Valittu henkilö: ${child.firstName} ${child.lastName}. Vaihda henkilöä`} menuLabel="Valitse henkilö" value={child.id} onChange={pickChild}
                   options={data.children.map((c) => ({ id: c.id, label: `${c.firstName} ${c.lastName}`, leading: <Avatar /> }))} />

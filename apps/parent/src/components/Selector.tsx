@@ -1,6 +1,18 @@
 import { CheckIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import type { CrestKind } from "@club-coach/shared";
+
+/** Current colour mode of the document (light/dark), kept in sync with the theme switcher. */
+function useDocMode() {
+  const read = () => document.documentElement.dataset.mode ?? "light";
+  const [mode, setMode] = useState(read);
+  useEffect(() => {
+    const mo = new MutationObserver(() => setMode(read()));
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-mode"] });
+    return () => mo.disconnect();
+  }, []);
+  return mode;
+}
+import type { Club } from "@club-coach/shared";
 import { PersonShape } from "./Person";
 
 export interface Option { id: string; label: string; sublabel?: string; leading: ReactNode }
@@ -89,11 +101,14 @@ export function Avatar() {
   );
 }
 
-/** Placeholder crests, one shape per club (real crests are not used until rights are confirmed). */
-export function Crest({ kind = "shield" }: { kind?: CrestKind }) {
+/** Placeholder crests, one shape per club. A crest always wears its own club's colours (it re-scopes the theme tokens), whatever theme is active.
+ *  one shape per club (real crests are not used until rights are confirmed). */
+export function Crest({ club }: { club: Club }) {
+  const kind = club.crest;
+  const mode = useDocMode();
   const fill = { fill: "var(--fill-club)" }, on = { fill: "var(--text-on-fill)" };
   return (
-    <svg className="crest" viewBox="0 0 24 28" aria-hidden="true">
+    <svg className="crest" viewBox="0 0 24 28" aria-hidden="true" data-theme={club.theme} data-mode={mode}>
       {kind === "shield" && (<>
         <path d="M12 1 22 4.5v9.4c0 6-4.3 10.3-10 12.6C6.300 24.200 2 19.900 2 13.900V4.500L12 1Z" style={fill} />
         <path d="M12 6.500 14 11l4.800.5-3.600 3.200 1.100 4.800L12 17l-4.300 2.500 1.100-4.800L5.200 11.500 10 11l2-4.500Z" style={on} />

@@ -44,7 +44,7 @@ Change a token here and in Figma together. Do not add colours, sizes or spacing 
   Announcements are read-only (no replies). Invoices are paid through links to the bank and MobilePay, no in-app payment.
 - Every mid-fi screen has a rationale block above it (Hypoteesi: user problem / Ratkaisu / Periaate); problem statements are design hypotheses, not research findings.
 - Event detail follows the owner's layout: summary card (date, type, title, team, RSVP) on top, tabs, info rows (time, address with Kopioi action, participants), description, attachment, large map block that opens Google Maps. RSVP: the chosen option is filled (`action/primary`, shadow, bold label), the others are muted.
-- Kit (Figma page *UI Kit · luonnos*): Osallistujarivi, Viestikupla, Viestikenttä, Liiterivi, Linkkirivi, Laskukortti, Hakukenttä, Välilehti, Suodatinchip, Ilmoittautumisvalinta, Tapahtumakortti, Painike, Kortti, Listarivi, Tilamerkki, Tyyppipiste, Laskuri, Päiväsolu, Navi-valinta, Alapalkki, Valitsin, Tapahtumarivi, Tausta / Seura.
+- Kit (Figma page *UI Kit*, section *Komponentit*, grouped Painikkeet ja valinnat / Navigaatio / Tapahtumat / Viestit ja laskut / Rakenne): Osallistujarivi, Viestikupla, Viestikenttä, Liiterivi, Linkkirivi, Laskukortti, Hakukenttä, Välilehti, Suodatinchip, Ilmoittautumisvalinta, Tapahtumakortti, Painike, Kortti, Listarivi, Tilamerkki, Tyyppipiste, Laskuri, Päiväsolu, Navi-valinta, Alapalkki, Valitsin, Tapahtumarivi, Tausta / Seura.
 - Surfaces are solid (`bg/raised`, thin border, `shadow-sm`). Glass only over the hero photo (selectors with `glass-edge`, 2 px rim).
 - **Home layout B (chosen):** compact hero 250 px (club background + player photo), rounded `bg/base` sheet with child and club selectors,
   next-event card and 2x2 quick tiles; week strip with the selected day's events is the scrolled second screen. Fixed bottom nav.
@@ -59,6 +59,6 @@ Change a token here and in Figma together. Do not add colours, sizes or spacing 
 
 ## 6. Working rules
 - Always check light and dark mode, and all three clubs, before reporting a change. Explain why a design choice was made and ask before deviating.
-- Figma page CLUB COACH: `00-02` owner's sections, `03 Etusivu B` chosen layout, `99 Arkisto` drafts. UI Kit page: `00 Paletti`, `01 Tokenit`,
-  `02 Komponentit`, `03 Ikonit`, `04 Taustat`, `99 Arkisto`. Progress and decisions: `docs/project-log.md`.
+- Figma has three pages. `Toteutettavat näytöt`: one section per screen with iOS (402 x 848) and Android (412 x 915) frames, each light and dark, Sininen theme; these are what goes to code. On Android the bottom bar and content run edge to edge (no 4 px side gap). `UI Kit`: sections `Tokenit`, `Komponentit`, `Ikonit`, `Taustat`; only components used by the screens. `Arkisto`: all earlier work in numbered chapters 1-8 (start state, ideation, Home B, mid-fi, early high-fi, plan, old backgrounds, removed components), kept for the portfolio.
+  Progress and decisions: `docs/project-log.md`.
 - Open: pressed/disabled states, motion tokens, HJK crest file, photo and crest rights, other views (events, messages, shop, profile).

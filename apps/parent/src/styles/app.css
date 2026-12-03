@@ -285,6 +285,12 @@ a { color: inherit; text-decoration: none; }
 .onb-bg stop { stop-color: var(--fill-club); }
 .onb-bg .streak { opacity: 0; animation: streak-life 20s ease-in-out infinite; }
 .onb-bg .reveal { stroke-dasharray: 1 1; stroke-dashoffset: 1; animation: draw 20s cubic-bezier(.45, 0, .3, 1) infinite; }
+/* Intro: streaks skate in from off-screen one after another while being drawn, then rest; they fade with the logo. */
+.onb-bg.intro .streak { animation: skate-in 2.4s cubic-bezier(.2, .7, .2, 1) both; }
+.onb-bg.intro .reveal { animation: draw-in 2.2s cubic-bezier(.4, 0, .2, 1) both; stroke-dashoffset: 1; }
+@keyframes draw-in { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.onb-intro[data-phase="2"] .onb-bg { opacity: 0; transition: opacity .6s ease-in; }
+@keyframes skate-in { 0% { opacity: 0; transform: translate(var(--fx), var(--fy)); } 20% { opacity: 1; } 100% { opacity: 1; transform: none; } }
 @keyframes draw { 0% { stroke-dashoffset: 1; } 38%, 100% { stroke-dashoffset: 0; } }
 @keyframes streak-life { 0% { opacity: 0; transform: translate(-30px, -12px); } 4% { opacity: 1; } 56% { opacity: 1; } 72%, 100% { opacity: 0; transform: translate(80px, 32px); } }
 .onb-auth { justify-content: flex-start; gap: var(--space-lg); animation: enter-right .7s cubic-bezier(.2, .8, .2, 1) both; padding-top: calc(var(--safe-top) + var(--space-3xl)); }

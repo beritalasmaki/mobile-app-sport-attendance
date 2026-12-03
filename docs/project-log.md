@@ -205,3 +205,8 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 
 - Edellinen lipaisu oli liian nopea. Viivat ovat nyt loivia S-kaaria (kuutiokäyrä), jotka piirtyvät tasaisesti alusta kärkeen (~7 s) maskin `stroke-dashoffset`-animaatiolla, ajelehtivat hitaasti (~110 px) ja häipyvät. Kierros 17-23 s, porrastettu. Muoto: ohut alku, leveä kohta ~60 % kohdalla, terävä pää; alkupää häviää gradientilla.
 - Figmassa staattinen versio samoilla muodoilla (24 kehystä).
+
+## 60. Viivojen sisääntulo introssa
+
+- Introssa viivat eivät ole valmiiksi ruudulla: ne luistelevat ruudun ulkopuolelta sisään yksi kerrallaan (viive 0,28 s, tulosuunnat vasen/oikea/ylhäältä), piirtyvät samalla ja asettuvat paikoilleen kuin pelaajat jäälle. Ne häipyvät logon mukana kun intro päättyy.
+- Intro pidennettiin 2,5 s -> 3,1 s, jotta saapuminen ehtii näkyä (push 1,5 s, fade 2,5 s). Viivat siirrettiin dataksi (`STREAKS`), jolloin sama komponentti toimii introssa ja muissa vaiheissa.

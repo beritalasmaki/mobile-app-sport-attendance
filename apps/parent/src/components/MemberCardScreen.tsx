@@ -23,6 +23,8 @@ function QrMock() {
   );
 }
 
+const PASSES = [{ title: "Jalkapallopassi 2026" }, { title: "Vakuutusturva" }];
+
 interface Props { child: Child; club: Club; onBack: () => void }
 
 /** Jäsenkortit: the member card as a physical card that floats and flips. QR side first (used at the door), photo side on the back. */
@@ -33,13 +35,14 @@ export function MemberCardScreen({ child, club, onBack }: Props) {
     <div className="events cards-screen">
       <header className="ev-header">
         <div className="ev-titles">
-          <h1>Jäsenkortti</h1>
-          <p>Näytä koodi ovella tai kentällä</p>
+          <h1>Jäsenkortit</h1>
+          <p>Näytä korttisi ovella tai kentällä</p>
         </div>
         <button type="button" className="icon-btn" aria-label="Takaisin" onClick={onBack}><ArrowLeftIcon className="icon" aria-hidden="true" /></button>
       </header>
       <div className="mcard-stage">
         <button type="button" className="mcard" aria-pressed={flipped} aria-label={flipped ? "Näytä QR-puoli" : "Näytä kuvapuoli"} onClick={() => setFlipped((f) => !f)}>
+          <span className="mcard-peek" aria-hidden="true" />
           <span className="mcard-float">
             <span className="mcard-flip" data-flipped={flipped || undefined}>
               <span className="mcard-face mcard-front">
@@ -65,6 +68,15 @@ export function MemberCardScreen({ child, club, onBack }: Props) {
           <span className="mcard-shadow" aria-hidden="true" />
         </button>
         <p className="mcard-hint"><ArrowPathIcon className="icon" aria-hidden="true" />Napauta korttia kääntääksesi</p>
+      </div>
+      <div className="passes">
+        {PASSES.map((p) => (
+          <article key={p.title} className="card pass">
+            <span className="pass-kicker">76 päivää</span>
+            <h2 className="pass-title">{p.title}</h2>
+            <p className="pass-valid">Voimassa 16.2.2027 asti</p>
+          </article>
+        ))}
       </div>
     </div>
   );

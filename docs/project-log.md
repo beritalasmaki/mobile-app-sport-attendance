@@ -240,3 +240,8 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 - Figma-staattiset: uudet reuna-swirl-viivat (6 viivaa x 24 kehystä) ja jalkapallot liikeviivoineen (stepper, 16 kehystä).
 - Opit: maski-vektorien täytöt (valkoinen pohja, mustat leikkaukset) pitää jättää rauhaan gradienttipassissa; sisäkkäisten instanssien täyttöopasiteetti ei renderöinyt, siksi erillinen Pill-taso; `resetOverrides` nollaa tekstit.
 - Avoin: pikavalintojen ikoniympyrät ja Jäsenkortit-näkymän Figma-versiossa listan alla olevat kaksi korttia (Jalkapallopassi, Vakuutusturva) eivät ole koodissa; Pitch/Keltainen-teemat tarkistamatta.
+
+## 65. Pitch ja Keltainen tarkistettu, koodi Figman mukaiseksi
+
+- Tarkistettu onboarding, koti ja jäsenkortit, vaalea ja tumma, Pitch ja Keltainen (kuvakaappaukset). Kaikki luettavissa. Yksi korjaus: Keltainen vaalea -kuvitus ja logo olivat ruskeansinisiä; gradientti on nyt `fill/club` -> `text/accent`.
+- Koodi Figman mukaiseksi: pikavalinnoista ikoniympyrä pois ja korkeus 80 px, jäsenkorttinäkymän otsikko/teksti, takakortti kurkistaa etukortin takaa, passikortit (Jalkapallopassi, Vakuutusturva) listana, valikoihin (selector) sama syvyys kuin korteilla.

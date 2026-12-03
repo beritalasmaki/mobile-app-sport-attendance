@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { ArrowLeftIcon, ArrowPathIcon } from "@heroicons/react/24/outline";
 import type { Child, Club } from "@club-coach/shared";
-import { photoFor } from "./photos";
 import { Crest } from "./Selector";
-import { PersonShape } from "./Person";
+import { PersonShape, personVariant } from "./Person";
 
 /** Mock QR: three finder squares plus a fixed pseudo-random fill (decorative until the real code exists). */
 function QrMock() {
@@ -30,7 +29,6 @@ interface Props { child: Child; club: Club; onBack: () => void }
 
 /** Jäsenkortit: the member card as a physical card that floats and flips. QR side first (used at the door), photo side on the back. */
 export function MemberCardScreen({ child, club, onBack }: Props) {
-  const photo = photoFor(club.theme);
   const [flipped, setFlipped] = useState(false);
   const name = `${child.firstName} ${child.lastName}`;
   return (
@@ -59,7 +57,7 @@ export function MemberCardScreen({ child, club, onBack }: Props) {
               <span className="mcard-face mcard-back">
                 <span className="mcard-slot" aria-hidden="true" />
                 <span className="mcard-brand mcard-brand--on-dark"><Crest club={club} /><span><b>{club.name}</b><i>{club.team}</i></span></span>
-                <span className="mcard-photo">{photo ? <img src={photo.url} alt="" /> : <svg viewBox="0 0 243 208" aria-hidden="true"><PersonShape /></svg>}</span>
+                <span className="mcard-photo"><svg viewBox="0 0 243 208" aria-hidden="true" overflow="visible"><PersonShape variant={personVariant(child.firstName)} /></svg></span>
                 <span className="mcard-name">{name}</span>
                 <span className="mcard-team">Pelaaja</span>
                 <span className="mcard-valid"><i>Voimassa</i><b>31.12.2026</b></span>

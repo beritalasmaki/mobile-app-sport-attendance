@@ -274,7 +274,7 @@ a { color: inherit; text-decoration: none; }
 .logo-mark svg { overflow: visible; filter: drop-shadow(0 var(--space-md) var(--space-lg) color-mix(in srgb, var(--shadow-depth) 28%, transparent)); }
 .onb-slide .logo-mark svg { animation: float 6s ease-in-out infinite; }
 .logo--md .logo-mark svg { filter: drop-shadow(0 var(--space-xs) var(--space-sm) color-mix(in srgb, var(--shadow-depth) 24%, transparent)); }
-[data-mode="dark"] .bar { border-color: var(--glass-stroke-mid); }
+[data-mode="dark"] .bar { border-color: transparent; background: color-mix(in srgb, var(--bg-sunken) 78%, transparent); box-shadow: inset 0 1px 0 var(--glass-divider), var(--shadow-md) var(--shadow-color); }
 .onb-art svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 var(--space-md) var(--space-lg) color-mix(in srgb, var(--shadow-depth) 28%, transparent)); animation: float 6s ease-in-out infinite; }
 .onb-art::after { content: ""; position: absolute; left: 20%; right: 20%; bottom: calc(var(--space-2xl) * -1); height: var(--space-md); border-radius: 50%; background: radial-gradient(closest-side, var(--shadow-depth), transparent); opacity: .3; filter: blur(6px); animation: float-shadow 6s ease-in-out infinite; }
 .art-sheen { mix-blend-mode: soft-light; }

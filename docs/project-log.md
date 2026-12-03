@@ -217,3 +217,7 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 - Ratkaisu, viivat: neljä S-käyrää korvattiin kahdella kolmen rinnakkaisen kapenevan viivan nipulla (vasen alakulma pitkin alareunaa, oikea yläkulma alas oikeaa reunaa). Ruudun keskusta jää tyhjäksi. Intro: nippu tulee reunan ulkopuolelta ja piirtyy liikkuessaan. Kierto 22 s, hidas ajelehtiminen.
 - Ratkaisu, pallo: umpinainen yksivärinen pallo (`currentColor`), jonka saumat (viisikulmio, 5 sädettä, reunan Y-saumat) leikataan luminanssimaskilla. Liikkuvalla pallolla kolme pientä liikeviivaa, jotka peilautuvat takaisin mentäessä. Luettavuus tarkistettu 14 px ja 32 px kokoina, vaalea ja tumma tila.
 - Kompromissi: 14 px pallossa sauma-yksityiskohdat ovat hennot, mutta siluetti luetaan jalkapalloksi. Pitch/Keltainen-teemoja ei vielä tarkistettu visuaalisesti; Figmaan staattiset versiot (Tausta-ryhmät, stepper-pallot) ovat vielä vanhat.
+
+## 62. Kirjautumisnäkymän sivutila
+
+- Palaute: kirjautumis-/rekisteröitymisnäkymän sisältö oli liian lähellä reunoja. Sivupadding 16 px -> 24 px (`--space-2xl`), vain `.onb-auth`; muut onboarding-vaiheet ennallaan. Figma-kehykset (auth) pitää vielä päivittää vastaavasti.

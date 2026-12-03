@@ -115,3 +115,10 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 - More views: Tapahtumat, Omat tiedot, Jäsenkortit, Saavutukset, built from the same components.
 - Pressed/disabled states, motion tokens, HJK crest file, rights for photos and crests, hand-off notes for developers.
 - Code: not started; tokens map 1:1 to CSS variables (colour roles, spacing, radius, shadows) when implementation begins.
+
+## 44. Logon SVG-versio ja logofontti
+
+- Omistajan referenssilogo (pokaali + vauhti-C + tähti) piirrettiin käsin SVG:ksi (`design/logo/club-coach-mark-solid.svg`, väri #0b3f9e, sekä `currentColor`-versio). Figman boolean-operaatioilla tehty versio hävitti pokaalin ja otti väärän (Pitch-vihreän) värin, koska kehyksellä ei ollut eksplisiittisiä moodeja – siksi SVG koodataan suoraan.
+- Pokaali leikataan maskilla vauhti-C:n ja tähden ympäriltä, joten logo on aidosti yksivärinen.
+- Fonttivertailu (`design/logo/font-candidates.png`): Montserrat 800, Poppins 700, Barlow Condensed, Saira, Kanit, Raleway 800, Sora. Suositus: Montserrat ExtraBold wordmarkiin (lähin referenssiä), Raleway säilyy UI-fonttina.
+- Avoinna: C-nauhan hienosäätö, lockup-SVG valitulla fontilla, placeholder-logon korvaus Onboardingissa ja Figman onboarding-osioissa.

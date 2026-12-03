@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownTrayIcon, ArrowLeftIcon, ArrowTopRightOnSquareIcon, CheckCircleIcon, ClipboardDocumentIcon, ClockIcon, MapPinIcon, PaperAirplaneIcon, PaperClipIcon, XCircleIcon, MinusCircleIcon, QuestionMarkCircleIcon } from "@heroicons/react/24/outline";
+import { ArrowDownTrayIcon, ArrowLeftIcon, ArrowTopRightOnSquareIcon, CheckCircleIcon, ClipboardDocumentIcon, ClockIcon, MapPinIcon, PaperAirplaneIcon, PaperClipIcon, XCircleIcon, MinusCircleIcon, QuestionMarkCircleIcon, DocumentTextIcon, UserGroupIcon, ChatBubbleLeftRightIcon } from "@heroicons/react/24/outline";
 import { dateTile, formatEventTime, type EventItem, type Rsvp } from "@club-coach/shared";
 import { Avatar } from "./Selector";
 import { RsvpToggle } from "./RsvpToggle";
 
 export type DetailTab = "info" | "people" | "messages";
-const TABS: { id: DetailTab; label: string }[] = [
-  { id: "info", label: "Tiedot" },
-  { id: "people", label: "Osallistujat" },
-  { id: "messages", label: "Viestit" },
+const TABS: { id: DetailTab; label: string; Icon: typeof DocumentTextIcon }[] = [
+  { id: "info", label: "Tiedot", Icon: DocumentTextIcon },
+  { id: "people", label: "Osallistujat", Icon: UserGroupIcon },
+  { id: "messages", label: "Viestit", Icon: ChatBubbleLeftRightIcon },
 ];
 
 /** Fictional participants, "Sukunimi Etunimi"; the last ones have declined or not answered yet. */
@@ -34,6 +34,8 @@ export function EventDetailScreen({ event, childName, onBack, onRsvp, initialTab
   const [copied, setCopied] = useState(false);
     const threadRef = useRef<HTMLDivElement>(null);
   const { weekday, day } = dateTile(event.start);
+  const started = new Date(new Date(event.start).getTime() - 86400000);
+  const startedLabel = `${dateTile(started.toISOString()).weekday} ${started.getDate()}.${started.getMonth() + 1}.`;
   const going = event.going + (event.rsvp === "going" ? 1 : 0);
 
   useEffect(() => { onFullScreen(tab === "messages"); return () => onFullScreen(false); }, [tab, onFullScreen]);
@@ -67,7 +69,7 @@ export function EventDetailScreen({ event, childName, onBack, onRsvp, initialTab
       <div className={`ed-card ed-card--${tab}`}>
         <div className="ed-tabs" role="tablist" aria-label="Tapahtuman osiot">
           {TABS.map((t) => (
-            <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className="ed-tab" onClick={() => setTab(t.id)}>{t.label}</button>
+            <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} className="ed-tab" onClick={() => setTab(t.id)}><t.Icon className="icon" aria-hidden="true" />{t.label}</button>
           ))}
         </div>
       {tab === "info" && (
@@ -112,6 +114,7 @@ export function EventDetailScreen({ event, childName, onBack, onRsvp, initialTab
       {tab === "messages" && (
         <div className="ed-panel ed-panel--chat" key="messages">
           <div className="thread" ref={threadRef} role="log" aria-label="Tapahtuman viestit">
+            <p className="thread-date">Keskustelu alkoi {startedLabel}</p>
             {thread.map((m) => (
               <div key={m.id} className={m.mine ? "msg msg--me" : "msg"}>
                 <span className="msg-meta">{m.who} · {m.time}</span>

@@ -410,7 +410,7 @@ a { color: inherit; text-decoration: none; }
 /* Block tabs (owner's design): grey blocks, the selected one is raised with a 4 px accent top bar, panel below */
 .ed-card { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .ed-tabs { flex: none; display: flex; background: var(--bg-sunken); border-top: 1px solid var(--border-default); }
-.ed-tab { padding: var(--space-lg) var(--space-2xl) var(--space-sm); border: 0; border-top: 4px solid transparent; background: transparent; cursor: pointer; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--text-secondary); }
+.ed-tab { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-sm); padding: var(--space-lg) var(--space-2xl) var(--space-sm); border: 0; border-top: 4px solid transparent; background: transparent; cursor: pointer; font-size: 16px; line-height: 22px; font-weight: 600; color: var(--text-secondary); }
 .ed-tab[aria-selected="true"] { background: var(--bg-raised); border-top-color: var(--text-accent); font-weight: 700; color: var(--text-accent); }
 .ed-tab:focus-visible { outline: 2px solid var(--text-accent); outline-offset: -2px; }
 .ed-panel { flex: 1; min-height: 0; overflow-y: auto; scrollbar-width: none; display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-lg) var(--space-lg) calc(var(--bar-space) + var(--space-lg)); background: var(--bg-raised); border: 1px solid var(--border-default); border-top: 0; animation: rise .4s cubic-bezier(.2, .8, .2, 1) both; }
@@ -452,6 +452,7 @@ a { color: inherit; text-decoration: none; }
 .composer .search { flex: 1; min-width: 0; height: 44px; border-radius: var(--radius-full); }
 .icon-btn--fill { background: var(--action-bg); border-color: var(--action-bg); color: var(--action-fg); }
 .thread > :first-child { margin-top: auto; }
+.thread-date { margin: 0; align-self: center; font-size: 12px; line-height: 16px; font-weight: 600; color: var(--text-secondary); }
 
 /* ---- Context pick (child + team) in the Tapahtumat header ---- */
 .context-pick { max-width: 100%; text-align: left; }

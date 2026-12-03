@@ -10,14 +10,18 @@ import { QuickTiles } from "./QuickTiles";
 import { BottomBar } from "./BottomBar";
 import { EventsScreen } from "./EventsScreen";
 import { SystemBar } from "./SystemBar";
+import { Onboarding } from "./Onboarding";
 
 const fromHash = (): Route | null => (window.location.hash === "#/events" ? "events" : window.location.hash === "#/home" ? "home" : null);
+/** A deep link (#/home, #/events) skips the onboarding; otherwise every phone starts with it. */
+const startsWithOnboarding = () => fromHash() === null;
 
 /** One phone: system bars (decorative, wide screens only) around the app. Each phone keeps its own state. */
 export function Phone({ platform, initial }: { platform: Platform; initial: Route }) {
   const now = useMemo(() => new Date(), []);
   const data = useMemo(() => createHomeData(now), [now]);
   const [events, setEvents] = useState(() => createEvents(now));
+  const [onboarding, setOnboarding] = useState(startsWithOnboarding);
   const [route, setRoute] = useState<Route>(() => (platform === "ios" ? fromHash() : null) ?? initial);
   // The hero grows and shrinks with the screen; the player sticker scales with it so the head never leaves the screen.
   const heroRef = useRef<HTMLElement>(null);
@@ -48,10 +52,12 @@ export function Phone({ platform, initial }: { platform: Platform; initial: Rout
   };
 
   return (
-    <div className={`phone phone--${platform}`} data-route={route}>
+    <div className={`phone phone--${platform}`} data-route={onboarding ? "onboarding" : route}>
       <SystemBar platform={platform} />
       <main className="screen">
-        {route === "home" ? (
+        {onboarding ? (
+          <Onboarding onDone={() => { setRoute("home"); setOnboarding(false); }} />
+        ) : route === "home" ? (
           <div className="route" key="home">
             <header className="hero" ref={heroRef}>
               <HeroBackground />
@@ -77,7 +83,7 @@ export function Phone({ platform, initial }: { platform: Platform; initial: Rout
           <button type="button" onClick={toast.undo}>Kumoa</button>
         </div>
       )}
-      <BottomBar unread={data.unreadMessages} route={route} onNavigate={setRoute} />
+      {!onboarding && <BottomBar unread={data.unreadMessages} route={route} onNavigate={setRoute} />}
       <div className="home-zone" aria-hidden="true"><span /></div>
     </div>
   );

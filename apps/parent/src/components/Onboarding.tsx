@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
-import { CalendarDaysIcon, ChatBubbleLeftRightIcon, QrCodeIcon } from "@heroicons/react/24/outline";
 
+import eventsArt from "../assets/illustrations/events.svg?raw";
+import messagesArt from "../assets/illustrations/messages.svg?raw";
+import cardArt from "../assets/illustrations/card.svg?raw";
 import markSvg from "../assets/logo/club-coach-mark.svg?raw";
 import logoSvg from "../assets/logo/club-coach-logo.svg?raw";
 
@@ -25,10 +27,10 @@ const GoogleG = () => (
 );
 
 const STEPS = [
-  { key: "welcome", title: "Tervetuloa Club Coach", text: "Seuran arki, yhdessä paikassa.", Icon: null },
-  { key: "events", title: "Kaikki tapahtumat yhdessä paikassa", text: "Näet harjoitukset ja ottelut ja ilmoittaudut yhdellä napautuksella.", Icon: CalendarDaysIcon },
-  { key: "messages", title: "Viestit ja laskut helposti", text: "Valmentajan viestit ja laskut samassa paikassa, ei hukkuvia ketjuja.", Icon: ChatBubbleLeftRightIcon },
-  { key: "card", title: "Jäsenkortti aina mukana", text: "Näytä QR-koodi ovella tai kentällä.", Icon: QrCodeIcon },
+  { key: "welcome", title: "Tervetuloa Club Coach", text: "Seuran arki, yhdessä paikassa.", Art: null },
+  { key: "events", title: "Kaikki tapahtumat yhdessä paikassa", text: "Näet harjoitukset ja ottelut ja ilmoittaudut yhdellä napautuksella.", Art: eventsArt },
+  { key: "messages", title: "Viestit ja laskut helposti", text: "Valmentajan viestit ja laskut samassa paikassa, ei hukkuvia ketjuja.", Art: messagesArt },
+  { key: "card", title: "Jäsenkortti aina mukana", text: "Näytä QR-koodi ovella tai kentällä.", Art: cardArt },
 ] as const;
 
 type Stage = "intro" | "steps" | "auth";
@@ -81,7 +83,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
     <div className="onb onb-steps">
       <button type="button" className="onb-skip" onClick={() => setStage("auth")}>Ohita</button>
       <div className="onb-slide" key={s.key}>
-        {s.Icon ? <span className="onb-art"><s.Icon className="icon" aria-hidden="true" /></span> : <Logo markOnly />}
+        {s.Art ? <span className="onb-art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: s.Art }} /> : <Logo markOnly />}
         <h1>{s.title}</h1>
         <p className="onb-text">{s.text}</p>
       </div>

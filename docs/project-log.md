@@ -175,3 +175,9 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 
 - Placeholder-logo korvattiin lopullisella logolla Figman onboarding-osioissa 1 (Intro: koko logo, 200 px), 2 (Tervetuloa: merkki, 130 px) ja 6 (Kirjaudu sisälle: merkki 40 px + teksti). Kaikki 12 kehystä (iOS ja Android, vaalea ja tumma). Väri sidottu muuttujaan: `action/primary` vaalealla, `text/accent` tummalla, kuten koodissa.
 - Vanhat placeholderit (`Logo mark` 452:7160, `Icon / trophy`) ovat edelleen "Toteutettavat näytöt" -sivulla irrallaan, omistaja päättää poistetaanko.
+
+## 55. Logon mittasuhteet, kelluvat kuvitukset ja ilmavammat välit
+
+- Logon mittasuhde tarkistettu: Figmassa tervetuloa- ja kirjautumiskehysten merkit oli venytetty (kupin suhde 0,95, oikea 0,78) koska kehyksen `resize` skaalasi sisällön. Rakennettu uudelleen ilman venytystä (kääre + `rescale`), suhde mitattu 0,781 kaikissa 8 kehyksessä. Koodissa SVG säilyttää suhteen (1,091) kaikissa mitatuissa ikkunakooissa; `flex: none` lisätty.
+- Uudet onboarding-kuvitukset (tapahtumat = kalenteri, viestit ja laskut = viestikupla + lasku, jäsenkortti = kortti QR:llä) logon muotokielellä: paksut yksiväriset muodot, rako C-kaaren ja neliterätähden ympärillä. Ei ympyrälaattaa, kuvitus kelluu. SVG:t `design/logo/illustrations/`, koodissa `Onboarding.tsx` (`?raw`), Figmassa 12 kehystä.
+- Ilmavammat välit onboardingissa (koodi ja Figma): kuvitus -> otsikko 44 px, otsikko -> teksti 20 px, osioiden väli 32 px (oli 24), kirjautumisessa kenttien väli 16 px, kenttä -> otsikko 8 px, logo -> otsikko 32 px. Vain onboarding; muut näytöt jätetty koska niitä on ilmavoitettu käsin.

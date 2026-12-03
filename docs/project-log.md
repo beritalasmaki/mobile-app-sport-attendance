@@ -122,3 +122,13 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 - Pokaali leikataan maskilla vauhti-C:n ja tähden ympäriltä, joten logo on aidosti yksivärinen.
 - Fonttivertailu (`design/logo/font-candidates.png`): Montserrat 800, Poppins 700, Barlow Condensed, Saira, Kanit, Raleway 800, Sora. Suositus: Montserrat ExtraBold wordmarkiin (lähin referenssiä), Raleway säilyy UI-fonttina.
 - Avoinna: C-nauhan hienosäätö, lockup-SVG valitulla fontilla, placeholder-logon korvaus Onboardingissa ja Figman onboarding-osioissa.
+
+## 45. Logon esittelydiat Figmaan
+
+- Omistajan oma logo (pokaali, vauhti-C, tähti, wordmark) on Figmassa kolmessa osassa: `Group 5` (pokaali maskilla + wordmark) sekä irralliset `458:2067` (C) ja `458:2068` (tähti). Diat kloonaavat nämä, joten alkuperäiseen logoon ei kosketa.
+- Uusi Figma-sivu **Logo** (4. sivu, siirrettävissä Arkistoon): kolme 1920 x 1080 -diaa.
+  1. Vaalea tila: musta yksivärinen + värillinen.
+  2. Tumma tila: valkoinen yksivärinen + värillinen.
+  3. Mitä logossa on: pokaali (yhteinen tavoite), C (nimi ja vauhti), tähti (voittaja). Korostettu osa täysvärillä, muut 14 % peittävyydellä.
+- Värillinen versio: gradientit sidottu Club Coach -muuttujiin (`fill/club` -> `action/primary` -> `brand/deep`, wordmark `text/accent` -> `action/primary`, tähti `metal/silver-1..5`), varjot `shadow/color` ja `shadow/depth`, sisävalo C:ssä ja tähdessä. Slide-kehyksen tila (Light/Dark, teema Sininen) vaihtaa värit automaattisesti.
+- Poikkeama tokeneista: yksivärisissä versioissa käytetään puhdasta mustaa ja valkoista, koska yksiväri-logon pitää toimia missä tahansa pohjassa.

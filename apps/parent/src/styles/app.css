@@ -283,8 +283,8 @@ a { color: inherit; text-decoration: none; }
 .onb-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .onb-bg svg { width: 100%; height: 100%; display: block; }
 .onb-bg stop { stop-color: var(--fill-club); }
-.onb-bg .streak { opacity: 0; transform-box: fill-box; animation: glide 36s ease-in-out infinite; }
-@keyframes glide { 0% { opacity: 0; transform: translate(-70px, -28px); } 18% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; transform: translate(70px, 28px); } }
+.onb-bg .streak { opacity: 0; transform-box: fill-box; animation: glide 14s cubic-bezier(.3, .05, .2, 1) infinite; }
+@keyframes glide { 0% { opacity: 0; transform: translate(-110px, -44px); } 5% { opacity: 1; } 17% { opacity: 1; } 24%, 100% { opacity: 0; transform: translate(170px, 68px); } }
 .onb-auth { justify-content: flex-start; gap: var(--space-lg); animation: enter-right .7s cubic-bezier(.2, .8, .2, 1) both; padding-top: calc(var(--safe-top) + var(--space-3xl)); }
 .onb-auth h1, .onb-auth .onb-text { text-align: left; max-width: none; align-self: stretch; }
 .onb-auth h1 { margin-top: var(--space-lg); }

@@ -196,3 +196,7 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 
 - Aiemmat tasapaksut viivat näyttivät madoilta. Omistajan referenssin (yksi pitkä loiva kaari, ohut alku, paksu keskiosa, terävä pää) mukaan viivat piirrettiin uudelleen suljettuina kapenevina muotoina (kaksi Q-käyrää), joissa alkupää häviää taustaan gradientilla ja kärki on `fill/club`.
 - Koodissa neljä tähdenlentoa (eri pituus, paksuus 3-6), jotka liukuvat hitaasti omaa suuntaansa pitkin (`glide`, 30-42 s, fade sisään ja ulos). Figmassa sama staattisena, gradientti `bg/base` -> `fill/club`, kaikissa 24 onboarding-kehyksessä.
+
+## 58. Tähdenlentojen liike nopeammaksi
+
+- Omistaja halusi nopeamman, luistelevan "swoosh"-liikkeen, joka silti pysyy hallittuna. Jokainen viiva tekee nyt yhden nopean lipaisun (noin 2,5-4 s, nopea alku ja pitkä pehmeä lasku, matka ~280 px) ja lepää loppuajan ennen seuraavaa kierrosta (11-17 s). Viivat on porrastettu niin, ettei yhtä aikaa liiku montaa. Reduced motion pysäyttää kaiken.

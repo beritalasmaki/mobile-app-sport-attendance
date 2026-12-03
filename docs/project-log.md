@@ -162,3 +162,11 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 ## 52. Tähti lukittu
 
 - Omistaja hyväksyi tähden ensimmäisen sisäsakaraversion (leikkaus 42 % ulkotähdestä, kaarevuus 0,2, koko ~46 yksikköä). Painavampi 30 %:n leikkaus palautettiin takaisin tähän versioon kaikissa 7 logossa. Tämä on logon tähden lopullinen muoto.
+
+## 53. Yksivärinen logo ja logon käyttöönotto
+
+- Tähti on värillisessäkin versiossa sama sininen gradientti kuin C (omistajan toive: yksivärinen logo). Kahvan rako seuraa nyt uutta tähteä (rako piirretty tähden muodosta).
+- SVG:t `design/logo/`: `club-coach-mark(.svg|-solid.svg)` ja `club-coach-logo(.svg|-solid.svg)` (mark + wordmark; `currentColor` ja kiinteä #0b3f9e). Kopiot `apps/parent/src/assets/logo/`.
+- Sovelluksessa `Logo` käyttää SVG:tä (`?raw`, currentColor): intro = koko logo, kirjautumisen otsikko = merkki + teksti, tervetuloa = merkki. Väri: `action-bg` vaalealla, `text-accent` tummalla. Tarkistettu Sininen vaalea/tumma.
+- Sovellusikoni ja favicon (`icon.svg`, 192, 512, apple-touch, maskable) piirretty uudelleen: valkoinen merkki `hero/base`-pohjalla.
+- Avoinna: Figman kuusi onboarding-osiota vielä vanhalla placeholder-logolla; Pitch/Keltainen vaativat vielä silmämääräisen tarkistuksen.

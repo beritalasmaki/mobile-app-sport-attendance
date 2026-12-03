@@ -1,12 +1,16 @@
 import { useEffect, useState } from "react";
-import { CalendarDaysIcon, ChatBubbleLeftRightIcon, QrCodeIcon, TrophyIcon } from "@heroicons/react/24/outline";
+import { CalendarDaysIcon, ChatBubbleLeftRightIcon, QrCodeIcon } from "@heroicons/react/24/outline";
 
-/** Placeholder logo: mark + wordmark. Replace with the real Club Coach logo when it exists. */
+import markSvg from "../assets/logo/club-coach-mark.svg?raw";
+import logoSvg from "../assets/logo/club-coach-logo.svg?raw";
+
+/** Club Coach logo. lg = full lockup (mark + outlined wordmark), md = mark + live text (sign-in header), markOnly = mark alone. Colour follows `color` (currentColor). */
 export function Logo({ size = "lg", markOnly = false }: { size?: "lg" | "md"; markOnly?: boolean }) {
+  const full = size === "lg" && !markOnly;
   return (
-    <div className={`logo logo--${size}`}>
-      <span className="logo-mark"><TrophyIcon className="icon" aria-hidden="true" /></span>
-      {!markOnly && <span className="logo-word">Club Coach</span>}
+    <div className={`logo logo--${size}`} role="img" aria-label="Club Coach">
+      <span className="logo-mark" aria-hidden="true" dangerouslySetInnerHTML={{ __html: full ? logoSvg : markSvg }} />
+      {size === "md" && !markOnly && <span className="logo-word" aria-hidden="true">Club Coach</span>}
     </div>
   );
 }

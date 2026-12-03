@@ -46,7 +46,7 @@ export function MemberCardScreen({ child, club, onBack }: Props) {
             <span className="mcard-flip" data-flipped={flipped || undefined}>
               <span className="mcard-face mcard-front">
                 <span className="mcard-slot" aria-hidden="true" />
-                <span className="mcard-brand"><Crest /><span><b>{club.name}</b><i>{club.team}</i></span></span>
+                <span className="mcard-brand"><Crest kind={club.crest} /><span><b>{club.name}</b><i>{club.team}</i></span></span>
                 <span className="mcard-band">Jäsenkortti</span>
                 <span className="qr-wrap"><QrMock /></span>
                 <span className="mcard-meta">
@@ -56,7 +56,7 @@ export function MemberCardScreen({ child, club, onBack }: Props) {
               </span>
               <span className="mcard-face mcard-back">
                 <span className="mcard-slot" aria-hidden="true" />
-                <span className="mcard-brand mcard-brand--on-dark"><Crest /><span><b>{club.name}</b><i>{club.team}</i></span></span>
+                <span className="mcard-brand mcard-brand--on-dark"><Crest kind={club.crest} /><span><b>{club.name}</b><i>{club.team}</i></span></span>
                 <span className="mcard-photo"><svg viewBox="0 0 243 208" aria-hidden="true"><PersonShape /></svg></span>
                 <span className="mcard-name">{name}</span>
                 <span className="mcard-team">Pelaaja</span>

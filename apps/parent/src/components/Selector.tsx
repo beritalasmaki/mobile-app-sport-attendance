@@ -1,5 +1,6 @@
 import { CheckIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { CrestKind } from "@club-coach/shared";
 import { PersonShape } from "./Person";
 
 export interface Option { id: string; label: string; sublabel?: string; leading: ReactNode }
@@ -88,12 +89,25 @@ export function Avatar() {
   );
 }
 
-/** Placeholder crest (a real club crest is not used until rights are confirmed). */
-export function Crest() {
+/** Placeholder crests, one shape per club (real crests are not used until rights are confirmed). */
+export function Crest({ kind = "shield" }: { kind?: CrestKind }) {
+  const fill = { fill: "var(--fill-club)" }, on = { fill: "var(--text-on-fill)" };
   return (
     <svg className="crest" viewBox="0 0 24 28" aria-hidden="true">
-      <path d="M12 1 22 4.5v9.4c0 6-4.3 10.3-10 12.6C6.300 24.200 2 19.900 2 13.900V4.500L12 1Z" style={{ fill: "var(--fill-club)" }} />
-      <path d="M12 6.500 14 11l4.800.5-3.600 3.200 1.100 4.800L12 17l-4.300 2.500 1.100-4.800L5.200 11.500 10 11l2-4.500Z" style={{ fill: "var(--text-on-fill)" }} />
+      {kind === "shield" && (<>
+        <path d="M12 1 22 4.5v9.4c0 6-4.3 10.3-10 12.6C6.300 24.200 2 19.900 2 13.900V4.500L12 1Z" style={fill} />
+        <path d="M12 6.500 14 11l4.800.5-3.600 3.200 1.100 4.800L12 17l-4.300 2.500 1.100-4.800L5.200 11.500 10 11l2-4.500Z" style={on} />
+      </>)}
+      {kind === "round" && (<>
+        <circle cx="12" cy="14" r="12" style={fill} />
+        <circle cx="12" cy="14" r="9.500" fill="none" strokeWidth="1.200" style={{ stroke: "var(--text-on-fill)" }} />
+        <path d="M12 9.200 16.600 12.500 14.800 17.900H9.200L7.400 12.500Z" style={on} />
+      </>)}
+      {kind === "hex" && (<>
+        <path d="M12 1 22 7v14l-10 6L2 21V7l10-6Z" style={fill} />
+        <path d="M12 7 18 14l-6 7-6-7 6-7Z" style={on} />
+        <circle cx="12" cy="14" r="2.200" style={fill} />
+      </>)}
     </svg>
   );
 }

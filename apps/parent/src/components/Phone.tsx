@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { createEvents, createHomeData, type Rsvp } from "@club-coach/shared";
+import { createEvents, createHomeData, type Rsvp, type ThemeId } from "@club-coach/shared";
 import type { Platform, Route } from "../routes";
 import { HeroBackground } from "./HeroBackground";
 import { Sticker } from "./Sticker";
@@ -21,14 +21,18 @@ const detailTabFromHash = (): DetailTab => (window.location.hash === "#/event/me
 const startsWithOnboarding = () => fromHash() === null;
 
 /** One phone: system bars (decorative, wide screens only) around the app. Each phone keeps its own state. */
-export function Phone({ platform, initial }: { platform: Platform; initial: Route }) {
+export function Phone({ platform, initial, onTheme }: { platform: Platform; initial: Route; onTheme: (t: ThemeId) => void }) {
   const now = useMemo(() => new Date(), []);
   const data = useMemo(() => createHomeData(now), [now]);
   const [events, setEvents] = useState(() => createEvents(now));
   const [childId, setChildId] = useState(data.child.id);
+  const member = data.children.find((c) => c.id === childId) ?? data.children[0];
+  const child = member;
   const [clubId, setClubId] = useState(data.club.id);
-  const child = data.children.find((c) => c.id === childId) ?? data.child;
-  const club = data.clubs.find((c) => c.id === clubId) ?? data.club;
+  const club = member.clubs.find((c) => c.id === clubId) ?? member.clubs[0];
+  // Picking a club changes the colour theme; picking another child switches to their first club.
+  const pickClub = (id: string) => { const c = member.clubs.find((x) => x.id === id); if (c) { setClubId(c.id); onTheme(c.theme); } };
+  const pickChild = (id: string) => { const m = data.children.find((x) => x.id === id); if (m) { setChildId(m.id); setClubId(m.clubs[0].id); onTheme(m.clubs[0].theme); } };
   const [eventId, setEventId] = useState(data.nextEvent.id);
   const [fullScreen, setFullScreen] = useState(false);
   const openEvent = (id: string) => { setEventId(id); setRoute("event"); };
@@ -77,10 +81,10 @@ export function Phone({ platform, initial }: { platform: Platform; initial: Rout
               <SheetTexture />
               <Sticker scale={stickerScale} />
               <div className="sheet-body">
-                <Selector ariaLabel={`Valittu henkilö: ${child.firstName} ${child.lastName}. Vaihda henkilöä`} menuLabel="Valitse henkilö" value={child.id} onChange={setChildId}
+                <Selector ariaLabel={`Valittu henkilö: ${child.firstName} ${child.lastName}. Vaihda henkilöä`} menuLabel="Valitse henkilö" value={child.id} onChange={pickChild}
                   options={data.children.map((c) => ({ id: c.id, label: `${c.firstName} ${c.lastName}`, leading: <Avatar /> }))} />
-                <Selector ariaLabel={`Valittu seura: ${club.name}, ${club.team}. Vaihda seuraa`} menuLabel="Valitse seura" value={club.id} onChange={setClubId}
-                  options={data.clubs.map((c) => ({ id: c.id, label: c.name, sublabel: c.team, leading: <Crest /> }))} />
+                <Selector ariaLabel={`Valittu seura: ${club.name}, ${club.team}. Vaihda seuraa`} menuLabel="Valitse seura" value={club.id} onChange={pickClub}
+                  options={member.clubs.map((c) => ({ id: c.id, label: c.name, sublabel: c.team, leading: <Crest kind={c.crest} /> }))} />
                 <NextEventCard event={data.nextEvent} now={now} onOpen={() => openEvent(data.nextEvent.id)} />
                 <QuickTiles onOpen={() => setRoute("events")} onCards={() => setRoute("cards")} />
               </div>
@@ -93,7 +97,7 @@ export function Phone({ platform, initial }: { platform: Platform; initial: Rout
             <EventDetailScreen event={events.find((e) => e.id === eventId) ?? events[0]} childName={child.firstName} initialTab={detailTabFromHash()} onBack={() => setRoute("events")} onRsvp={onRsvp} onFullScreen={setFullScreen} />
           </div>
         ) : (
-          <div className="route" key="events"><EventsScreen child={child} children={data.children} onChild={setChildId} events={events} onRsvp={onRsvp} onOpen={openEvent} /></div>
+          <div className="route" key="events"><EventsScreen child={child} children={data.children} onChild={pickChild} events={events} onRsvp={onRsvp} onOpen={openEvent} /></div>
         )}
       </main>
       {toast && (

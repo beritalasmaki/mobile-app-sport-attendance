@@ -31,11 +31,11 @@ export function App() {
       <div className="devices" style={{ ["--fit" as string]: scale }}>
         <figure className="device">
           <figcaption className="device-label"><b>iPhone</b><span>iOS</span></figcaption>
-          <Phone key={`ios-${run}`} platform="ios" initial="home" />
+          <Phone key={`ios-${run}`} platform="ios" initial="home" onTheme={setTheme} />
         </figure>
         <figure className="device">
           <figcaption className="device-label"><b>Android-puhelin</b><span>Android</span></figcaption>
-          <Phone key={`android-${run}`} platform="android" initial="home" />
+          <Phone key={`android-${run}`} platform="android" initial="home" onTheme={setTheme} />
         </figure>
       </div>
       <ThemeSwitcher theme={theme} mode={mode} themes={themes} setTheme={setTheme} setMode={setMode} onReplay={() => { if (window.location.hash) history.replaceState(null, "", window.location.pathname); setRun((n) => n + 1); }} />

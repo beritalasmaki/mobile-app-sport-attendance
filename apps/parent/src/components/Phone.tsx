@@ -48,9 +48,13 @@ export function Phone({ platform, initial, onTheme }: { platform: Platform; init
   useEffect(() => {
     const el = heroRef.current;
     if (!el) return;
-    const ro = new ResizeObserver(() => setStickerScale(Math.max(0.5, Math.min(1, (el.clientHeight - el.offsetTop) / 236))));
+    // The head must stay clear of the status bar / camera island: top of the head sits at least 24 px below the safe area.
+    const probe = document.createElement("div");
+    probe.style.cssText = "position:absolute;visibility:hidden;height:var(--safe-top)";
+    el.appendChild(probe);
+    const ro = new ResizeObserver(() => setStickerScale(Math.max(0.5, Math.min(1, (el.clientHeight + 36 - probe.offsetHeight - 24) / 208))));
     ro.observe(el);
-    return () => ro.disconnect();
+    return () => { ro.disconnect(); probe.remove(); };
   }, [route]);
   const [toast, setToast] = useState<{ id: string; text: string; undo: () => void } | null>(null);
   useEffect(() => {

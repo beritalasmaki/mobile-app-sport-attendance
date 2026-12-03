@@ -154,3 +154,7 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 ## 50. Tähti pienemmäksi
 
 - Tähti oli logossa liian vallitseva: koko pienennettiin 70 %:iin ja reunaviiva ohennettiin 1,6 logon yksikköön (kaikki 7 logoa). Keskiosan sisärako jäi vielä omituiseksi, joten sen muotoa tarjotaan muutettavaksi.
+
+## 51. Tähti: selvä sisäsakara
+
+- Omistajan valinta 2: tähti piirrettiin uudelleen umpinaiseksi, paksurunkoiseksi nelisakaraiseksi kipinätähdeksi, jonka keskellä on pieni tähtimäinen sisäleikkaus (leikkaus 30 % ulkotähden koosta, even-odd). Ei reunaviivaa. Koko ~46 logon yksikköä, entinen keskipiste, värivariantit ennallaan.

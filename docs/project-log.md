@@ -170,3 +170,8 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 - Sovelluksessa `Logo` käyttää SVG:tä (`?raw`, currentColor): intro = koko logo, kirjautumisen otsikko = merkki + teksti, tervetuloa = merkki. Väri: `action-bg` vaalealla, `text-accent` tummalla. Tarkistettu Sininen vaalea/tumma.
 - Sovellusikoni ja favicon (`icon.svg`, 192, 512, apple-touch, maskable) piirretty uudelleen: valkoinen merkki `hero/base`-pohjalla.
 - Avoinna: Figman kuusi onboarding-osiota vielä vanhalla placeholder-logolla; Pitch/Keltainen vaativat vielä silmämääräisen tarkistuksen.
+
+## 54. Figman onboarding-kuvat uudella logolla
+
+- Placeholder-logo korvattiin lopullisella logolla Figman onboarding-osioissa 1 (Intro: koko logo, 200 px), 2 (Tervetuloa: merkki, 130 px) ja 6 (Kirjaudu sisälle: merkki 40 px + teksti). Kaikki 12 kehystä (iOS ja Android, vaalea ja tumma). Väri sidottu muuttujaan: `action/primary` vaalealla, `text/accent` tummalla, kuten koodissa.
+- Vanhat placeholderit (`Logo mark` 452:7160, `Icon / trophy`) ovat edelleen "Toteutettavat näytöt" -sivulla irrallaan, omistaja päättää poistetaanko.

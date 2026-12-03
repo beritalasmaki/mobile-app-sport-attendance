@@ -254,3 +254,12 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 - Tapahtumat-sivulta poistettu kuvausteksti (omistajan Figma-muutos).
 - Jäsenkortti: vain etupuoli näkyvissä, leveys 82 % ja suhde 3:4; takapuoli avautuu napautuksella. Kurkistava takakortti ja sen CSS poistettu.
 - Avoin: Figman jäsenkorttikehykset (4) päivitettävä samaan kokoon; tapahtuman tiedot -näkymän uudistus (välilehdet ylös, Osallistun tiedot-välilehdelle, Viestit koko ruudun) hyväksytty, toteutus Figmaan ja koodiin seuraavaksi; design.md rivi ~46 päivitettävä sen yhteydessä.
+
+### 66 (jatkoa). Valikot, tapahtuman tiedot, joukkueet ja teemat
+
+- Pudotusvalikot avautuviksi: koodissa Selector/PersonPick avaa Menu-listan (tarkistettu valittu rivi, sulkeutuu ulkopuolelta/Esc). Figmassa uudet komponentit `Menu`, `Menu item` ja Selectorin `State=Open`; Koti-osioon kaksi uutta kehystä (Seura auki vaalea, Henkilö auki tumma).
+- Tapahtuman tiedot uusiksi hyväksytyn ehdotuksen mukaan: tiivis otsikko + välilehdet kiinni, Osallistun Tiedot-välilehdelle, Viestit koko ruudun ja alapalkki piiloon. Koodissa uusi `EventDetailScreen`; Figmassa 8 kehystä (Tiedot ja Viestit, iOS/Android, vaalea/tumma) rakennettu uudelleen muuttujilla. Perustelu: viestiketju tarvitsee korkeutta, eikä ilmoittautuminen saa jäädä välilehden taakse.
+- Jäsenkortti: vain etupuoli näkyvissä (leveys 82 %, 3:4), takapuoli napautuksella. Figmassa etupuolikehykset isompina ja uudet takapuolikehykset (iOS vaalea/tumma).
+- Joukkueet: Jaakolla Sinitähti FC ja Kotka United, Ainolla Sinitähti FC (2015) ja Auringonnousu FC. Joukkueen valinta vaihtaa teeman (sininen/vihreä/keltainen), jotta huoltaja näkee heti, kenen joukkueen tietoja katsoo. Vaakuna pitää aina oman seuransa värit (se rajaa teemamuuttujat omalle elementilleen), ja jokaisella seuralla on oma muoto.
+- Fontit ja tokenit: Overpass koodiin Freemanin tilalle; Figman tumma overlay ja home-indicator päivitetty koodin arvoihin.
+- Avoin: Osallistujat-välilehden Figma-kehykset, Figman Menu-komponenttien vaakunat (nyt vielä vanha kuva-vaakuna, koodissa kolme omaa muotoa), alapalkin korostus Jäsenkortit-kehyksessä (Figmassa Omat tiedot, koodissa Koti).

@@ -146,3 +146,7 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 ## 48. Omistajan tähti käyttöön
 
 - Oma piirtämäni tähti korvattiin omistajan piirtämällä nelisakaraisella tähdellä (Logo-sivun vektori) kaikissa 7 logossa. Koko ~62 logon yksikköä, keskipiste entisessä paikassa. Värivariantit ennallaan (musta / valkoinen / aksentti + kiilto + varjo).
+
+## 49. Tähti paksummaksi
+
+- Omistajan tähden ohuet viivat eivät sopineet pokaalin ja C:n painavaan muotokieleen. Tähdelle lisättiin samanvärinen keskitetty reunaviiva (2,8 logon yksikköä, miter-raja 3), jolloin viivat paksuuntuivat ja sisäleikkaus jäi pieneksi raoksi. Sama kaikissa 7 logossa.

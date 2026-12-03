@@ -142,3 +142,7 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 ## 47. Nelisakarainen tähti
 
 - Omistajan referenssin mukaan tähti vaihdettiin nelisakaraiseksi, koveraksi kipinätähdeksi, jossa on sisempi tähtileikkaus (kaksoisviivan vaikutelma). Vektori (even-odd) korvasi vanhan viisisakaraisen kaikissa 7 logossa; asettelu pysyi omistajan siirtämänä. Värillisessä versiossa aksenttiväri, kiilto ja varjo säilyivät.
+
+## 48. Omistajan tähti käyttöön
+
+- Oma piirtämäni tähti korvattiin omistajan piirtämällä nelisakaraisella tähdellä (Logo-sivun vektori) kaikissa 7 logossa. Koko ~62 logon yksikköä, keskipiste entisessä paikassa. Värivariantit ennallaan (musta / valkoinen / aksentti + kiilto + varjo).

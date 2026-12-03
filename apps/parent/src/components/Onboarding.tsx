@@ -175,11 +175,24 @@ const GoogleG = () => (
   </svg>
 );
 
+/** Gives an illustration depth: tinted gradient fill plus a glass sheen laid over the same shapes (tokens only, themed by CSS). */
+function glassArt(svg: string, id: string): string {
+  const a = svg.indexOf('<g fill="currentColor">');
+  const b = svg.lastIndexOf("</g>") + 4;
+  if (a < 0) return svg;
+  const shapes = svg.slice(a, b);
+  const body = shapes.replace('fill="currentColor"', `fill="url(#${id}-g)"`);
+  const sheen = shapes.replace('fill="currentColor"', `fill="url(#${id}-s)" class="art-sheen"`);
+  const defs = `<defs><linearGradient id="${id}-g" x1="0" y1="0" x2="0.6" y2="1"><stop offset="0" style="stop-color:var(--art-hi)"/><stop offset="1" style="stop-color:var(--art-lo)"/></linearGradient><linearGradient id="${id}-s" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" style="stop-color:var(--glass-stroke-hi);stop-opacity:.55"/><stop offset=".5" style="stop-color:var(--glass-stroke-hi);stop-opacity:0"/></linearGradient></defs>`;
+  const open = svg.indexOf(">") + 1;
+  return svg.slice(0, open) + defs + svg.slice(open, a) + body + sheen + svg.slice(b);
+}
+
 const STEPS = [
   { key: "welcome", title: "Tervetuloa Club Coach", text: "Seuran arki, yhdessä paikassa.", Art: null },
-  { key: "events", title: "Kaikki tapahtumat yhdessä paikassa", text: "Näet harjoitukset ja ottelut ja ilmoittaudut yhdellä napautuksella.", Art: eventsArt },
-  { key: "messages", title: "Viestit ja laskut helposti", text: "Valmentajan viestit ja laskut samassa paikassa, ei hukkuvia ketjuja.", Art: messagesArt },
-  { key: "card", title: "Jäsenkortti aina mukana", text: "Näytä QR-koodi ovella tai kentällä.", Art: cardArt },
+  { key: "events", title: "Kaikki tapahtumat yhdessä paikassa", text: "Näet harjoitukset ja ottelut ja ilmoittaudut yhdellä napautuksella.", Art: glassArt(eventsArt, "art-events") },
+  { key: "messages", title: "Viestit ja laskut helposti", text: "Valmentajan viestit ja laskut samassa paikassa, ei hukkuvia ketjuja.", Art: glassArt(messagesArt, "art-messages") },
+  { key: "card", title: "Jäsenkortti aina mukana", text: "Näytä QR-koodi ovella tai kentällä.", Art: glassArt(cardArt, "art-card") },
 ] as const;
 
 type Stage = "intro" | "steps" | "auth";

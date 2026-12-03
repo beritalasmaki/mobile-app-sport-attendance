@@ -221,3 +221,12 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 ## 62. Kirjautumisnäkymän sivutila
 
 - Palaute: kirjautumis-/rekisteröitymisnäkymän sisältö oli liian lähellä reunoja. Sivupadding 16 px -> 24 px (`--space-2xl`), vain `.onb-auth`; muut onboarding-vaiheet ennallaan. Figma-kehykset (auth) pitää vielä päivittää vastaavasti.
+
+## 63. Alapalkki, korttien syvyys, jäsenkortti ja kelluvat kuvat
+
+- Palaute: lasinen alapalkki ei näyttänyt oikealta ja aktiivinen (hover) tila oli raskas ja epäselvä; kortit tylsiä; jäsenkortin pitäisi näyttää oikealta kortilta (referenssi: PVC-pelaajakortti); onboarding-kuviin syvyyttä, lasia ja kellumista.
+- Alapalkki: aktiivinen kohta oli täyteläinen `fill/club` + 5 px palkki. Nyt 20 % sävy, 1 px reunus ja 4 px alaviiva; palkin täyttö 76 %. Figmassa sävy on oma `Pill`-taso, koska sisäkkäisen instanssin täyttöopasiteetti ei renderöitynyt (101 palkkia päivitetty, tekstit palautettu). Oppi: `resetOverrides` nollaa myös tekstit, älä käytä sitä instansseihin.
+- Kortit: sävytetty kiilto ylhäältä, valoreunus, pehmeä varjo; pikavalintojen ikoni pehmeässä ympyrässä.
+- Jäsenkortti: uusi näkymä, kääntyvä 3D-kortti (QR-puoli ensin, kuvapuoli takana), kelluva animaatio. Tulkinta: omistajan "edessä oleva kuva" = QR-puoli, "takana" = kuva + vaakuna. QR on mock.
+- Kuvitukset: gradientti, lasikiilto, varjo ja kellunta. Kompromissi: design.md:n "pinnat ovat tasaisia" -sääntö höllentyi; kellunta pois päältä reduced-motionilla.
+- Avoin: Figma-ruutujen kortit, tiilet, uusi jäsenkorttinäkymä ja onboarding-kuvat vielä päivittämättä; Pitch/Keltainen tarkistamatta.

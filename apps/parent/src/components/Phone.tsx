@@ -9,10 +9,11 @@ import { NextEventCard } from "./NextEventCard";
 import { QuickTiles } from "./QuickTiles";
 import { BottomBar } from "./BottomBar";
 import { EventsScreen } from "./EventsScreen";
+import { MemberCardScreen } from "./MemberCardScreen";
 import { SystemBar } from "./SystemBar";
 import { Onboarding } from "./Onboarding";
 
-const fromHash = (): Route | null => (window.location.hash === "#/events" ? "events" : window.location.hash === "#/home" ? "home" : null);
+const fromHash = (): Route | null => (window.location.hash === "#/events" ? "events" : window.location.hash === "#/home" ? "home" : window.location.hash === "#/cards" ? "cards" : null);
 /** A deep link (#/home, #/events) skips the onboarding; otherwise every phone starts with it. */
 const startsWithOnboarding = () => fromHash() === null;
 
@@ -69,10 +70,12 @@ export function Phone({ platform, initial }: { platform: Platform; initial: Rout
                 <Selector ariaLabel={`Valittu henkilö: ${data.child.firstName} ${data.child.lastName}. Vaihda henkilöä`} leading={<Avatar />} label={`${data.child.firstName} ${data.child.lastName}`} />
                 <Selector ariaLabel={`Valittu seura: ${data.club.name}, ${data.club.team}. Vaihda seuraa`} leading={<Crest />} label={data.club.name} sublabel={data.club.team} />
                 <NextEventCard event={data.nextEvent} now={now} onOpen={() => setRoute("events")} />
-                <QuickTiles onOpen={() => setRoute("events")} />
+                <QuickTiles onOpen={() => setRoute("events")} onCards={() => setRoute("cards")} />
               </div>
             </div>
           </div>
+        ) : route === "cards" ? (
+          <div className="route" key="cards"><MemberCardScreen child={data.child} club={data.club} onBack={() => setRoute("home")} /></div>
         ) : (
           <div className="route" key="events"><EventsScreen child={data.child} events={events} onRsvp={onRsvp} /></div>
         )}
@@ -83,7 +86,7 @@ export function Phone({ platform, initial }: { platform: Platform; initial: Rout
           <button type="button" onClick={toast.undo}>Kumoa</button>
         </div>
       )}
-      {!onboarding && <BottomBar unread={data.unreadMessages} route={route} onNavigate={setRoute} />}
+      {!onboarding && <BottomBar unread={data.unreadMessages} route={route === "cards" ? "home" : route} onNavigate={setRoute} />}
       <div className="home-zone" aria-hidden="true"><span /></div>
     </div>
   );

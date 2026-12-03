@@ -7,13 +7,13 @@ const TILES = [
   { label: "Edut", Icon: GiftIcon },
 ];
 
-export function QuickTiles({ onOpen }: { onOpen: () => void }) {
+export function QuickTiles({ onOpen, onCards }: { onOpen: () => void; onCards: () => void }) {
   return (
     <nav className="row row--tiles" aria-label="Pikavalinnat">
       <div className="tiles">
         {TILES.map(({ label, Icon }) => (
-          <a key={label} href="#" className="card tile" onClick={(e) => { e.preventDefault(); if (label === "Ilmoittautumiset") onOpen(); }}>
-            <Icon className="icon" aria-hidden="true" />
+          <a key={label} href="#" className="card tile" onClick={(e) => { e.preventDefault(); if (label === "Ilmoittautumiset") onOpen(); if (label === "Jäsenkortit") onCards(); }}>
+            <span className="tile-icon"><Icon className="icon" aria-hidden="true" /></span>
             <span className="tile-label">{label}</span>
           </a>
         ))}

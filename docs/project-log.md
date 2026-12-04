@@ -327,3 +327,11 @@ Palaute: vaalea inner glow teki kuvasta epälaadukkaan oloisen. Päätös: poist
 ## 2026-12-04 · Vercel: "No Output Directory named dist"
 
 Vercelissä oli kaksi projektia samalle repolle: `mobile-app-sport-attendance` (Root Directory = repon juuri, onnistui) ja `parent` (Root Directory = `apps/parent`, epäonnistui). Juuren `vercel.json`:n `outputDirectory: apps/parent/dist` ratkesi `parent`-projektissa polkuun `apps/parent/apps/parent/dist`. Korjaus: `apps/parent/vercel.json` (output `dist`, samat headerit). Vaihtoehto olisi poistaa kaksoisprojekti; omistaja päättää.
+
+## 2026-12-04 · Tapahtuman tiedot: Tiedot-välilehti Figman mukaiseksi
+
+Palaute (puhelimella Vercelissä): Figmassa sivu on paremmin aseteltu: viivat ajan ja osoitteen välillä, enemmän paddingia. Koodi korjattu Figman kehyksen (`Tapahtuman tiedot · iOS · Sininen · Dark`) mittojen mukaan: aika- ja osoiterivi 16 px ylä-/alapaddingilla ja 1 px `border/default` -alaviivalla, rivien ja kuvauksen väli 16 px (uusi `.ed-info`), uusi otsikko "Tapahtuman kuvaus" (14 px, 600, `text/secondary`), kuvausteksti 14/20 medium, liitekortin padding 12 px. Ikonit Figman mukaan: Kopioi = document-duplicate, liite = document + nuoli oikealle (aiemmin paperiliitin + lataus). Muut välilehdet (Osallistujat, Viestit) eivät kuuluneet tähän.
+
+## 2026-12-04 · Tapahtuman tiedot: ylävälilehdet pienemmiksi
+
+Omistaja: tabit liian isot, pienennetään puoleen. Tarkka 50 % (26 px) alittaisi design.md:n 44 px kosketuskohteen ja 14 px minimitekstin, joten omistaja valitsi vaihtoehdon "Matala 36 px": korkeus 52 → 36 px, ikoni 24 → 20 px, teksti 16 → 14 px, 4 px yläpalkki säilyy; kosketusalue pidetään 44 px:ssä näkymättömällä laajennuksella (`.ed-tab::before`). Sama Figmassa kaikissa 12 kehyksessä (Tapahtuman tiedot, Osallistujat, Tapahtuman viestit × iOS/Android × Light/Dark): tab 36 px, tabit jakavat leveyden tasan ja sisältö keskitetty kuten koodissa. design.md päivitetty. Tapahtumat- ja Ilmoittautumiset-sivujen alleviivatabit eivät muuttuneet.

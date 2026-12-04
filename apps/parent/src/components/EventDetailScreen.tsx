@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownTrayIcon, ArrowLeftIcon, ArrowTopRightOnSquareIcon, CheckCircleIcon, ClipboardDocumentIcon, ClockIcon, MapPinIcon, PaperAirplaneIcon, PaperClipIcon, XCircleIcon, MinusCircleIcon, QuestionMarkCircleIcon, DocumentTextIcon, UserGroupIcon, ChatBubbleLeftRightIcon } from "@heroicons/react/24/solid";
+import { ArrowRightIcon, ArrowLeftIcon, ArrowTopRightOnSquareIcon, CheckCircleIcon, DocumentDuplicateIcon, DocumentIcon, ClockIcon, MapPinIcon, PaperAirplaneIcon, XCircleIcon, MinusCircleIcon, QuestionMarkCircleIcon, DocumentTextIcon, UserGroupIcon, ChatBubbleLeftRightIcon } from "@heroicons/react/24/solid";
 import { CheckCircleIcon as CheckSolid, XCircleIcon as XSolid, QuestionMarkCircleIcon as QuestionSolid } from "@heroicons/react/24/solid";
 import { dateTile, formatEventTime, type EventItem, type Rsvp } from "@club-coach/shared";
 import { Avatar } from "./Selector";
@@ -82,20 +82,23 @@ export function EventDetailScreen({ event, childName, onBack, onRsvp, initialTab
       {tab === "info" && (
         <div className="ed-panel" key="info">
           <RsvpToggle event={event} onRsvp={onRsvp} />
-          <p className="ed-line"><ClockIcon className="icon" aria-hidden="true" /><b>{formatEventTime(event.start, event.end)}</b></p>
-          <div className="ed-line">
-            <MapPinIcon className="icon" aria-hidden="true" />
-            <b className="ed-address">{event.place}</b>
-            <button type="button" className="chip" onClick={() => { setCopied(true); window.setTimeout(() => setCopied(false), 1800); }}>
-              <ClipboardDocumentIcon className="icon icon--sm" aria-hidden="true" />{copied ? "Kopioitu" : "Kopioi"}
-            </button>
+          <div className="ed-info">
+            <p className="ed-line"><ClockIcon className="icon" aria-hidden="true" /><b>{formatEventTime(event.start, event.end)}</b></p>
+            <div className="ed-line">
+              <MapPinIcon className="icon" aria-hidden="true" />
+              <b className="ed-address">{event.place}</b>
+              <button type="button" className="chip" onClick={() => { setCopied(true); window.setTimeout(() => setCopied(false), 1800); }}>
+                <DocumentDuplicateIcon className="icon icon--sm" aria-hidden="true" />{copied ? "Kopioitu" : "Kopioi"}
+              </button>
+            </div>
+            <h2 className="ed-label">Tapahtuman kuvaus</h2>
+            <p className="ed-text">Tervetuloa harjoituksiin! Käymme läpi viime viikon pelitilanteet videolta ja harjoittelemme sen jälkeen syöttöpelaamista pienpeleissä. Ohjelma ja lisätiedot: <a href="#" onClick={(e) => e.preventDefault()}>seuran harjoitussivu</a>. Mukaan juomapullo ja säänmukaiset varusteet.</p>
+            <a href="#" className="card ed-attach" onClick={(e) => e.preventDefault()}>
+              <DocumentIcon className="icon" aria-hidden="true" />
+              <span className="selector-text"><span className="selector-title selector-title--sm">Harjoitusohjelma.pdf</span><span className="selector-sub">PDF · 240 kt</span></span>
+              <ArrowRightIcon className="icon" aria-hidden="true" />
+            </a>
           </div>
-          <p className="ed-text">Tervetuloa harjoituksiin! Käymme läpi viime viikon pelitilanteet videolta ja harjoittelemme sen jälkeen syöttöpelaamista pienpeleissä. Ohjelma ja lisätiedot: <a href="#" onClick={(e) => e.preventDefault()}>seuran harjoitussivu</a>. Mukaan juomapullo ja säänmukaiset varusteet.</p>
-          <a href="#" className="card ed-attach" onClick={(e) => e.preventDefault()}>
-            <PaperClipIcon className="icon" aria-hidden="true" />
-            <span className="selector-text"><span className="selector-title selector-title--sm">Harjoitusohjelma.pdf</span><span className="selector-sub">PDF · 240 kt</span></span>
-            <ArrowDownTrayIcon className="icon" aria-hidden="true" />
-          </a>
           <a href="#" className="card ed-map" aria-label="Avaa sijainti Google Mapsissa" onClick={(e) => e.preventDefault()}>
             <span className="ed-map-art" aria-hidden="true"><MapPinIcon className="icon" /></span>
             <span className="ed-map-link">Avaa Google Mapsissa <ArrowTopRightOnSquareIcon className="icon icon--sm" aria-hidden="true" /></span>

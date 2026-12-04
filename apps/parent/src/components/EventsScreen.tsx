@@ -1,6 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import { useSlider } from "../useSlider";
-import { MagnifyingGlassIcon } from "@heroicons/react/24/outline";
+import { MagnifyingGlassIcon } from "@heroicons/react/24/solid";
 import type { Club, EventItem, EventType, Member, Rsvp } from "@club-coach/shared";
 import { ContextPick } from "./Selector";
 import { EventCard } from "./EventCard";

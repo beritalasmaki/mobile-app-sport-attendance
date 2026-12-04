@@ -1,4 +1,4 @@
-import { CalendarDaysIcon, ClockIcon, MapPinIcon, ArrowRightIcon } from "@heroicons/react/24/outline";
+import { CalendarIcon, ClockIcon, MapPinIcon, ArrowRightIcon } from "@heroicons/react/24/solid";
 import { formatEventTime, relativeDay, type ClubEvent } from "@club-coach/shared";
 
 export function NextEventCard({ event, now, onOpen }: { event: ClubEvent; now: Date; onOpen: () => void }) {
@@ -6,7 +6,7 @@ export function NextEventCard({ event, now, onOpen }: { event: ClubEvent; now: D
     <div className="row row--event">
       <article className="card event-card" aria-labelledby="next-event-title">
         <header className="event-head">
-          <CalendarDaysIcon className="icon icon--accent" aria-hidden="true" />
+          <CalendarIcon className="icon icon--accent" aria-hidden="true" />
           <span className="event-kicker">Seuraava tapahtuma</span>
           <span className="event-day">{relativeDay(event.start, now)}</span>
         </header>

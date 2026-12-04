@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowDownTrayIcon, ArrowLeftIcon, ArrowTopRightOnSquareIcon, CheckCircleIcon, ClipboardDocumentIcon, ClockIcon, MapPinIcon, PaperAirplaneIcon, PaperClipIcon, XCircleIcon, MinusCircleIcon, QuestionMarkCircleIcon, DocumentTextIcon, UserGroupIcon, ChatBubbleLeftRightIcon } from "@heroicons/react/24/outline";
+import { ArrowDownTrayIcon, ArrowLeftIcon, ArrowTopRightOnSquareIcon, CheckCircleIcon, ClipboardDocumentIcon, ClockIcon, MapPinIcon, PaperAirplaneIcon, PaperClipIcon, XCircleIcon, MinusCircleIcon, QuestionMarkCircleIcon, DocumentTextIcon, UserGroupIcon, ChatBubbleLeftRightIcon } from "@heroicons/react/24/solid";
 import { CheckCircleIcon as CheckSolid, XCircleIcon as XSolid, QuestionMarkCircleIcon as QuestionSolid } from "@heroicons/react/24/solid";
 import { dateTile, formatEventTime, type EventItem, type Rsvp } from "@club-coach/shared";
 import { Avatar } from "./Selector";

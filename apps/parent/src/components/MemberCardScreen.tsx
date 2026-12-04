@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowLeftIcon, ArrowPathIcon } from "@heroicons/react/24/outline";
+import { ArrowLeftIcon, ArrowPathIcon } from "@heroicons/react/24/solid";
 import type { Child, Club } from "@club-coach/shared";
 import { Crest } from "./Selector";
 import { personVariant, playerPhoto } from "./Person";

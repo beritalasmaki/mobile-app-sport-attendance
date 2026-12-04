@@ -1,8 +1,8 @@
-import { CalendarDaysIcon, GiftIcon, IdentificationIcon, StarIcon } from "@heroicons/react/24/outline";
+import { CalendarIcon, GiftIcon, IdentificationIcon, StarIcon } from "@heroicons/react/24/solid";
 
 const TILES = [
   { label: "Jäsenkortit", Icon: IdentificationIcon },
-  { label: "Ilmoittautumiset", Icon: CalendarDaysIcon },
+  { label: "Ilmoittautumiset", Icon: CalendarIcon },
   { label: "Saavutukset", Icon: StarIcon },
   { label: "Edut", Icon: GiftIcon },
 ];

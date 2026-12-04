@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowRightEndOnRectangleIcon, ArrowRightIcon, SparklesIcon, UserPlusIcon } from "@heroicons/react/24/outline";
+import { ArrowRightEndOnRectangleIcon, ArrowRightIcon, SparklesIcon, UserPlusIcon } from "@heroicons/react/24/solid";
 
 import eventsArt from "../assets/illustrations/events.svg?raw";
 import messagesArt from "../assets/illustrations/messages.svg?raw";

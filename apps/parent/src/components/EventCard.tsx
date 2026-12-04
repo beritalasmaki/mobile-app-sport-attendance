@@ -1,4 +1,4 @@
-import { ClockIcon, MapPinIcon, UsersIcon } from "@heroicons/react/24/outline";
+import { ClockIcon, MapPinIcon, UsersIcon } from "@heroicons/react/24/solid";
 import { RsvpToggle } from "./RsvpToggle";
 import { dateTile, formatEventTime, type EventItem, type Rsvp } from "@club-coach/shared";
 

@@ -312,3 +312,9 @@ Omistaja halusi testata, miten tarrakuvatyyli toimii eri hiusväreillä ja ihos�
 - Figma: samat neljä lasta lisätty Koti-näkymän lapsivalikkoon (`Valikko · auki`, nyt irrotettu instanssi, kuvalliset avatarit, taustana `bg/sunken`) ja Tapahtumat-näkymien valikoihin (light ja dark, ryhmä per lapsi seuroineen; valikon korkeus rajattu 632 px, loppu scrollaa alanavigaation alle). Aino ja Jaakko saivat samalla kuvalliset avatarit kirjaimen tilalle.
 
 - Uudet, selkeämmät kuvat (yksittäiset lapset, hartiat ehjinä) korvasivat ryhmäkuvasta leikatut Samin, Lean, Samuelin ja Liljan kuvat. Ei enää peittyneitä olkapäitä; kuvat ovat isompia ja terävämpiä. Leikkaus rembg:llä, tarrakäsittely ennallaan. Figman valikkoavatarit päivitetty.
+
+## 2026-12-04 · Tarran skaalausbugi, tumman navigaation tint, Figma yhteneväiseksi
+
+- **Bugi:** iOS-protossa pelaajatarra oli onboardingin jälkeen aluksi liian iso ja pieneni vasta Tapahtumat-sivulla käynnin jälkeen. Syy: tarran skaalaava `useEffect` (ResizeObserver) riippui vain reitistä (`[route]`). Kun sovellus alkaa onboardingista, hero-elementtiä ei vielä ole, joten efekti ei löytänyt sitä eikä ajettu uudelleen kun onboarding päättyi (reitti pysyi `home`). Korjaus: `onboarding` lisätty efektin riippuvuuksiin. Todennettu: skaala oli aiemmin 1, nyt 0.97 heti onboardingin jälkeen.
+- **Tumman tilan navigaation aktiivinen kohta:** Tint-kerros on `bg/overlay` 50 % opacity (omistajan Figma-esimerkin mukaan). Figmassa asetettu kaikkiin 29 tummaan kehykseen (instanssi-override), koodissa `[data-mode="dark"] .bar::before`. Pill-kerros (`glass/fill-strong`) säilyy. Light-tila ennallaan.
+- **Figma yhteneväiseksi protoon:** Koti-kehysten henkilövalitsimen avatar 32 → 40 px (kuten koodissa) ja kuva rajattu samoin (pään yläreunasta neliöksi); vanha seuran nimi "Helsingin jalkapalloklubi" → "Sinitähti FC".

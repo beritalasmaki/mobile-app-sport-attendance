@@ -310,3 +310,5 @@ Omistaja halusi testata, miten tarrakuvatyyli toimii eri hiusväreillä ja ihos�
 - Rajoitukset: lähdekuva on pieni (~240 px leveä lapsi), joten kuvat on skaalattu ylös ja ovat pehmeämpiä kuin Jaakko ja Aino. Poikien oikea olkapää on tytön peitossa ja leikkautuu suoraksi; näkyy vain hieman tarran alareunassa. Parempi tulos vaatii yksittäiset, korkearesoluutioiset kuvat.
 - Datassa lapsilla on omat seurat ja joukkueet (eri teemat), jotta samalla näkee kuvat sinisellä, vihreällä ja keltaisella taustalla.
 - Figma: samat neljä lasta lisätty Koti-näkymän lapsivalikkoon (`Valikko · auki`, nyt irrotettu instanssi, kuvalliset avatarit, taustana `bg/sunken`) ja Tapahtumat-näkymien valikoihin (light ja dark, ryhmä per lapsi seuroineen; valikon korkeus rajattu 632 px, loppu scrollaa alanavigaation alle). Aino ja Jaakko saivat samalla kuvalliset avatarit kirjaimen tilalle.
+
+- Uudet, selkeämmät kuvat (yksittäiset lapset, hartiat ehjinä) korvasivat ryhmäkuvasta leikatut Samin, Lean, Samuelin ja Liljan kuvat. Ei enää peittyneitä olkapäitä; kuvat ovat isompia ja terävämpiä. Leikkaus rembg:llä, tarrakäsittely ennallaan. Figman valikkoavatarit päivitetty.

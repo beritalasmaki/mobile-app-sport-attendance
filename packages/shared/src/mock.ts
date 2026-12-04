@@ -14,6 +14,10 @@ export function createHomeData(now: Date = new Date()): HomeData {
     children: [
       { id: "c1", firstName: "Jaakko", lastName: "Jokiperä", clubs: [SININEN, VIHREA] },
       { id: "c2", firstName: "Aino", lastName: "Jokiperä", clubs: [{ ...SININEN, id: "k4", team: "Töölö 2015 Siniset" }, KELTAINEN] },
+      { id: "c3", firstName: "Sami", lastName: "Virtanen", clubs: [{ ...VIHREA, id: "k5", team: "Kotka 2016 Vihreät" }] },
+      { id: "c4", firstName: "Lea", lastName: "Virtanen", clubs: [{ ...KELTAINEN, id: "k6", team: "Vantaa 2014 Keltaiset" }, { ...SININEN, id: "k7", team: "Töölö 2014 Siniset" }] },
+      { id: "c5", firstName: "Samuel", lastName: "Heikkinen", clubs: [{ ...SININEN, id: "k8", team: "Töölö 2016 Siniset" }] },
+      { id: "c6", firstName: "Lilja", lastName: "Heikkinen", clubs: [{ ...VIHREA, id: "k9", team: "Kotka 2014 Vihreät" }, { ...KELTAINEN, id: "k10", team: "Vantaa 2016 Keltaiset" }] },
     ],
     nextEvent: {
       id: "e1",

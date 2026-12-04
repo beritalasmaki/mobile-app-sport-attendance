@@ -302,3 +302,10 @@ Rules and tokens live in `docs/design.md`; this file keeps the story.
 - Tarkoituksella ennallaan: seurojen tunnukset, onboardingin kuvitukset ja ikoni-idea-kehysten ääriviivat.
 
 **Pelaajatarrat.** Tumma sisävarjo vaihdettu vaaleaksi, kevyeksi highlightiksi (reunavalo + pehmeä key-valo). Syy: tummahiuksiset ja tummaihoiset lapset eivät erottuneet tummasta taustasta. Ulkoinen elevation (drop-shadow ja taustavarjo) säilyy. Tarkistettu Jaakko ja Aino, light ja dark.
+
+## 2026-12-04 · Neljä uutta testilasta (Sami, Lea, Samuel, Lilja)
+
+Omistaja halusi testata, miten tarrakuvatyyli toimii eri hiusväreillä ja ihosävyillä: erottuvatko lapset taustasta ja näyttävätkö kuvat hyviltä. Jaakko ja Aino ovat vaaleaihoiset, Sami ja Lea vaaleat/vaaleatukkaiset, Samuel ja Lilja tummaihoiset. Valikkoon (lapsivalitsin) lisättiin neljä lasta.
+- Kuvat leikattu yhdestä ryhmäkuvasta (kaksi paria): rembg erotti taustan ja parit jaettiin lapsiksi paidan värin (sininen/punainen) ja x-rajan perusteella. Rajaus ja tarrakäsittely (vaalea inner glow) ovat samat kuin Jaakolla ja Ainolla.
+- Rajoitukset: lähdekuva on pieni (~240 px leveä lapsi), joten kuvat on skaalattu ylös ja ovat pehmeämpiä kuin Jaakko ja Aino. Poikien oikea olkapää on tytön peitossa ja leikkautuu suoraksi; näkyy vain hieman tarran alareunassa. Parempi tulos vaatii yksittäiset, korkearesoluutioiset kuvat.
+- Datassa lapsilla on omat seurat ja joukkueet (eri teemat), jotta samalla näkee kuvat sinisellä, vihreällä ja keltaisella taustalla.

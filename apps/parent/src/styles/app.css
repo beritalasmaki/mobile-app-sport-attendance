@@ -495,3 +495,5 @@ a { color: inherit; text-decoration: none; }
 .reg-meta { color: var(--text-secondary); }
 .reg-card > .icon { flex: none; color: var(--text-primary); }
 .sticker::before { content: ""; position: absolute; top: 40px; left: 50%; width: 330px; height: 300px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, color-mix(in srgb, var(--glass-stroke-hi) 42%, transparent), transparent); filter: blur(12px); pointer-events: none; }
+/* Yellow theme: the hero disc is dark brown, so the halo behind the player is stronger to keep dark hair and skin readable. */
+[data-theme="yellow"] .sticker::before { background: radial-gradient(closest-side, color-mix(in srgb, var(--glass-stroke-hi) 75%, transparent), transparent); }

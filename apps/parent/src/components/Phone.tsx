@@ -45,7 +45,7 @@ export function Phone({ platform, initial, onTheme }: { platform: Platform; init
   const openEvent = (id: string) => { setEventId(id); setRoute("event"); };
   const [onboarding, setOnboarding] = useState(startsWithOnboarding);
   const [route, setRoute] = useState<Route>(() => (platform === "ios" ? fromHash() : null) ?? initial);
-  // The hero grows and shrinks with the screen; the player sticker scales with it so the head never leaves the screen.
+  // The hero grows and shrinks with the screen (the effect re-runs when the hero mounts: route change or onboarding done); the player sticker scales with it so the head never leaves the screen.
   const heroRef = useRef<HTMLElement>(null);
   const [stickerScale, setStickerScale] = useState(1);
   useEffect(() => {
@@ -58,7 +58,7 @@ export function Phone({ platform, initial, onTheme }: { platform: Platform; init
     const ro = new ResizeObserver(() => setStickerScale(Math.max(0.5, Math.min(1, (el.clientHeight + 36 - probe.offsetHeight - 24) / 208))));
     ro.observe(el);
     return () => { ro.disconnect(); probe.remove(); };
-  }, [route]);
+  }, [route, onboarding]);
   const [toast, setToast] = useState<{ id: string; text: string; undo: () => void } | null>(null);
   useEffect(() => {
     if (!toast) return;

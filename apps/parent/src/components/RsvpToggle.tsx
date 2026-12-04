@@ -1,4 +1,4 @@
-import { CheckCircleIcon, XCircleIcon } from "@heroicons/react/24/outline";
+import { CheckCircleIcon, XCircleIcon } from "@heroicons/react/24/solid";
 import type { EventItem, Rsvp } from "@club-coach/shared";
 
 const OPTIONS: { value: Rsvp; label: string; Icon: typeof XCircleIcon }[] = [

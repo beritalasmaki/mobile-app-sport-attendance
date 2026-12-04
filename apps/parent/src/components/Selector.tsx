@@ -1,4 +1,4 @@
-import { CheckIcon, ChevronDownIcon } from "@heroicons/react/24/outline";
+import { CheckIcon, ChevronDownIcon } from "@heroicons/react/24/solid";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /** Current colour mode of the document (light/dark), kept in sync with the theme switcher. */

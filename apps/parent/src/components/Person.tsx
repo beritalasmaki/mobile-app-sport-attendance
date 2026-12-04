@@ -1,9 +1,10 @@
-export type PersonVariant = "jaakko" | "aino";
+export type PersonVariant = "jaakko" | "aino" | "sami" | "lea" | "samuel" | "lilja";
 
 /** Which placeholder variant belongs to a person (prototype: by first name). */
-export const personVariant = (firstName: string): PersonVariant => (firstName === "Aino" ? "aino" : "jaakko");
+const VARIANTS: PersonVariant[] = ["jaakko", "aino", "sami", "lea", "samuel", "lilja"];
+export const personVariant = (firstName: string): PersonVariant => VARIANTS.find((v) => v === firstName.toLowerCase()) ?? "jaakko";
 
-/** AI-generated portraits of the two fictional children (made by the owner), background removed. `sticker` has a white outline. */
+/** AI-generated portraits of six fictional children (made by the owner; Sami, Lea, Samuel and Lilja cut from one group image to test skin tones and hair colours), background removed. `sticker` has a white outline. */
 export const playerPhoto = (v: PersonVariant = "jaakko") => ({
   cutout: `${import.meta.env.BASE_URL}players/${v}.png`,
   sticker: `${import.meta.env.BASE_URL}players/${v}-sticker.png`,

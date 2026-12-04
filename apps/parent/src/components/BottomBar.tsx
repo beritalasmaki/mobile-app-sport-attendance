@@ -1,12 +1,14 @@
-import { CalendarIcon, EnvelopeIcon, HomeIcon, UserIcon } from "@heroicons/react/24/outline";
+import { CalendarIcon, EnvelopeIcon, UserIcon } from "@heroicons/react/24/solid";
+import { HomeBallIcon } from "./HomeBallIcon";
+import type { ComponentType, SVGProps } from "react";
 import type { Route } from "../routes";
 import { useSlider } from "../useSlider";
 
 interface Props { unread: number; route: Route; onNavigate: (r: Route) => void }
 
 export function BottomBar({ unread, route, onNavigate }: Props) {
-  const items: { label: string; Icon: typeof HomeIcon; target?: Route; count?: number }[] = [
-    { label: "Koti", Icon: HomeIcon, target: "home" },
+  const items: { label: string; Icon: ComponentType<SVGProps<SVGSVGElement>>; target?: Route; count?: number }[] = [
+    { label: "Koti", Icon: HomeBallIcon, target: "home" },
     { label: "Tapahtumat", Icon: CalendarIcon, target: "events" },
     { label: "Viestit", Icon: EnvelopeIcon, count: unread },
     { label: "Omat tiedot", Icon: UserIcon },

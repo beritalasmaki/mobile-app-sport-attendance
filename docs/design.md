@@ -30,9 +30,9 @@ Change a token here and in Figma together. Do not add colours, sizes or spacing 
 - Font **Raleway**. Text styles in three folders. `Club Coach/Heading/`: H1 28/34 Bold, H2 22/28 Bold, H3 18/24, Display (large numerals). `Club Coach/Body/`: Text 16/22 SemiBold, Text-strong Bold,
   Small-text 14/20 Medium, Small-text-strong SemiBold, Caption 12/16 Medium. `Club Coach/Component/`: Button 14/20 Bold, Badge 12/16 Bold, Nav 11/14 SemiBold (Nav-active Bold). Titles max 2 lines, other text 1 line with ellipsis.
 - Spacing (`Club Coach · Muoto`): none 0, 2xs 2, xs 4, sm 8, md 12, lg 16, xl 20, 2xl 24, 3xl 32. Screen margin lg, card gap md, card padding lg, no gap under md.
-- Radius: none 0, xs 4, sm 6, md 8, **lg 16** (cards, rows, tiles), **xl 24** (selectors, sheet, nav), full (avatars, dots).
+- Radius: none 0, xs 4, sm 6, md 8, **lg 16** (every button, pill, chip, tag, dropdown, text field, card, row and tile), **xl 24** (sheet, bottom bar, member card only). There is no "full" (999) radius: circles (avatars, dots, counters) use 50 % in code and half the size in Figma, not a token.
 - Effects: `shadow-sm`, `shadow-md` (low opacity, no strong shadows), `glow`, `button-glow`, `glass`, `glass-flat`, `blur-bar`, `metal-glow`.
-- Icons: Heroicons v2 outline (MIT), 24 px (20 in buttons), stroke follows the text role. iOS home indicator 134x5 in a 34 px safe area.
+- Icons: Heroicons v2 outline (MIT), 24 px (20 in buttons), stroke follows the text role. **Bottom navigation uses solid icons** (Heroicons solid for Tapahtumat/Viestit/Omat tiedot) and a custom solid "talo ja pallo" icon for Koti (the club's home ground, not just a house); Figma `Icon solid / *`. iOS home indicator 134x5 in a 34 px safe area.
 - Touch targets at least 44 px. Cards and rows 370 px wide on a 402 px screen.
 
 ## 4. Components and layout

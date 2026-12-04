@@ -13,4 +13,4 @@ Layout: `apps/parent` (React + Vite + TypeScript), `packages/shared` (generated 
 
 
 ## Deploy (Vercel)
-Import the repo in Vercel with the repository root as Root Directory; `vercel.json` sets install, build and output (`apps/parent/dist`) and cache headers for the service worker. Open the URL on a phone and use "Add to Home Screen". PWA install needs HTTPS, which Vercel provides.
+Import the repo in Vercel with the repository root as Root Directory; `vercel.json` sets install, build and output (`apps/parent/dist`) and cache headers for the service worker. Open the URL on a phone and use "Add to Home Screen". PWA install needs HTTPS, which Vercel provides. If a Vercel project uses `apps/parent` as Root Directory instead, `apps/parent/vercel.json` gives the same install, build and headers with output `dist` (a root `outputDirectory` of `apps/parent/dist` would resolve to a non-existent path there).

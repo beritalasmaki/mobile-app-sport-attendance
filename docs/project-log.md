@@ -323,3 +323,7 @@ Omistaja halusi testata, miten tarrakuvatyyli toimii eri hiusväreillä ja ihos�
 
 Palaute: vaalea inner glow teki kuvasta epälaadukkaan oloisen. Päätös: poistettiin kaikki leivotut reunaefektit tarroista (kuvat ovat nyt pelkkä siisti leikkaus, reuna hieman pehmennetty), ja lapsen taakse lisättiin pehmeä valohalo (`.sticker::before`, radial-gradient `glass/stroke-hi` 42 %, blur), jotta lapsi ei sulaudu taustaan. Ulkoinen elevation (drop-shadow) säilyy. Tokenit: ei uusia värejä. Figmassa 12 tarrakuvaa vaihdettu ja `Tausta · varjo` -ellipsit muutettu tummasta varjosta valohaloksi (radial, sidottu `glass/stroke-hi`-muuttujaan). Tarkistettu kaikki kuusi lasta, light ja dark, sininen/vihreä/keltainen.
 - Pitch ja Keltainen tarkistettu (6 lasta, light/dark). Pitch toimi sellaisenaan. Keltaisella tumma tukka hukkui ruskeaan kiekkoon, joten halo on vahvempi vain Keltaisella teemalla (`[data-theme="yellow"] .sticker::before`, 75 % vs 42 %); Figmassa Keltainen-kehysten halo opacity 100 %. Vaihtoehto 2 (kiekon vaalennus) jätettiin pois, koska se muuttaisi koko teemaa.
+
+## 2026-12-04 · Vercel: "No Output Directory named dist"
+
+Vercelissä oli kaksi projektia samalle repolle: `mobile-app-sport-attendance` (Root Directory = repon juuri, onnistui) ja `parent` (Root Directory = `apps/parent`, epäonnistui). Juuren `vercel.json`:n `outputDirectory: apps/parent/dist` ratkesi `parent`-projektissa polkuun `apps/parent/apps/parent/dist`. Korjaus: `apps/parent/vercel.json` (output `dist`, samat headerit). Vaihtoehto olisi poistaa kaksoisprojekti; omistaja päättää.

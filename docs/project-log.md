@@ -357,3 +357,4 @@ Palaute (puhelinkuvakaappaus): Tiedot / Osallistujat / Viestit -välilehden teks
 - Rakenne seuraa esittelyvideota: Discovery → Ideation → Design → Iteration → Testing → Iteration. Napit ja URL linkittävät prototyyppiin https://parent-virid-iota.vercel.app/.
 - Päätös: kehykset käyttävät berit-portfolion design systemiä (Nunito + Quicksand, kerma/muste/oranssi), ei Club Coachin tokeneita, jotta ne istuvat portfolioon.
 - Jätetty pois oikeuksien takia: tunnettujen pelaajien lapsuuskuvat. Huomioitavaa: ideointiluonnoksissa oikean pelaajan kuva ja benchmark-kortit (Panini/Topps).
+- Portfolio-kuvakollaasi päivitettiin neljään puhelimeen ja neljään eri lapseen (Lilja, Samuel, Jaakko, Lea; kolme seuran teemaa). Päivitetty EN/FI-heroissa ja molemmissa etusivun korteissa.

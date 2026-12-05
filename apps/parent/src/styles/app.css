@@ -200,6 +200,10 @@ a { color: inherit; text-decoration: none; }
 .rsvp-opt span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rsvp-opt[aria-checked="true"] { font-weight: 700; color: var(--text-primary); }
 .rsvp-opt[aria-checked="true"] { color: var(--action-fg); }
+/* In the event detail the choice is the main action, so it is bigger: 64 px high, 14 px label, 24 px icon. */
+.ed-panel .rsvp { height: 64px; }
+.ed-panel .rsvp-opt { font-size: 14px; line-height: 20px; gap: var(--space-sm); }
+.ed-panel .rsvp-opt .icon { width: 24px; height: 24px; }
 .pop { animation: pop .45s cubic-bezier(.3, 1.6, .5, 1); }
 .bump { display: inline-block; font-weight: 700; animation: bump .4s cubic-bezier(.3, 1.6, .5, 1); }
 
@@ -417,10 +421,9 @@ a { color: inherit; text-decoration: none; }
 /* Block tabs (owner's design): grey blocks, the selected one is raised with a 4 px accent top bar, panel below */
 .ed-card { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .ed-tabs { flex: none; display: flex; background: var(--bg-sunken); border-top: 1px solid var(--border-default); }
-.ed-tab { position: relative; display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-xs) var(--space-md) var(--space-sm); min-width: 0; white-space: nowrap; border: 0; border-top: 4px solid transparent; background: transparent; cursor: pointer; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-secondary); }
+.ed-tab { position: relative; display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-md) var(--space-md) var(--space-sm); min-width: 0; white-space: nowrap; border: 0; border-top: 4px solid transparent; background: transparent; cursor: pointer; font-size: 14px; line-height: 20px; font-weight: 600; color: var(--text-secondary); }
 .ed-tab .icon { width: 20px; height: 20px; }
-/* 36 px tall block; the touch area is kept at 44 px by an invisible extension. */
-.ed-tab::before { content: ""; position: absolute; inset: calc(var(--space-xs) * -1) 0; }
+/* 44 px tall block (4 px bar + 12 px top padding + 20 px label + 8 px bottom padding): the whole block is the touch area. */
 .ed-tab { flex: 1 1 auto; justify-content: center; }
 @media (max-width: 370px) { .ed-tab { flex-direction: column; justify-content: flex-start; align-items: center; gap: var(--space-xs); flex: 1 1 0; padding-inline: var(--space-xs); } }
 .ed-tab[aria-selected="true"] { background: var(--bg-raised); border-top-color: var(--text-accent); font-weight: 700; color: var(--text-accent); }

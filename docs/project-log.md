@@ -358,3 +358,7 @@ Palaute (puhelinkuvakaappaus): Tiedot / Osallistujat / Viestit -välilehden teks
 - Päätös: kehykset käyttävät berit-portfolion design systemiä (Nunito + Quicksand, kerma/muste/oranssi), ei Club Coachin tokeneita, jotta ne istuvat portfolioon.
 - Jätetty pois oikeuksien takia: tunnettujen pelaajien lapsuuskuvat. Huomioitavaa: ideointiluonnoksissa oikean pelaajan kuva ja benchmark-kortit (Panini/Topps).
 - Portfolio-kuvakollaasi päivitettiin neljään puhelimeen ja neljään eri lapseen (Lilja, Samuel, Jaakko, Lea; kolme seuran teemaa). Päivitetty EN/FI-heroissa ja molemmissa etusivun korteissa.
+- Portfolio-herokuva vaihdettiin neljän puhelimen kokoelmaksi: onboarding vaaleana sinisenä, onboarding tummana vihreänä sekä kaksi profiilin kotinäkymää (Samuel, Lea). Sama kokoelma on case studyn heroissa, etusivun use case -kortissa ja mobiilisivuilla.
+- Etusivun use case -kortti tehtiin leveäksi (kuva vasemmalla, teksti oikealla, yksi alleviivattu linkki), EN ja FI.
+- Mobiiliversiot (390 px) tehtiin EN- ja FI-sivuista samalla muunnoksella, jotta rakenne on molemmilla kielillä sama.
+- Iteration-osio muotoiltiin uudelleen (neljä palaute → muutos -korttia ja päivitetty tapahtumanäkymä) ja teemariviin lisättiin kommentti taustaikonien vaihtumisesta lajin mukaan (ei vielä toteutettu sovelluksessa).

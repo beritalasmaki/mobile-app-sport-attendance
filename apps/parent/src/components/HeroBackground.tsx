@@ -17,10 +17,11 @@ function SportMark({ sport, id }: { sport: "football" | "hockey"; id: string }) 
       <>
         <mask id={id}>
           <rect width="24" height="24" fill="#fff" />
-          <ellipse cx="12" cy="9" rx="6.2" ry="2.1" fill="#000" />
+          <path d="M5.2 8.6c0-1.4 3.1-2.5 6.8-2.5s6.8 1.1 6.8 2.5" fill="none" stroke="#000" strokeWidth="1.1" strokeLinecap="round" />
         </mask>
         <g mask={`url(#${id})`}>
-          <path d="M2 9v5.2c0 2.2 4.5 3.8 10 3.8s10-1.6 10-3.8V9c0-2.2-4.5-3.8-10-3.8S2 6.8 2 9Z" />
+          <path d="M1.5 8.8v6c0 2.6 4.7 4.5 10.5 4.5s10.5-1.9 10.5-4.5v-6c0 2.6-4.7 4.5-10.5 4.5S1.5 11.4 1.5 8.8Z" />
+          <ellipse cx="12" cy="8.8" rx="10.5" ry="4.6" />
         </g>
       </>
     );
@@ -29,8 +30,8 @@ function SportMark({ sport, id }: { sport: "football" | "hockey"; id: string }) 
     <>
       <mask id={id}>
         <rect width="24" height="24" fill="#fff" />
-        <path d="m12 7.6 3.4 2.5-1.3 4h-4.2l-1.3-4Z" fill="#000" />
-        <path d="M12 7.6V2M15.4 10.1l5.3-1.7M14.1 14.1l3.3 4.5M9.9 14.1l-3.3 4.5M8.6 10.1 3.3 8.4" stroke="#000" strokeWidth="1.1" fill="none" />
+        <path d="M12.00 7.70 L16.09 10.67 L14.53 15.48 L9.47 15.48 L7.91 10.67Z" fill="none" stroke="#000" strokeWidth="1.1" strokeLinejoin="round" />
+        <path d="M12.00 7.70L12.00 4.60M16.09 10.67L19.04 9.71M14.53 15.48L16.35 17.99M9.47 15.48L7.65 17.99M7.91 10.67L4.96 9.71M12.00 4.60L5.53 3.10M12.00 4.60L18.47 3.10M19.04 9.71L18.47 3.10M19.04 9.71L22.46 15.40M16.35 17.99L22.46 15.40M16.35 17.99L12.00 23.00M7.65 17.99L12.00 23.00M7.65 17.99L1.54 15.40M4.96 9.71L1.54 15.40M4.96 9.71L5.53 3.10" fill="none" stroke="#000" strokeWidth="1.1" strokeLinecap="round" />
       </mask>
       <circle cx="12" cy="12" r="10.5" mask={`url(#${id})`} />
     </>
@@ -89,8 +90,8 @@ export function HeroBackground({ theme = "blue", sport }: { theme?: string; spor
           </>
         )}
         {sport && (
-          <g className="hero-sport" style={{ fill: "var(--fill-club)", opacity: "var(--ring-b-op)" }}>
-            <g transform="translate(292 6) rotate(14 40 40) scale(6.6)"><SportMark sport={sport} id="sport-a" /></g>
+          <g className="hero-sport" style={{ fill: "var(--fill-club)", color: "var(--fill-club)", opacity: "var(--ring-b-op)" }}>
+            <g transform="translate(296 22) rotate(12 12 12) scale(6.2)"><SportMark sport={sport} id="sport-a" /></g>
             <g transform="translate(18 150) rotate(-18 24 24) scale(3.6)"><SportMark sport={sport} id="sport-b" /></g>
           </g>
         )}

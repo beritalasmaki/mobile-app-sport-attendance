@@ -1,8 +1,8 @@
 import type { Registration, Club, EventItem, HomeData } from "./types";
 
-const SININEN: Club = { id: "k1", name: "Sinitähti FC", team: "Töölö 2017 Siniset", theme: "blue", crest: "shield" };
-const VIHREA: Club = { id: "k2", name: "Kotka United", team: "Kotka 2017 Vihreät", theme: "pitch", crest: "round" };
-const KELTAINEN: Club = { id: "k3", name: "Auringonnousu FC", team: "Vantaa 2015 Keltaiset", theme: "yellow", crest: "hex" };
+const SININEN: Club = { id: "k1", name: "Sinitähti FC", team: "Töölö 2017 Siniset", theme: "blue", crest: "shield", sport: "football" };
+const VIHREA: Club = { id: "k2", name: "Kotka United", team: "Kotka 2017 Vihreät", theme: "pitch", crest: "round", sport: "football" };
+const KELTAINEN: Club = { id: "k3", name: "Auringonnousu FC", team: "Vantaa 2015 Keltaiset", theme: "yellow", crest: "hex", sport: "hockey" };
 
 /** Fictional data only (no real people, clubs or crests). The next event is always today at 17:30. */
 export function createHomeData(now: Date = new Date()): HomeData {

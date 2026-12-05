@@ -335,3 +335,9 @@ Palaute (puhelimella Vercelissä): Figmassa sivu on paremmin aseteltu: viivat aj
 ## 2026-12-04 · Tapahtuman tiedot: ylävälilehdet pienemmiksi
 
 Omistaja: tabit liian isot, pienennetään puoleen. Tarkka 50 % (26 px) alittaisi design.md:n 44 px kosketuskohteen ja 14 px minimitekstin, joten omistaja valitsi vaihtoehdon "Matala 36 px": korkeus 52 → 36 px, ikoni 24 → 20 px, teksti 16 → 14 px, 4 px yläpalkki säilyy; kosketusalue pidetään 44 px:ssä näkymättömällä laajennuksella (`.ed-tab::before`). Sama Figmassa kaikissa 12 kehyksessä (Tapahtuman tiedot, Osallistujat, Tapahtuman viestit × iOS/Android × Light/Dark): tab 36 px, tabit jakavat leveyden tasan ja sisältö keskitetty kuten koodissa. design.md päivitetty. Tapahtumat- ja Ilmoittautumiset-sivujen alleviivatabit eivät muuttuneet.
+
+## 2026-12-05 · Lajiikonit hero-taustaan ja esittelyvideo v9
+
+Omistajan idea: sovelluksen taustaan jalkapallo- ja jääkiekkoikonit, jotta eri lajien joukkueet erottuvat, vaikka seurojen värit olisivat samat. Rajaus (omistajan valinta): vain hero-taustaan, koska design.md kieltää klubitaustat leipätekstin takana; umpinaiset yksivärikuvat (pallo, kiekko) samaa kieltä kuin muut ikonit. Toteutus: `Club.sport` (`football` | `hockey`, mockissa Keltaiset = jääkiekko), `SportMark` kaksi himmeää merkkiä `fill/club`-värillä ja `--ring-b-op`-läpinäkyvyydellä. Tarkistettu Sininen/Pitch/Keltainen, light ja dark. Kompromissi: merkit ovat hienovaraisia, jotta kasvot ja rengaskuviot pysyvät pääosassa; ensisijainen erottaja samanvärisille seuroille on silti jatkossa lajiikoni joukkuevalitsimessa ja tapahtumakorteissa (ei vielä toteutettu).
+
+Esittelyvideo (englanniksi, 1:55): v9 pehmeämmillä, kelluvilla siirtymillä, pehmeämmällä logo-swooshilla, ilman eyebrow-otsikoita, lyhennetyillä teksteillä ja jalkapalloilija/jääkiekkoilija-siluetit teemoitusosion taustalla.

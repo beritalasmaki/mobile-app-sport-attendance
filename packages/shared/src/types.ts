@@ -2,8 +2,9 @@ export type ThemeId = "blue" | "pitch" | "yellow";
 export type Mode = "light" | "dark";
 
 export interface Child { id: string; firstName: string; lastName: string }
+export type Sport = "football" | "hockey";
 export type CrestKind = "shield" | "round" | "hex";
-export interface Club { id: string; name: string; team: string; theme: ThemeId; crest: CrestKind }
+export interface Club { id: string; name: string; team: string; theme: ThemeId; crest: CrestKind; sport?: Sport }
 /** A child with the clubs/teams they play in; the club decides the colour theme. */
 export interface Member extends Child { clubs: Club[] }
 export interface ClubEvent {

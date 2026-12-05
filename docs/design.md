@@ -51,7 +51,7 @@ Change a token here and in Figma together. Do not add colours, sizes or spacing 
 - **Home layout B (chosen):** compact hero 250 px (club background + player photo), rounded `bg/base` sheet with child and club selectors,
   next-event card and 2x2 quick tiles; week strip with the selected day's events is the scrolled second screen. Fixed bottom nav.
 - Bottom nav: four equal 92 px items (Aloitussivu, Tapahtumat, Viestit ja laskut, Omat tiedot; no shop in this phase), one-line labels. Active = icon and label in `text/accent` + metal line above. Inactive = `text/secondary`.
-- Hero backgrounds are club specific (KTP stripes and shapes, KuPS diagonals and circles, HJK rings), hero area only, never behind body text.
+- Hero backgrounds are club specific (KTP stripes and shapes, KuPS diagonals and circles, HJK rings), hero area only, never behind body text. Each hero also carries two faint solid sport marks (football, puck; `Club.sport`) in `fill/club` at the ring-b opacity token, hero area only; they tell teams of different sports apart even when the colours match.
   Layers: `brand/deep`, shapes, brushed-metal lines (SOFT_LIGHT 40 %), metal rings and double frame, `shadow/depth`, edge vignette, photo.
 - Player photos: cut out without outline, feathered edge, one drop shadow, same image in both modes. Shape opacity via node opacity.
 

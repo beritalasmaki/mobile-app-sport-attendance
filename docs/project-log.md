@@ -362,3 +362,6 @@ Palaute (puhelinkuvakaappaus): Tiedot / Osallistujat / Viestit -välilehden teks
 - Etusivun use case -kortti tehtiin leveäksi (kuva vasemmalla, teksti oikealla, yksi alleviivattu linkki), EN ja FI.
 - Mobiiliversiot (390 px) tehtiin EN- ja FI-sivuista samalla muunnoksella, jotta rakenne on molemmilla kielillä sama.
 - Iteration-osio muotoiltiin uudelleen (neljä palaute → muutos -korttia ja päivitetty tapahtumanäkymä) ja teemariviin lisättiin kommentti taustaikonien vaihtumisesta lajin mukaan (ei vielä toteutettu sovelluksessa).
+- Portfolion case studyn vaihestrippi korvattiin etusivun tyyliin kehällä (Selvitys, Ideointi, Suunnittelu, Testaus, Iterointi) ja keskelle tuli Venn-kuvio Käyttäjä / Liiketoiminta / Kehitys. Sen alle tuli kolme näkökulmakorttia (käyttäjävaikutus, liiketoimintavaikutus, kehittäjänäkökulma).
+- Uusi osio "Liiketoiminnalliset mahdollisuudet" (markkina-aukko, kaksivaiheinen malli, mittarit) EN/FI, desktop ja mobiili. Kirjoitettu hypoteeseiksi; ARR-ennusteet ja tarkat markkinaluvut jätettiin pois, koska niitä ei ole validoitu.
+- Osio-eyebrowt numeroitiin peräkkäin 01–06.

@@ -350,3 +350,10 @@ Palaute (puhelinkuvakaappaus): Tiedot / Osallistujat / Viestit -välilehden teks
 - **Ilmoittautumisvalinta:** tapahtumanäkymässä 52 → 64 px, teksti 12 → 14 px, ikoni 20 → 24 px. Vain tässä näkymässä, koska se on näkymän pääasiallinen toiminto; tapahtumakorteissa komponentti säilyi ennallaan (yhtenäisyys vs. korttien korkeus, kysytään jos halutaan kaikkialle).
 - **Samuel ja Lilja:** vaalea halo kuvan takana näkyi vaaleana hehkuna tumman tukan ympärillä. Näille kahdelle halo on tumma (`bg/sunken` 55 %), muille ennallaan (`.sticker[data-variant]`).
 - **Video v17 (2:58):** lisätty konteksti jokaiseen siirtymään (Home C -kysymys, "Why club themes?" omaksi kohdakseen, koodausosion otsikko, prototyypin flow-nimet), poistettu päällekkäinen kohtaus, paperiluonnokset korvattu Figman luonnoksilla (ne eivät olleet tästä sovelluksesta), "Management platform" -otsikko korttiin. Prototyyppinäytöt kuvattu uudelleen uudella tapahtumanäkymällä.
+
+## 2026-12-05 · Portfolio-esitys Figmassa (EN + FI)
+
+- Figman "Portfolio"-sivulle (558:11108) tehtiin case study -kehykset englanniksi (562:3526) ja suomeksi (562:3775) sekä etusivun kortit (563:3528, 563:3544).
+- Rakenne seuraa esittelyvideota: Discovery → Ideation → Design → Iteration → Testing → Iteration. Napit ja URL linkittävät prototyyppiin https://parent-virid-iota.vercel.app/.
+- Päätös: kehykset käyttävät berit-portfolion design systemiä (Nunito + Quicksand, kerma/muste/oranssi), ei Club Coachin tokeneita, jotta ne istuvat portfolioon.
+- Jätetty pois oikeuksien takia: tunnettujen pelaajien lapsuuskuvat. Huomioitavaa: ideointiluonnoksissa oikean pelaajan kuva ja benchmark-kortit (Panini/Topps).

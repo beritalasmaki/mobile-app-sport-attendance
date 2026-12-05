@@ -365,3 +365,5 @@ Palaute (puhelinkuvakaappaus): Tiedot / Osallistujat / Viestit -välilehden teks
 - Portfolion case studyn vaihestrippi korvattiin etusivun tyyliin kehällä (Selvitys, Ideointi, Suunnittelu, Testaus, Iterointi) ja keskelle tuli Venn-kuvio Käyttäjä / Liiketoiminta / Kehitys. Sen alle tuli kolme näkökulmakorttia (käyttäjävaikutus, liiketoimintavaikutus, kehittäjänäkökulma).
 - Uusi osio "Liiketoiminnalliset mahdollisuudet" (markkina-aukko, kaksivaiheinen malli, mittarit) EN/FI, desktop ja mobiili. Kirjoitettu hypoteeseiksi; ARR-ennusteet ja tarkat markkinaluvut jätettiin pois, koska niitä ei ole validoitu.
 - Osio-eyebrowt numeroitiin peräkkäin 01–06.
+- Ideointiosioon lisättiin yksi iso "kasa"-kuva, jossa ovat samassa näkymässä keskitarkkuuden rakenne ja käyttäjäpolut, visuaaliset vaihtoehdot (vaalea ja tumma) sekä vanhat luonnokset arkistosta. Kuva näyttää, kuinka monta suuntaa tutkittiin ennen valintaa. EN/FI, desktop ja mobiili.
+- Projekti kehystettiin konseptiksi (hero, rooli, kortit, lopun paneeli ja liiketoimintaosio).

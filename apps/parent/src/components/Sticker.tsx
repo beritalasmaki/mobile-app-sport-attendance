@@ -6,7 +6,7 @@ import { playerPhoto, type PersonVariant } from "./Person";
  */
 export function Sticker({ scale = 1, variant }: { scale?: number; variant?: PersonVariant }) {
   return (
-    <div className="sticker" aria-hidden="true" style={{ transform: `scale(${scale})` }}>
+    <div className="sticker" data-variant={variant} aria-hidden="true" style={{ transform: `scale(${scale})` }}>
       <img className="sticker-photo" src={playerPhoto(variant).sticker} alt="" />
     </div>
   );
